@@ -64,7 +64,13 @@ Grant consultants who work on success fees come first, then incubators. Every cl
 - Customers buy prepaid credits at a hosted checkout. One verdict check costs one credit, about €5.
 - The credit is refunded automatically if we can't verify the verdict, for example when no source is found for the rules.
 - An AI assistant can call the same check through the API or an MCP tool and pay with the same credits.
-- **Credits:** CREEM's public docs only describe customer credits through their Convex component (https://docs.creem.io/code/sdks/convex/one-time-and-credits.md), with no REST endpoint. **Decision: our own SQLite credit ledger is the source of truth**, and CREEM provides the products, hosted checkout, webhooks and checkout lookup. Task B1 in the plan checks for a REST credits API (CREEM MCP tools or the CREEM team at the venue).
+- **Credits (corrected 3 December, about 12:20, after reading the docs):** CREEM **does** have a REST Customer Credits API, so **CREEM holds the credit balance** (an earlier note here said it didn't; that was wrong). Docs: https://docs.creem.io/features/customer-credits/introduction.md, `/accounts.md`, `/transactions.md`. Test mode base URL `https://test-api.creem.io`.
+  - `POST /v1/customer-credits/accounts` `{customer_id, name?, unit_label?, initial_balance?}` → `{id: "cca_…"}`. Needs a CREEM `customer_id` (from the first `checkout.completed`).
+  - `POST /v1/customer-credits/accounts/{id}/credit` and `/debit` `{amount: "1", reference, idempotency_key}` (all three required; amount is a string). A debit below zero returns `insufficient_balance`. Same key + same body = original result (`X-Idempotent-Replay: true`); same key + different body = 409.
+  - `POST /v1/customer-credits/accounts/{id}/reverse` `{transaction_id}`: refund a debit. Idempotent.
+  - `GET /v1/customer-credits/accounts/{id}/balance` → `{balance: "300"}`; `GET …/entries?limit=50` gives the history for a usage page.
+  - Webhooks `credits.granted` and `credits.consumed` exist.
+- **Agentic Marketplace** (https://docs.creem.io/features/agentic-marketplace.md): AI agents find and buy products; **invitation only** (ask CREEM staff or support@creem.io). A one-time credit-pack product with the **customer credits add-on** delivers credits to the buyer's CREEM credit account, and our API debits them. Agents buying on their own can only buy one-time products.
 - Use test keys in CREEM's test mode (sandbox) for checkout and webhooks. Docs are at https://docs.creem.io, with an index at `/llms.txt`. Check these details against the docs before relying on them.
 - **Webhook:** verify the signature, process each event only once (store event ids), and add credits when a checkout succeeds.
 - **Server rule:** deduct the credit before returning paid fields. Paid fields never leave the server unpaid.

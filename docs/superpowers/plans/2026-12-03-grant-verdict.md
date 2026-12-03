@@ -4,7 +4,7 @@
 
 **Goal:** Paste a startup's website, get a free list of matching grant calls, and pay one CREEM credit to unlock a sourced verdict card (rules, odds by stage, winners like you, effort, € per hour) for one call.
 
-**Architecture:** One Next.js app. Task 0 lays down a shared contract (types, endpoints, mock data) so three people build in parallel: A swaps the mocks in `lib/data/` for real Keenable + Claude calls, B owns the credit ledger, CREEM checkout and webhook and Verda hosting, and C builds the screens against the mocks. SQLite holds calls, verdicts, the credit ledger and webhook events.
+**Architecture:** One Next.js app. Task 0 lays down a shared contract (types, endpoints, mock data) so three people build in parallel: A swaps the mocks in `lib/data/` for real Keenable + Claude calls, B owns the credit wrapper around CREEM's Customer Credits API, CREEM checkout and webhook and Verda hosting, and C builds the screens against the mocks. CREEM holds the credit balance; SQLite holds calls, verdicts, unlocks, the CREEM account mapping and webhook events.
 
 **Tech Stack:** Next.js (App Router) + TypeScript, better-sqlite3, Tailwind + shadcn/ui, vitest, `@modelcontextprotocol/sdk` (Keenable SELECT), `@anthropic-ai/sdk`, CREEM REST API (test mode), Verda CPU instance + Caddy.
 
@@ -42,9 +42,9 @@
 4. **A 402 or refund response accidentally includes paid fields, or the free scan leaks them.** Expected: those bodies contain none of the paid keys. Pinned in B2 and A2 (`no paid keys`).
 5. **A bad URL is pasted (no scheme, not http(s), unreachable).** Expected: 400 with a readable message, no crash. Pinned in A2 (`rejects invalid url`).
 
-## Deviation from the spec (decided in planning)
+## Credits live in CREEM (corrected about 12:20)
 
-`PROJECT_CONTEXT.md` assumes a CREEM customer credits REST API. CREEM's public docs only document credits through their Convex component (https://docs.creem.io/code/sdks/convex/one-time-and-credits.md), with no REST path. So **our SQLite ledger is the source of truth**, and CREEM provides products, hosted checkout, webhooks and checkout retrieval. B1 spends at most 15 minutes checking whether the CREEM MCP server or the CREEM team at the venue offers a REST credits API. If one exists, B6 mirrors grants and debits to it, and the pitch can say credits live in CREEM.
+CREEM has a REST Customer Credits API (exact calls in `PROJECT_CONTEXT.md` under CREEM). **CREEM's credit account is the source of truth for the balance.** `lib/credits/ledger.ts` is a thin wrapper over it. SQLite only maps our user to the CREEM customer and credit account, and records which verdicts were unlocked. Idempotency comes from CREEM's required `idempotency_key`; refunds use CREEM's `reverse`.
 
 ## File structure
 
@@ -70,7 +70,7 @@ lib/data/live/verdict.ts            A  real verdict
 lib/data/score.ts                   0/A  isVerified (Task 0), eurPerHour + recommendationFor (A)
 lib/keenable.ts                     A  search, fetchPages, select (MCP), timeMachine*
 lib/llm.ts                          A  Claude JSON extraction helper
-lib/credits/ledger.ts               B  balance, grant, debit, refund
+lib/credits/ledger.ts               B  balance, grant, debit, refund (wraps CREEM Customer Credits API)
 lib/creem.ts                        B  createCheckout, getCheckout, verifySignature
 data/cache/                         A  offline JSON for the sample company
 tests/                              all vitest
@@ -145,8 +145,8 @@ SQLite schema in `lib/db.ts` (`DB_PATH` env, default `data/app.db`):
 CREATE TABLE IF NOT EXISTS calls(id TEXT PRIMARY KEY, title TEXT, funder TEXT, url TEXT UNIQUE, deadline TEXT, amount_eur INTEGER, summary TEXT);
 CREATE TABLE IF NOT EXISTS verdicts(id INTEGER PRIMARY KEY, call_id TEXT, company_url TEXT, json TEXT, created_at TEXT, UNIQUE(call_id, company_url));
 CREATE TABLE IF NOT EXISTS winners(id INTEGER PRIMARY KEY, call_id TEXT, company TEXT, country TEXT, year INTEGER, amount_eur INTEGER, source_url TEXT);
-CREATE TABLE IF NOT EXISTS ledger(id INTEGER PRIMARY KEY, user_id TEXT, delta INTEGER, reason TEXT, idem_key TEXT UNIQUE, created_at TEXT);
-CREATE TABLE IF NOT EXISTS unlocks(user_id TEXT, call_id TEXT, company_url TEXT, debit_key TEXT, created_at TEXT, PRIMARY KEY(user_id, call_id, company_url));
+CREATE TABLE IF NOT EXISTS creem_accounts(user_id TEXT PRIMARY KEY, creem_customer_id TEXT, creem_account_id TEXT);
+CREATE TABLE IF NOT EXISTS unlocks(user_id TEXT, call_id TEXT, company_url TEXT, debit_txn_id TEXT, created_at TEXT, PRIMARY KEY(user_id, call_id, company_url));
 CREATE TABLE IF NOT EXISTS webhook_events(id TEXT PRIMARY KEY, processed_at TEXT);
 ```
 
@@ -256,9 +256,9 @@ expect(eurPerHour(100_000, null, 100)).toBeNull();
 ### Task B1: CREEM spike (15 minutes max)
 
 - [ ] In the CREEM test dashboard, create products `p1` (€5), `p10` (€40) and `p50` (€150) as one-time payments, and put their ids in `.env.local`. Create the webhook endpoint later (B5) and keep the test webhook secret.
-- [ ] Check whether a REST credits API exists (list the CREEM MCP server's tools, or ask the CREEM team at the venue). Write the answer in `PROJECT_CONTEXT.md` under CREEM.
+- [ ] With the test key, create a credit account for a test customer, `credit` 1, `debit` 1, `reverse` the debit, and read `balance` and `entries` with curl, to confirm the calls in `PROJECT_CONTEXT.md`. Check whether a product can carry the **customer credits add-on** (then CREEM grants credits on purchase by itself). Ask CREEM staff to switch on the **Agentic Marketplace** for the test store.
 
-### Task B2: Ledger + paywalled verdict route
+### Task B2: CREEM credits wrapper + paywalled verdict route
 
 **Files:** Create `lib/credits/ledger.ts`, `app/api/calls/[id]/verdict/route.ts` (replace stub), `app/api/credits/route.ts`. Test: `tests/ledger.test.ts`, `tests/verdict-route.test.ts`
 
@@ -266,19 +266,21 @@ expect(eurPerHour(100_000, null, 100)).toBeNull();
 - Consumes: `buildVerdict` from `lib/data/index.ts`, `isVerified` from `lib/data/score.ts`, `VerdictResponse`, `PAID_KEYS`.
 - Produces:
 ```ts
-balance(userId: string): number
-grant(userId: string, credits: number, idemKey: string, reason: string): { applied: boolean }   // UNIQUE idem_key → no-op on repeat
-debit(userId: string, idemKey: string, reason: string): void   // throws InsufficientCredits when balance < 1
-refund(userId: string, debitKey: string, reason: string): void // idemKey = `refund:${debitKey}`
+// all async; CREEM base CREEM_API_BASE, header x-api-key; amounts are strings ("1")
+ensureAccount(userId: string, creemCustomerId: string): Promise<string>        // creates the CREEM credit account once, stores it in creem_accounts
+balance(userId: string): Promise<number>                                        // 0 when the user has no CREEM account yet
+grant(userId: string, credits: number, idemKey: string, reference: string): Promise<void>   // POST …/credit
+debit(userId: string, idemKey: string, reference: string): Promise<{ txnId: string }>        // POST …/debit; insufficient_balance → throws InsufficientCredits
+refund(userId: string, txnId: string): Promise<void>                            // POST …/reverse {transaction_id}; idempotent in CREEM
 ```
 The verdict route body is `{ companyUrl: string }`. Debit key: `unlock:${userId}:${callId}:${companyUrl}`.
 
 - [ ] **Step 1: Write the failing tests:**
-  - ledger: `grant twice with same key adds once` (balance 10, not 20); `debit at zero throws InsufficientCredits`; `refund restores balance and is idempotent`.
+  - ledger (mock `fetch`): `grant sends idempotency_key and amount as string`; `debit maps insufficient_balance to InsufficientCredits`; `refund calls reverse with the debit's transaction id`; `balance is 0 without an account`.
   - route (mock `buildVerdict`): `balance 0 → 402 insufficient_credits, no paid keys`; `balance 1 + verified → 200 unlocked, balance 0`; `second unlock of same triple is free` (balance stays 0, same verdict returned from the `verdicts` table); `unverified verdict → 200 refunded, balance 1, no paid keys`; `buildVerdict throws → 503 error, balance 1`.
 - [ ] **Step 2:** Run. Expected: FAIL.
-- [ ] **Step 3:** Implement. Order inside the route: already in `unlocks` → return the stored verdict; else `debit` → `buildVerdict` (timeout 60 s) → if `!isVerified` → `refund` and return `refunded`; else insert into `unlocks` and return `unlocked`. Any throw after the debit → `refund` and return 503.
-- [ ] **Step 4:** Run (PASS). Commit: `feat(payments): credit ledger and paywalled verdict`.
+- [ ] **Step 3:** Implement. Order inside the route: already in `unlocks` → return the stored verdict; else `debit` (idemKey = the debit key above, so a double click is one debit in CREEM) → `buildVerdict` (timeout 60 s) → if `!isVerified` → `refund(txnId)` and return `refunded`; else insert into `unlocks` with `debit_txn_id` and return `unlocked`. Any throw after the debit → `refund(txnId)` and return 503.
+- [ ] **Step 4:** Run (PASS). Commit: `feat(payments): creem credits and paywalled verdict`.
 
 ### Task B3: Checkout + webhook
 
@@ -293,7 +295,8 @@ getCheckout(checkoutId: string): Promise<{ status: string; metadata: { userId: s
   // GET {CREEM_API_BASE}/v1/checkouts?checkout_id=...
 verifySignature(rawBody: string, signature: string | null, secret: string): boolean
 grantForCheckout(checkoutId: string, userId: string, pack: Pack): { applied: boolean }
-  // grant(userId, PACKS[pack].credits, `grant:${checkoutId}`, `checkout ${pack}`)
+  // ensureAccount(userId, event.object.order.customer) then grant(userId, PACKS[pack].credits, `grant:${checkoutId}`, checkoutId)
+  // (skip the grant if B1 found that the product's customer-credits add-on already grants them)
 ```
 
 - [ ] **Step 1: Write the failing tests:** `bad signature → 401, balance unchanged`; `checkout.completed with metadata {userId:"demo", pack:"p10"} → 200, balance +10`; `same event id twice → balance +10 once` (`webhook_events`); `grant is idempotent on checkout id` (a new event id for the same checkout adds nothing); `other event types → 200, no change`.
@@ -320,7 +323,7 @@ grantForCheckout(checkoutId: string, userId: string, pack: Pack): { applied: boo
 
 ### Task B6 (stretch, after 14:30): agent access
 
-- [ ] Only if everything above works: `POST /api/v1/verdict` with header `x-api-key: <demo agent key>`, which uses the same ledger and debit rules. If B1 found a REST credits API, mirror `grant` and `debit` to it instead. Otherwise skip, and keep it as a pitch line.
+- [ ] Only if everything above works: `POST /api/v1/verdict` with header `x-api-key: <demo agent key>`, which debits the same CREEM credit account. If CREEM switched on the Agentic Marketplace, list the credit pack there (category `credits`) so agents can buy credits themselves. Otherwise keep it as a pitch line.
 
 ---
 
