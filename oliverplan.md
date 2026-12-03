@@ -205,6 +205,27 @@ Details in `research/nordic-national-winners.md`.
 
 **New competitor-ish:** Fundwiser is a consultancy (human service), not software; it's a potential **customer**, not a rival.
 
+### Round 9 (about 11:40): another competitor, and our sharpest edge
+
+**AllGrants** (https://allgrants.eu, also at grants.dealflow.eu, built by **Dealflow**, Lisbon, founded 2020):
+- "Tell us your website. We'll find grants that fit your company and show you what it takes to apply." 1,407–1,499 open EU and national grants. "We analyse your company, the call, **previous winners** and what it takes to build a strong application."
+- **Free.** It earns from Dealflow's grant-writing team ("Grant Quality Check & Grant Writing").
+- Its "national" grants appear to be multi-country programmes (EIT, Eureka); a Keenable search found **no Business Finland calls** on AllGrants (not proof, but a signal).
+- Their stat for slides: "Of 82,838 proposals submitted to EU calls, 12,754 were funded" (15%).
+
+**The pattern across every competitor:** each one is also a consultancy selling its own writing:
+
+| Tool | Also sells |
+|---|---|
+| AllGrants | Dealflow grant writing |
+| GrantMatcher | "Work with our experts" |
+| Granter | AI Grant Consultant, €1,500/year + success fee |
+| EUnita | Consultancy (cascade funding, audit readiness) |
+
+**So our sharpest edge for the consultant customer is neutrality.** An independent consultant who screens a prospect with AllGrants or GrantMatcher hands that lead to a competitor's writing team. We sell **only the check, never the writing**, so consultants can use us safely and resell the result. Pitch line: *"Every grant tool is a funnel for its owner's consultancy. We're the only one consultants can use without feeding a competitor."* (Check this claim against any new tool before saying "only".)
+
+**Updated edge ranking:** (1) neutral, pay-per-check tool for consultants, payable by agents through CREEM; (2) Nordic national calls read live (Business Finland, Vinnova, Innovationsfonden), plus partnership calls (CETP, DUT); (3) effort hours, € per hour and the effective deadline; (4) "how winners like you got in" (consortium lead, funding ladder), not just a list; (5) rules quoted word for word and checked against the page.
+
 **What this means for the demo:** the second call should be **CETP (Heating and cooling module)**. It has a full funnel with real numbers, a module that fits our sample company, a Finnish funding route through Business Finland, and a Finnish lookalike winner (Polar Night Energy). It also has a rule our sample company **fails or can't confirm**: CETP needs a **transnational consortium**, which makes a good "don't apply yet: find partners first" verdict. The 2026 call closed on 8 October 2026 (see round 4), so the verdict becomes "opens again around June 2027: find partners now".
 
 ## Demo
