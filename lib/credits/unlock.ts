@@ -2,6 +2,7 @@ import { buildVerdict } from "@/lib/data";
 import { isVerified } from "@/lib/data/score";
 import { getDb } from "@/lib/db";
 import { InsufficientCredits, balance, debit, refund } from "./ledger";
+import { checkLimit, markRefunded, recordUsage } from "@/lib/workspace";
 import type { Verdict, VerdictCheckResponse, VerdictResponse } from "@/lib/types";
 
 // Paywalled verdict (Track B, B2), shared by the web route and agent access (MCP). Order: already unlocked → free; else debit one credit →
@@ -41,6 +42,7 @@ function attempt(userId: string, callId: string, companyUrl: string): number {
 
 async function refundUnlock(userId: string, callId: string, companyUrl: string, debitTxnId: string, reason: string) {
   const r = await refund(userId, debitTxnId, `refund:${callId}`);
+  markRefunded(debitTxnId); // the member's usage this month no longer counts it
   getDb()
     .prepare(
       "INSERT OR IGNORE INTO refunds(debit_txn_id, user_id, call_id, company_url, refund_txn_id, reason, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -69,7 +71,7 @@ export async function paidVerdict(
  * Debit one credit and return the verdict, or refund. One function for every caller, so the money rules can't drift:
  * already unlocked → free; no credits → 402; build fails → refund + 503; unverified → refund + "refunded".
  */
-export async function unlockVerdict(userId: string, callId: string, rawCompanyUrl: string): Promise<UnlockResult> {
+export async function unlockVerdict(userId: string, callId: string, rawCompanyUrl: string, memberId?: string): Promise<UnlockResult> {
   const companyUrl = typeof rawCompanyUrl === "string" ? rawCompanyUrl.trim() : "";
   if (!companyUrl) return json({ status: "error", reason: "companyUrl is required", balance: await safeBalance(userId) }, 400);
 
@@ -77,11 +79,23 @@ export async function unlockVerdict(userId: string, callId: string, rawCompanyUr
   const stored = storedVerdict(userId, callId, companyUrl);
   if (stored) return json({ status: "unlocked", verdict: stored, balance: await safeBalance(userId) });
 
+  // 1b. Workspace: the member's monthly limit, checked before any money moves. (userId is the workspace's credit account.)
+  if (memberId) {
+    const lim = checkLimit(userId, memberId);
+    if (!lim.ok) {
+      return json(
+        { status: "limit_reached", balance: await safeBalance(userId), member: lim.name, used: lim.used, limit: lim.limit ?? 0 },
+        403,
+      );
+    }
+  }
+
   // 2. Debit one credit. The key makes a double click one debit; the attempt number makes a retry after a refund a new charge.
   let debitTxnId: string;
   try {
     const d = await debit(userId, `unlock:${userId}:${callId}:${companyUrl}:${attempt(userId, callId, companyUrl)}`, `unlock:${callId}`);
     debitTxnId = d.txnId;
+    if (memberId) recordUsage(userId, memberId, debitTxnId, callId, companyUrl);
   } catch (err) {
     if (err instanceof InsufficientCredits) return json({ status: "insufficient_credits", balance: await safeBalance(userId) }, 402);
     const reason = err instanceof Error ? err.message : "Payment service failed";

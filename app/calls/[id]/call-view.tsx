@@ -35,6 +35,7 @@ type State =
   | { kind: "unlocked"; verdict: Verdict }
   | { kind: "no_credits" }
   | { kind: "refunded"; reason: string }
+  | { kind: "limit"; member: string; used: number; limit: number }
   | { kind: "error"; reason: string };
 
 export function CallView({ callId, companyUrl }: { callId: string; companyUrl: string }) {
@@ -79,6 +80,7 @@ export function CallView({ callId, companyUrl }: { callId: string; companyUrl: s
       if (data.status === "unlocked") setState({ kind: "unlocked", verdict: data.verdict });
       else if (data.status === "insufficient_credits") setState({ kind: "no_credits" });
       else if (data.status === "refunded") setState({ kind: "refunded", reason: data.reason });
+      else if (data.status === "limit_reached") setState({ kind: "limit", member: data.member, used: data.used, limit: data.limit });
       else setState({ kind: "error", reason: data.reason });
     } catch {
       setState({ kind: "error", reason: "We couldn't reach the server." });
@@ -156,6 +158,16 @@ export function CallView({ callId, companyUrl }: { callId: string; companyUrl: s
             {state.kind === "refunded" && (
               <p className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm text-sky-900">
                 We couldn&apos;t verify this verdict, so your credit was refunded. {state.reason}
+              </p>
+            )}
+            {state.kind === "limit" && (
+              <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+                {state.member} has used {state.used} of {state.limit} verdicts this month. No credit was taken. Ask the workspace manager to
+                raise the limit on the{" "}
+                <Link href="/workspace" className="font-semibold underline">
+                  workspace page
+                </Link>
+                .
               </p>
             )}
             {state.kind === "error" && (

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BALANCE_EVENT } from "@/lib/ui/session";
+import { ActingAs } from "@/components/acting-as";
 
 /** Top bar on every screen: name, pitch line and the credit balance (links to /credits). */
 export function SiteHeader() {
@@ -37,6 +38,8 @@ export function SiteHeader() {
           <div className="text-lg font-semibold">Grant Verdict</div>
           <div className="truncate text-sm text-zinc-500">Eligibility tells you if you can apply. Past winners tell you if you should.</div>
         </Link>
+        <div className="flex shrink-0 items-center gap-2">
+        <ActingAs />
         <Link
           href="/credits"
           className="shrink-0 rounded-full border border-zinc-200 px-3 py-1 text-sm hover:border-zinc-900"
@@ -50,6 +53,7 @@ export function SiteHeader() {
             </>
           )}
         </Link>
+        </div>
       </div>
     </header>
   );

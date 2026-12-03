@@ -7,6 +7,7 @@ import { unlockVerdict } from "@/lib/credits/unlock";
 import { scanCompany } from "@/lib/data";
 import { DEMO_USER_ID, PACKS, type Verdict } from "@/lib/types";
 import { watchCall } from "@/lib/watch";
+import { agentId } from "@/lib/workspace";
 
 // Agent access (track B6): an MCP server any AI assistant can connect to.
 //   find_calls   free     the call list for a company website
@@ -82,7 +83,7 @@ function buildServer(): McpServer {
     async ({ call_id, website }) => {
       const companyUrl = normaliseUrl(website);
       if (!companyUrl) return { ...text("That doesn't look like a web address."), isError: true };
-      const { body: data } = await unlockVerdict(DEMO_USER_ID, call_id, companyUrl);
+      const { body: data } = await unlockVerdict(DEMO_USER_ID, call_id, companyUrl, agentId(DEMO_USER_ID));
 
       if (data.status === "unlocked") {
         return text(formatVerdict(data.verdict, data.balance), { verdict: data.verdict, balance: data.balance });
@@ -101,6 +102,12 @@ function buildServer(): McpServer {
           status: "refunded",
           balance: data.balance,
         });
+      }
+      if (data.status === "limit_reached") {
+        return text(
+          `Monthly limit reached for ${data.member}: ${data.used} of ${data.limit} verdicts used this month. Ask the workspace manager to raise the limit.`,
+          { status: "limit_reached", used: data.used, limit: data.limit },
+        );
       }
       return { ...text(`Verdict failed: ${data.reason}. No credit was used (balance ${data.balance}).`), isError: true };
     },

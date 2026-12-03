@@ -1,5 +1,6 @@
 import { paidVerdict, unlockVerdict } from "@/lib/credits/unlock";
 import { DEMO_USER_ID } from "@/lib/types";
+import { memberFromRequest } from "@/lib/workspace";
 
 // Paywalled verdict (Track B, B2). The money rules live in lib/credits/unlock.ts, shared with agent access.
 
@@ -7,7 +8,8 @@ import { DEMO_USER_ID } from "@/lib/types";
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id: callId } = await params;
   const body = (await req.json().catch(() => ({}))) as { companyUrl?: unknown };
-  const r = await unlockVerdict(DEMO_USER_ID, callId, typeof body.companyUrl === "string" ? body.companyUrl : "");
+  const member = memberFromRequest(req, DEMO_USER_ID); // workspace member picked in the header (no login in the demo)
+  const r = await unlockVerdict(DEMO_USER_ID, callId, typeof body.companyUrl === "string" ? body.companyUrl : "", member);
   return Response.json(r.body, { status: r.httpStatus });
 }
 

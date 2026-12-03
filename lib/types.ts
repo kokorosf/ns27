@@ -96,7 +96,8 @@ export type VerdictResponse =
   | { status: "unlocked"; verdict: Verdict; balance: number }
   | { status: "insufficient_credits"; balance: number } // HTTP 402
   | { status: "refunded"; reason: string; balance: number } // HTTP 200
-  | { status: "error"; reason: string; balance: number }; // HTTP 503
+  | { status: "error"; reason: string; balance: number } // HTTP 503
+  | { status: "limit_reached"; balance: number; member: string; used: number; limit: number }; // HTTP 403: this consultant's monthly limit
 // GET /api/calls/[id]/verdict?companyUrl=…: read-only, never takes a credit. Paid fields only if this user already paid.
 export type VerdictCheckResponse = { status: "unlocked"; verdict: Verdict; balance: number } | { status: "locked"; balance: number };
 
@@ -130,4 +131,20 @@ export interface WatchUpdate { kind: "page" | "search"; title: string; url: stri
 export interface WatchResponse {
   callId: string; watching: boolean; monitors: WatchedMonitor[];
   updates: WatchUpdate[]; // newest first: page changes and new pages found; empty until Keenable's first runs
+}
+
+/** Workspace (lean): the agency's pooled CREEM credits, named members, optional monthly limits per member. No login. */
+export type MemberRole = "manager" | "consultant" | "agent";
+export interface WorkspaceMember {
+  id: string; name: string; role: MemberRole;
+  monthlyLimit: number | null; // null = no limit
+  usedThisMonth: number; // verdicts opened this calendar month (UTC), refunds not counted
+}
+export interface UsageRow {
+  memberId: string; memberName: string; callId: string; callTitle: string | null; companyUrl: string;
+  at: string; refunded: boolean;
+}
+export interface WorkspaceResponse {
+  workspaceId: string; balance: number | null; actingAs: string; // member id
+  members: WorkspaceMember[]; usage: UsageRow[]; // newest first
 }

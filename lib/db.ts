@@ -11,6 +11,8 @@ CREATE TABLE IF NOT EXISTS winners(id INTEGER PRIMARY KEY, call_id TEXT, company
 CREATE TABLE IF NOT EXISTS creem_accounts(user_id TEXT PRIMARY KEY, creem_customer_id TEXT, creem_account_id TEXT);
 CREATE TABLE IF NOT EXISTS unlocks(user_id TEXT, call_id TEXT, company_url TEXT, debit_txn_id TEXT, created_at TEXT, PRIMARY KEY(user_id, call_id, company_url));
 CREATE TABLE IF NOT EXISTS webhook_events(id TEXT PRIMARY KEY, processed_at TEXT);
+CREATE TABLE IF NOT EXISTS members(id TEXT PRIMARY KEY, workspace_id TEXT, name TEXT, role TEXT, monthly_limit INTEGER, created_at TEXT);
+CREATE TABLE IF NOT EXISTS member_usage(debit_txn_id TEXT PRIMARY KEY, workspace_id TEXT, member_id TEXT, call_id TEXT, company_url TEXT, created_at TEXT, refunded INTEGER DEFAULT 0);
 -- Track B: local labels for CREEM credit transactions (CREEM entries carry no reference), one grant per checkout, refunds per unlock attempt.
 CREATE TABLE IF NOT EXISTS credit_log(txn_id TEXT PRIMARY KEY, user_id TEXT, kind TEXT, amount INTEGER, reference TEXT, created_at TEXT);
 CREATE TABLE IF NOT EXISTS grants(checkout_id TEXT PRIMARY KEY, user_id TEXT, pack TEXT, credits INTEGER, created_at TEXT);
