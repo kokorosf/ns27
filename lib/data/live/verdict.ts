@@ -1,0 +1,339 @@
+import * as z from "zod/v4";
+import { getDb } from "@/lib/db";
+import { fetchPages, search, type FetchedPage } from "@/lib/keenable";
+import { extractJson } from "@/lib/llm";
+import { findPublicFinancials, lookupFinnishCompany, type PublicFinancials, type RegistryFacts } from "@/lib/registry";
+import type { CompanyFacts, Effort, Lookalikes, Odds, Rule, Verdict, Winner } from "@/lib/types";
+import { eurPerHour, recommendationFor } from "../score";
+import { normalizeForMatch, numberAppears, quoteAppears } from "../verify";
+import { knownCall, type KnownCall } from "./known-calls";
+
+// Live verdict for one company and one call. Claude reads the pages Keenable fetched;
+// then every quote, number and winner name is checked against those pages in code.
+// Anything that can't be found on its page is dropped, never shown.
+
+const RulesSchema = z.object({
+  rules: z.array(
+    z.object({
+      text: z.string().describe("the rule in plain words, under 15 words"),
+      quote: z.string().describe("the funder's exact words from the page, copied character for character, 8-40 words"),
+      page: z.number().int().describe("number of the CALL PAGE the quote is from"),
+      status: z.enum(["pass", "fail", "unclear"]),
+      why: z.string().describe("one sentence on this company, citing what its website says or doesn't say"),
+    }),
+  ),
+  financials: z
+    .object({
+      snippet: z.number().int().describe("number of the PUBLIC FINANCIALS snippet the figures are from"),
+      year: z.string().nullable().describe("financial year the figures are for, e.g. 2025"),
+      revenueEur: z.number().nullable(),
+      resultEur: z.number().nullable().describe("operating result or net result, negative for a loss"),
+      employees: z.number().int().nullable(),
+    })
+    .nullable()
+    .describe("latest-year figures from PUBLIC FINANCIALS, null if none are given"),
+  effort: z.object({
+    hours: z.number().int().describe("estimated hours to prepare the application"),
+    drivers: z.array(z.string()).describe("2-5 things that drive the effort: page limits, video, interview, consortium, annexes"),
+  }),
+});
+
+const PastRoundSchema = z.object({
+  odds: z
+    .object({
+      page: z.number().int().describe("number of the RESULTS PAGE the numbers are from"),
+      stages: z
+        .array(z.object({ label: z.string().describe("Applied, Invited, Interviewed, Eligible or Funded"), count: z.number().int() }))
+        .describe("the selection funnel in order, first stage = all applications, last = funded"),
+    })
+    .nullable()
+    .describe("null unless the pages state how many applied and how many were funded"),
+  winners: z.array(
+    z.object({
+      company: z.string().describe("winner's name exactly as written on the page"),
+      country: z.string().nullable(),
+      page: z.number().int().describe("number of the WINNERS PAGE that names it"),
+      similarity: z.number().int().min(0).max(10).describe("how similar to this company: field, technology, country, stage"),
+      whySimilar: z.string().describe("one short phrase"),
+    }),
+  ),
+  lookalikesSummary: z
+    .string()
+    .nullable()
+    .describe('one sentence like "6 of 35 winners were Nordic; about 15 worked on energy or climate"; null if no winners'),
+});
+
+export async function buildVerdictLive(callId: string, companyUrl: string): Promise<Verdict> {
+  const call = loadCall(callId);
+  const sources = await sourcesFor(call);
+
+  const urls = unique([companyUrl, ...sources.rulesUrls, ...sources.resultsUrls, ...sources.winnersUrls]);
+  const fetched = await fetchPages(urls.slice(0, 20), { maxChars: 25_000 });
+  const page = (u: string) => fetched[urls.indexOf(u)];
+  const company = page(companyUrl);
+  if (!company?.content) throw new Error(`Could not read the company website ${companyUrl}`);
+
+  const rulesPages = sources.rulesUrls.map(page).filter(ok);
+  const resultsPages = sources.resultsUrls.map(page).filter(ok);
+  const winnersPages = sources.winnersUrls.map(page).filter(ok);
+  if (rulesPages.length === 0) throw new Error(`Could not read the call page ${call.url}`);
+
+  const registry = await lookupFinnishCompany(companyUrl, company.title).catch(() => null);
+  const financials = registry ? await findPublicFinancials(registry).catch(() => null) : null;
+
+  const companyBlock = `COMPANY WEBSITE ${company.finalUrl}\n"""\n${company.content}\n"""\n\n${registerBlock(registry, financials)}`;
+  const today = new Date().toISOString().slice(0, 10);
+
+  const [rulesOut, pastOut] = await Promise.all([
+    extractJson(
+      `Today is ${today}. You screen one company against one funding call for a grant consultant.
+
+CALL: ${call.title} (${call.funder})
+${call.note ? `NOTE: ${call.note}\n` : ""}
+${numbered("CALL PAGE", rulesPages)}
+
+${companyBlock}
+
+List between 4 and 8 of the call's eligibility rules and hard requirements, most decisive first. Go through each of these and include every one the CALL PAGES state:
+- who may apply (legal form, single company or consortium, partners needed)
+- company size (SME, mid-cap, start-up age)
+- where the applicant must be established or registered
+- technology or product maturity (TRL, prototype, validation)
+- topic or scope the project must fit
+- money: co-financing, own funding, minimum or maximum budget
+- exclusions (companies in difficulty, previous winners, sectors not funded)
+For each rule, quote the funder's exact words from a CALL PAGE: one sentence or list item, copied character for character. Do not paraphrase, translate, shorten mid-sentence or fix typos. If you cannot quote a rule, leave it out.
+Status: pass if the website, the official register or the public financials show the company meets it; fail if they show it doesn't; unclear if they don't say. In "why", name which of these you used.
+Financials: copy the latest year's revenue, result and headcount from PUBLIC FINANCIALS if given.
+Effort: estimate the hours to prepare the application from what the pages say about the process.`,
+      RulesSchema,
+      { effort: "medium" },
+    ),
+    resultsPages.length + winnersPages.length === 0
+      ? Promise.resolve(null)
+      : extractJson(
+          `You summarise the previous round of a funding call for a grant consultant.
+
+CALL: ${call.title} (${call.funder})
+PREVIOUS ROUND: ${sources.roundLabel ?? "the most recent round on these pages"}
+
+${numbered("RESULTS PAGE", resultsPages)}
+
+${numbered("WINNERS PAGE", winnersPages)}
+
+${companyBlock}
+
+1. odds: the selection funnel of that round, using only numbers written on a RESULTS PAGE. null if the pages don't give both the number of applications and the number funded.
+2. winners: up to 8 winners named on a WINNERS PAGE, most similar to this company first. Copy each name exactly as written.
+3. lookalikesSummary: one sentence counting how many winners resemble this company (country or region, field). Only counts you can read off the pages.`,
+          PastRoundSchema,
+          { effort: "low" },
+        ),
+  ]);
+
+  // ---- verify rules: the quote must be on the page it cites ----
+  const rules: Rule[] = [];
+  for (const r of rulesOut.rules) {
+    const cited = rulesPages[r.page - 1];
+    const home = cited && quoteAppears(r.quote, cited.content) ? cited : rulesPages.find((p) => quoteAppears(r.quote, p.content));
+    if (!home) {
+      if (process.env.DEBUG_VERDICT) console.warn(`[verdict] dropped rule, quote not on page ${r.page}: "${r.quote}"`);
+      continue;
+    }
+    rules.push({ text: r.text, status: r.status, why: r.why, source: { url: home.url, title: home.title ?? undefined, quote: r.quote } });
+  }
+
+  // ---- verify odds: every count must be written on its page ----
+  let odds: Odds | null = null;
+  const o = pastOut?.odds;
+  if (o && o.stages.length >= 2) {
+    const home = resultsPages[o.page - 1];
+    const stages = home ? o.stages.filter((s) => s.count > 0 && numberAppears(s.count, home.content)) : [];
+    if (home && stages.length >= 2 && stages[0].count >= stages[stages.length - 1].count) {
+      odds = {
+        round: sources.roundLabel ?? "Previous round",
+        stages,
+        successRate: stages[stages.length - 1].count / stages[0].count,
+        source: { url: home.url, title: home.title ?? undefined },
+      };
+    }
+  }
+
+  // ---- verify winners: the name must be on its page ----
+  const winners: Winner[] = [];
+  for (const w of pastOut?.winners ?? []) {
+    const home = winnersPages[w.page - 1] ?? winnersPages.find((p) => nameAppears(w.company, p.content));
+    if (!home || !nameAppears(w.company, home.content)) continue;
+    winners.push({
+      company: w.company,
+      country: w.country,
+      year: sources.roundYear ?? new Date().getFullYear(),
+      amountEur: null,
+      source: { url: home.url, title: home.title ?? undefined },
+      whySimilar: w.whySimilar,
+    });
+  }
+  const ranked = [...winners].sort(
+    (a, b) => (similarity(pastOut, b.company) ?? 0) - (similarity(pastOut, a.company) ?? 0),
+  );
+  const lookalikes: Lookalikes | null =
+    ranked.length > 0 ? { summary: pastOut?.lookalikesSummary ?? `${ranked.length} past winners found.`, closest: ranked.slice(0, 3) } : null;
+
+  const companyFacts = factsFrom(registry, financials, rulesOut.financials);
+
+  const effort: Effort = { hours: Math.max(1, rulesOut.effort.hours), drivers: rulesOut.effort.drivers };
+  const recommendation = recommendationFor(rules);
+  const verdict: Verdict = {
+    callId,
+    companyUrl,
+    recommendation,
+    headline: headlineFor(recommendation, rules, call.note ?? null),
+    rules,
+    odds,
+    winners: ranked,
+    lookalikes,
+    effort,
+    eurPerHour: eurPerHour(call.amountEur, odds?.successRate ?? null, effort.hours),
+    createdAt: new Date().toISOString(),
+    companyFacts,
+  };
+  saveVerdict(verdict);
+  return verdict;
+}
+
+// ---------- helpers ----------
+
+interface CallInfo {
+  id: string;
+  title: string;
+  funder: string;
+  url: string;
+  amountEur: number | null;
+  note?: string;
+  known?: KnownCall;
+}
+
+function loadCall(callId: string): CallInfo {
+  const k = knownCall(callId);
+  if (k) return { id: k.id, title: k.title, funder: k.funder, url: k.url, amountEur: k.amountEur, note: k.note, known: k };
+  const row = getDb().prepare("SELECT id, title, funder, url, amount_eur FROM calls WHERE id = ?").get(callId) as
+    | { id: string; title: string; funder: string; url: string; amount_eur: number | null }
+    | undefined;
+  if (!row) throw new Error(`Unknown call id: ${callId}. Run a scan first.`);
+  return { id: row.id, title: row.title, funder: row.funder, url: row.url, amountEur: row.amount_eur };
+}
+
+async function sourcesFor(call: CallInfo) {
+  if (call.known) {
+    return {
+      rulesUrls: call.known.rulesUrls,
+      resultsUrls: call.known.resultsUrls,
+      winnersUrls: call.known.winnersUrls,
+      roundLabel: call.known.roundLabel,
+      roundYear: call.known.roundYear,
+    };
+  }
+  // Unknown call: look for the previous round's results on the web.
+  const found = await search(`${call.title} ${call.funder} results applications received projects selected for funding`, {
+    maxResults: 6,
+  }).catch(() => []);
+  const past = found.filter((r) => r.url !== call.url).slice(0, 2).map((r) => r.url);
+  return { rulesUrls: [call.url], resultsUrls: past, winnersUrls: past, roundLabel: null, roundYear: null };
+}
+
+function registerBlock(r: RegistryFacts | null, f: PublicFinancials | null): string {
+  if (!r) return "OFFICIAL REGISTER: company not found in the Finnish Trade Register (it may be registered elsewhere).";
+  const lines = [
+    `OFFICIAL REGISTER (Finnish Trade Register, ${r.sourceUrl})`,
+    `name: ${r.name}; business ID: ${r.businessId}; legal form: ${r.legalForm ?? "?"}; registered: ${r.registered ?? "?"};`,
+    `home town: ${r.city ?? "?"}; industry: ${r.industry ?? "?"}; status: ${r.active ? "active" : "not active"}${r.situations.length ? `; ${r.situations.join(", ")}` : ""}`,
+  ];
+  const snippets = f?.snippets ?? [];
+  lines.push(
+    snippets.length
+      ? `PUBLIC FINANCIALS\n${snippets.map((s, i) => `${i + 1}. ${s.url}\n   ${s.text}`).join("\n")}`
+      : "PUBLIC FINANCIALS: none found.",
+  );
+  return lines.join("\n");
+}
+
+/** Register facts plus the financial figures Claude read, keeping only figures written in the cited snippet. */
+function factsFrom(
+  r: RegistryFacts | null,
+  f: PublicFinancials | null,
+  read: z.infer<typeof RulesSchema>["financials"],
+): CompanyFacts | null {
+  if (!r) return null;
+  const snippet = read ? f?.snippets[read.snippet - 1] : undefined;
+  const keep = (n: number | null) => (n != null && snippet && numberAppears(Math.abs(Math.round(n)), snippet.text) ? n : null);
+  const revenueEur = keep(read?.revenueEur ?? null);
+  const resultEur = keep(read?.resultEur ?? null);
+  const employees = keep(read?.employees ?? null);
+  const anyFigure = revenueEur != null || resultEur != null || employees != null;
+  return {
+    name: r.name,
+    businessId: r.businessId,
+    registered: r.registered,
+    legalForm: r.legalForm,
+    industry: r.industry,
+    city: r.city,
+    active: r.active,
+    flags: r.situations,
+    revenueEur,
+    resultEur,
+    employees,
+    financialYear: anyFigure ? (read?.year ?? null) : null,
+    source: { url: r.sourceUrl, title: "Finnish Trade Register (YTJ)" },
+    financialsSource: anyFigure && snippet ? { url: snippet.url, title: snippet.title || undefined } : null,
+  };
+}
+
+function numbered(label: string, pages: FetchedPage[]): string {
+  if (pages.length === 0) return `(no ${label.toLowerCase()} available)`;
+  return pages.map((p, i) => `${label} ${i + 1}: ${p.finalUrl}\n"""\n${p.content}\n"""`).join("\n\n");
+}
+
+function ok(p: FetchedPage | undefined): p is FetchedPage {
+  return Boolean(p && p.content);
+}
+
+function unique(xs: string[]): string[] {
+  return [...new Set(xs)];
+}
+
+function nameAppears(name: string, text: string): boolean {
+  const n = normalizeForMatch(name).replace(/\b(oy|ab|aps|as|gmbh|sas|srl|ltd|bv|sa|ag|oyj)\b\.?/g, "").trim();
+  return n.length >= 3 && normalizeForMatch(text).includes(n);
+}
+
+function similarity(past: z.infer<typeof PastRoundSchema> | null, company: string): number | undefined {
+  return past?.winners.find((w) => w.company === company)?.similarity;
+}
+
+function headlineFor(rec: Verdict["recommendation"], rules: Rule[], note: string | null): string {
+  const failed = rules.find((r) => r.status === "fail");
+  const unclear = rules.find((r) => r.status === "unclear");
+  const prefix = note ? `${note.split(".")[0]}. ` : "";
+  if (rec === "dont_apply" && failed) return `${prefix}Don't apply yet: ${lower(failed.text)}.`;
+  if (rec === "apply_with_fixes" && unclear) return `${prefix}Apply, but first confirm: ${lower(unclear.text)}.`;
+  return `${prefix}Apply: all ${rules.length} checked rules pass.`;
+}
+
+function lower(s: string): string {
+  const t = s.trim().replace(/\.$/, "");
+  return t.charAt(0).toLowerCase() + t.slice(1);
+}
+
+function saveVerdict(v: Verdict): void {
+  const db = getDb();
+  db.prepare(
+    `INSERT INTO verdicts(call_id, company_url, json, created_at) VALUES (?, ?, ?, ?)
+     ON CONFLICT(call_id, company_url) DO UPDATE SET json = excluded.json, created_at = excluded.created_at`,
+  ).run(v.callId, v.companyUrl, JSON.stringify(v), v.createdAt);
+  const del = db.prepare("DELETE FROM winners WHERE call_id = ?");
+  const ins = db.prepare("INSERT INTO winners(call_id, company, country, year, amount_eur, source_url) VALUES (?, ?, ?, ?, ?, ?)");
+  db.transaction(() => {
+    del.run(v.callId);
+    for (const w of v.winners) ins.run(v.callId, w.company, w.country, w.year, w.amountEur, w.source.url);
+  })();
+}

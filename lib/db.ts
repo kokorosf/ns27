@@ -1,0 +1,33 @@
+import fs from "node:fs";
+import path from "node:path";
+import Database from "better-sqlite3";
+
+// CREEM holds the credit balance (Customer Credits API). SQLite only maps our user to the
+// CREEM customer and credit account, and records unlocks and processed webhook events.
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS calls(id TEXT PRIMARY KEY, title TEXT, funder TEXT, url TEXT UNIQUE, deadline TEXT, amount_eur INTEGER, summary TEXT);
+CREATE TABLE IF NOT EXISTS verdicts(id INTEGER PRIMARY KEY, call_id TEXT, company_url TEXT, json TEXT, created_at TEXT, UNIQUE(call_id, company_url));
+CREATE TABLE IF NOT EXISTS winners(id INTEGER PRIMARY KEY, call_id TEXT, company TEXT, country TEXT, year INTEGER, amount_eur INTEGER, source_url TEXT);
+CREATE TABLE IF NOT EXISTS creem_accounts(user_id TEXT PRIMARY KEY, creem_customer_id TEXT, creem_account_id TEXT);
+CREATE TABLE IF NOT EXISTS unlocks(user_id TEXT, call_id TEXT, company_url TEXT, debit_txn_id TEXT, created_at TEXT, PRIMARY KEY(user_id, call_id, company_url));
+CREATE TABLE IF NOT EXISTS webhook_events(id TEXT PRIMARY KEY, processed_at TEXT);
+`;
+
+let db: Database.Database | null = null;
+
+/** Opens the SQLite database once per process and makes sure the schema exists. DB_PATH defaults to data/app.db. */
+export function getDb(): Database.Database {
+  if (db) return db;
+  const file = process.env.DB_PATH || "data/app.db";
+  if (file !== ":memory:") fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
+  db = new Database(file);
+  db.pragma("journal_mode = WAL");
+  db.exec(SCHEMA);
+  return db;
+}
+
+/** Tests only: drop the open handle so the next getDb() starts from a fresh database. */
+export function resetDbForTests(): void {
+  db?.close();
+  db = null;
+}
