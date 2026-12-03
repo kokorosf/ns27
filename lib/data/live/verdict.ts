@@ -172,7 +172,7 @@ CALL: ${call.title} (${call.funder})
 ${call.note ? `NOTE: ${call.note}\n` : ""}
 ${numbered("CALL PAGE", rulesPages)}
 
-${companyBlock}
+${winnersPages.length ? `PREVIOUS ROUND'S WINNERS (to check rules that exclude earlier winners)\n${winnersPages.map((p) => `${p.finalUrl}\n"""\n${p.content.slice(0, 8_000)}\n"""`).join("\n")}\n\n` : ""}${companyBlock}
 
 List between 4 and 8 of the call's eligibility rules and hard requirements, most decisive first.${
         call.known?.keyRules?.length
@@ -189,6 +189,7 @@ List between 4 and 8 of the call's eligibility rules and hard requirements, most
 For each rule, quote the funder's exact words from a CALL PAGE: one sentence or list item, copied character for character. Do not paraphrase, translate, shorten mid-sentence or fix typos. If you cannot quote a rule, leave it out.
 Status: pass if the website, the official register or the public financials show the company meets it; fail if they show it doesn't; unclear if they don't say. In "why", name which of these you used.
 Requirements about the application itself (how and where to submit, page limits, project duration, which module or topic to choose, documents to attach) and the funding's own design (maximum or minimum grant, equity ranges, funding rates, project cost ranges) are not facts about the company: never mark them pass, and leave them out of the list. Mention them under effort if they matter.
+If the call excludes companies that won an earlier round and the company is named among the PREVIOUS ROUND'S WINNERS, that rule is fail.
 A mandatory requirement the company must already have in place to apply (a consortium with partners in other countries, a co-applicant) is fail when the website names no such partners: say what is missing and how to get it. Something only encouraged or recommended is never fail, at most unclear.
 Effort: break the hours down by part of the work, and label them as estimates.
 For every fail or unclear rule, add "ask": the one question a consultant would ask the client on the first call to settle it. If the NOTE says the call has closed, ask about preparing for the next edition (partners, budget, documents), never about the closed round's deadlines or submissions. Pick the input that fits the answer: yesno for a yes/no fact (set passIf); number for a count or amount with a limit in the rule (staff, budget in EUR, TRL; set op and threshold, and min/max when a slider makes sense); choice for 2-4 distinct answers that lead to different outcomes; text only when nothing else fits.

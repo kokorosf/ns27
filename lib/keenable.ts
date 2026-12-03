@@ -21,12 +21,19 @@ function apiKey(): string {
 }
 
 async function post<T>(path: string, body: unknown, timeoutMs = 60_000): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-API-Key": apiKey() },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(timeoutMs),
-  });
+  let res: Response;
+  // On 429 Keenable says to wait the Retry-After seconds and retry (https://docs.keenable.ai/errors.md).
+  for (let attempt = 0; ; attempt++) {
+    res = await fetch(`${BASE}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-API-Key": apiKey() },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (res.status !== 429 || attempt >= 3) break;
+    const wait = Math.min(10, Number(res.headers.get("retry-after")) || 1 + attempt);
+    await new Promise((r) => setTimeout(r, wait * 1000));
+  }
   if (res.status === 403 && path.startsWith("/v1/time-machine")) throw new FeatureNotEnabled("Time Machine");
   if (!res.ok) {
     const text = await res.text().catch(() => "");
