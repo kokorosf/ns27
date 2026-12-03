@@ -65,8 +65,9 @@ Winners like you   3 funded district-heating projects we found, all led by a res
    Utilifeed (SE), AI digital twin for district heating: partner in TRAINING (CETP 2022, €1.63M);
                    earlier a Vinnova grant of SEK 300,000 (2017–18)                              [source] [source]
    REBUILT (CETP 2023), led by VTT Finland, FI/NO/DE, €2.15M                                     [source]
-   Polar Night Energy (FI): €4.2M R&D project, half funded by Business Finland                    [source]
+   Polar Night Energy (FI): Business Finland Tempo grant first, then Business Finland R&D funding  [source]
    Pattern: small national grant first, then an international consortium.
+   Next step for you: Business Finland Sprint Grant (open, continuous) before CETP 2027.  (our inference)
 
 Effort   pre-proposal max 10 pages + full proposal (IPR, data management, gender, risk) + consortium work
          ~N h (working shown; hour rates are our assumption)                                       [sources]
@@ -87,8 +88,9 @@ Rules
 Odds, whole Accelerator, May–July 2026 cut-off (not the Challenge alone)
               453 full applications → 88 interviews (19%) → 35 funded (40% of interviews, 7.7% overall)  [source]
 
-Winners like you   6 of 35 were Nordic; 1 Finnish (Carbonaide Oy). Closest by sector: Unbound Potential (CH, grid
-                   energy storage), Modvion (SE, wind towers), Pulsetrain (DE, battery systems)                  [source PDF]
+Winners like you   Last round: 6 of 35 Nordic, 1 Finnish (Carbonaide Oy)                                     [source PDF]
+                   All rounds: 63 Finnish companies have won; closest to you: CeLLife Technologies (battery
+                   diagnostics, 2025), Geyser Batteries (2025), SKYFORA (weather intelligence, won 2022 and 2026)  [source]
 Tip                A similar funded AI-for-energy project (Vinnova 2025-01019, Umeå Energi) was built to meet the
                    EU AI Act's high-risk rules: say how you will.                                                [source]
 
@@ -101,8 +103,8 @@ Effort   short proposal (Part B max 10 pages, 10 slides, 3-min video) → full p
 
 - CETP funnel 378 → 121 → 109 → 50 and module 6 in the top three **[checked]**. Business Finland €5M in the module **[checked]**. Yearly openings 2022–2026 **[checked]**. June 2027 is **[derived]**. The CETP news page has a wrong year ("11 June 2026") that contradicts three other sources: cross-check dates.
 - CETP rules (≥€100,000 for SMEs, financing secured, 36 months, consortium) **[checked]** on Business Finland's 2026 call page.
-- TRAINING, REBUILT, NewHeatIntegrated budgets and leads, Utilifeed's role and Vinnova grant **[checked]**. Polar Night €4.2M, half Business Finland: from polarnightenergy.com and electricityinfo.org (oliverplan round 3) **[unverified]**; recheck against the Business Finland case page linked in `research/nordic-national-winners.md` before it goes on the card.
-- EIC 453 → 88 → 35, 6 Nordic, 1 Finnish **[checked]** (announcement + PDF). Smart Cities text and LoI wording **[checked]** (EIC page). 2027 cut-offs **[checked]** (info-day PDF). 1 December batch and "GO in hand" are from EUnita's analysis **[unverified as a primary source]**. Effective deadline **[derived]**.
+- TRAINING, REBUILT, NewHeatIntegrated budgets and leads, Utilifeed's role and Vinnova grant **[checked]**. Polar Night's path, a Business Finland Tempo grant and then Business Finland R&D support **[checked]**, is on Business Finland's case page (oliverplan round 12). The "€4.2M, half Business Finland" figure is only from the company's own site **[unverified]**: keep it off the card. Sprint Grant as the next step is **[our inference]**; the call exists **[checked]**.
+- EIC 453 → 88 → 35, 6 Nordic, 1 Finnish **[checked]** (announcement + PDF). Smart Cities text and LoI wording **[checked]** (EIC page). 2027 cut-offs **[checked]** (info-day PDF). Monthly short-proposal batches "with evaluations starting in the first week of each month" and results "within 4 to 6 weeks" **[checked]** (EIC's 16 November announcement). The exact 1 December batch date is from EUnita **[unverified]** but follows from that rule. Effective deadline **[derived]**. 63 Finnish EIC winners and the CeLLife, Geyser and SKYFORA entries are from eiceu.com **[checked]**; matching them to the sample company is our classification.
 - EIC effort estimates: 120–200 h (startupik), 300–500 h (grantalist) **[unverified]** (blog posts); 250 h midpoint and €770/h **[derived]**. EIC grant "up to €2.5M" is an upper bound, so €/h is an upper bound too: label it.
 - Four rows in the official EIC PDF carry a wrong website (`www.consumers-protection.org`) **[checked]**. The card shows those winners' websites as "unverified".
 
@@ -110,17 +112,17 @@ Effort   short proposal (Part B max 10 pages, 10 slides, 3-min video) → full p
 
 ## 4. Our edge, honestly
 
-**Not an edge (don't lead with these):** matching calls from a website (Granter's free QuickMatch does it **[checked]**), past winners and odds for **EU programmes** (GrantMatcher shows both, €149/month for consultants **[checked]**), per-report pricing alone (EUnita **[checked]**), deadline alerts, AI drafting, "every claim has a source", Nordic focus as a slogan.
+**Not an edge (don't lead with these):** matching calls from a website (Granter's free QuickMatch does it **[checked]**; **AllGrants** by Dealflow does it free from a website for 1,400+ EU and national grants and says it analyses "previous winners" **[checked]**, oliverplan round 9), past winners and odds for **EU programmes** (GrantMatcher shows both, €149/month for consultants **[checked]**), per-report pricing alone (EUnita **[checked]**), deadline alerts, AI drafting, "every claim has a source", Nordic focus as a slogan.
 
 **What is ours, ranked:**
 
-1. **National and partnership calls, read live from the web.** GrantMatcher says in its own words it doesn't cover national schemes outside ES/PT/FR/DE and gives "No estimate" for national calls **[checked]**. CETP and DUT publish their funnels and winners on their own sites **[checked]**, and Vinnova and Innovationsfonden publish winners **[checked]**. Whether GrantMatcher covers CETP/DUT is **[unverified]**: say "national calls" in the pitch, not "CETP".
-2. **Winners like you as advice, not a list.** "Winners like you joined a VTT-led consortium after a small national grant" turns past winners into a next step. GrantMatcher only adjusts its odds for similarity **[checked]**.
-3. **Effort hours, effective deadline and € per hour.** None of GrantMatcher, EUnita or Granter shows hours or value per hour **[checked]**; EUnita shows "Effort: Very high" only **[checked]**.
-4. **Quotes checked word for word against the fetched page** (Alex's rule). EUnita paraphrases; Granter shows no sources **[checked]**.
-5. **One check, refunded if unverifiable, buyable by an agent.** Competitors are subscriptions; EUnita's packs can't be bought yet **[checked]**.
+1. **Neutral: we sell only the check, never the writing.** Every competitor is also a consultancy selling its own writing: AllGrants (Dealflow's writers), GrantMatcher ("Work with our experts"), Granter (AI Grant Consultant, €1,500/year + success fee), EUnita (consultancy) **[checked]**, oliverplan round 9. A consultant who screens a prospect with them hands that lead to a competitor. Pitch line: *"Every grant tool is a funnel for its owner's consultancy. We're the one consultants can use without feeding a competitor."* Check any new tool before saying "only".
+2. **National and partnership calls, read live from the web.** Coverage map (oliverplan round 11): GrantMatcher national = ES/PT/FR/DE **[checked]**; Granter QuickMatch = Portugal **[unverified]**; EUnita = Romania **[checked]**; AllGrants = multi-country programmes, and a Keenable search found no Business Finland calls **[a signal, not proof]**; eiceu.com = EIC only **[checked]**. **Us: Finland, Sweden, Denmark** (Business Finland, Vinnova, Innovationsfonden) plus CETP and DUT. Whether GrantMatcher covers CETP/DUT is **[unverified]**: say "national calls" in the pitch, not "CETP".
+3. **Effort hours, effective deadline and € per hour.** None of GrantMatcher, EUnita or Granter shows hours or value per hour **[checked]**; EUnita shows "Effort: Very high" only **[checked]**. AllGrants says it shows "what it takes to apply" **[checked]** with no hours seen, so don't claim "nobody shows effort"; claim hours and € per hour.
+4. **How winners like you got in, not just a list.** "Winners like you joined a VTT-led consortium after a small national grant" turns past winners into a next step. GrantMatcher only adjusts its odds for similarity **[checked]**; AllGrants mentions previous winners without detail we've seen.
+5. **Quotes checked word for word against the fetched page** (Alex's rule), **refunded if unverifiable, buyable by an agent through CREEM.** EUnita paraphrases; Granter shows no sources; competitors are subscriptions or free funnels **[checked]**.
 
-If a judge says "this isn't a technical moat": agree. The edge is coverage of national calls, the content of the card and the packaging. Each call is profiled once and reused for every later check (Alex).
+If a judge says "this isn't a technical moat": agree. The edge is neutrality, coverage of national calls, the content of the card and the packaging. Each call is profiled once and reused for every later check (Alex).
 
 **Side-by-side slide** (Koko's idea 10): same company, same EIC call. EUnita: "Worth checking, 4/5 subject fit" (screenshot `research/eunita-check/11-matcher-report-part1.jpg`). Ours: funnel odds, hours, €/h, winners, effective deadline.
 
@@ -150,14 +152,14 @@ If a judge says "this isn't a technical moat": agree. The edge is coverage of na
 
 The reversal on the usage page comes from a rehearsal run against a call whose rules page we can't verify, done before the pitch. **Don't stage a fake failure live.**
 
-**Q&A ammo:** GrantMatcher (EU yes, national no, subscription); "checks are free today" (free for the client, not the consultant); "how do you know it's right" (we don't predict; quotes are checked, odds are published numbers, gaps say "not published"); "why Keenable" (JavaScript pages, PDFs, Finnish, 11 sites in 6 s **[checked]**); Horizon Europe interim evaluation: 32% find applying more burdensome than H2020, 48% spend >10% of budget on admin (**[unverified]**, from upsmart.digital's report of SWD(2025) 110; don't use the "44%" figure).
+**Q&A ammo:** "AllGrants is free" (free because it feeds Dealflow's writing team; we sell only the check, so consultants can use us); "what about the Innovation Fund SME call published today?" (open its card live: the €2.5M capex floor fails for a software company, so "don't apply", which saves the consultant a wasted lead); GrantMatcher (EU yes, national no, subscription); "checks are free today" (free for the client, not the consultant); "how do you know it's right" (we don't predict; quotes are checked, odds are published numbers, gaps say "not published"); "why Keenable" (JavaScript pages, PDFs, Finnish, 11 sites in 6 s **[checked]**); Horizon Europe interim evaluation: 32% find applying more burdensome than H2020, 48% spend >10% of budget on admin (**[unverified]**, from upsmart.digital's report of SWD(2025) 110; don't use the "44%" figure).
 
 ## 7. Scope (now → 16:00 freeze)
 
 ### Must have (the demo breaks without it)
 
 1. **Merge Task 0** from `alex-branch` into `main`.
-2. **Seed data** `data/seed/` from `research/`: the call catalogue (EIC Smart Cities, CETP Heating & cooling, DUT 2026 (deadline still to check), EU Innovation Fund SME call), each call's odds with source, its yearly-opening history, its documents list for effort, and the winners tables (EIC 35, CETP district-heating projects, Nordic national winners). Every row keeps its source URL.
+2. **Seed data** `data/seed/` from `research/`: the call catalogue, five real calls (oliverplan rounds 12–13): EIC Smart Cities; CETP Heating & cooling; **Business Finland Sprint Grant** (open, continuous; €75–100k at 75%; the sample company passes every rule → paid verdict "apply"); **EU Innovation Fund SME call IF26** (published 3 Dec 2026, €200M, capex €2.5–20M, deadlines end of March and end of September 2027 → paid verdict "don't apply", capex floor); DUT 2026 (closed 17 Nov 2026 → free list says "expect DUT 2027 around September 2027 (derived)"). **Verdicts stay behind the paywall:** the free list shows only title, funder, deadline, amount, fit reason and open / not-open status, never the recommendation (hard rule 4)., each call's odds with source, its yearly-opening history, its documents list for effort, and the winners tables (EIC 35, CETP district-heating projects, Nordic national winners). Every row keeps its source URL.
 3. **Live scan:** Keenable fetch of the sample site → Claude profile → match against the seeded catalogue (plus Keenable search as a bonus, should-have 3) → free list with `fitReason` and the recurring badge.
 4. **Live verdict:** Keenable fetch of the call's rules page → Claude extracts rules with exact quotes → **quote check** (normalised whitespace and case; a rule whose quote isn't in the page is dropped or marked `unclear`) → pass/fail/unclear for the company. Odds and winners from seed, winners-like-you advice from Claude, effort from the documents list, €/h.
 5. **CREEM:** test products p1/p10/p50, checkout, webhook (signature, event ids stored, one grant per checkout), credit account, debit per verdict, `reverse` on refund, return-page fallback.
@@ -223,3 +225,4 @@ Recommended owners (decision 2): **A = Oliver** (ran all the Keenable research),
 7. **Contract changes (additive):** `Verdict.effectiveDeadline?: {date, why, source} | null` (added to `PAID_KEYS`), `ScanResponse.checked?` and `excluded?`, `CreditsResponse {balance, entries}` for the usage page; effort range and working go in `effort.drivers`. *Recommend yes:* Alex's shapes plus the usage-page response.
 8. **One plan file for agents:** keep `FINAL_PLAN.md` and point `combinedplan.md` at it when `alex-branch` is merged. *Recommend yes:* two plans will drift.
 9. **Seed + live hybrid:** live Keenable fetch for the company and rules pages, seeded odds and winners from today's research, SELECT live as should-have. *Recommend yes:* it keeps the 13:30 checkpoint realistic while every fact still comes from Keenable with a source.
+10. **Lead the business case with neutrality** (research round 9): keep the pitch line, and add "we sell only the check, never the writing" as the reason consultants pick us. *Recommend yes.*

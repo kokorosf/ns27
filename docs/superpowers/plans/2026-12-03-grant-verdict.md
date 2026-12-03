@@ -15,7 +15,7 @@
 `FINAL_PLAN.md` merged Alex's, Oliver's and Koko's ideas. What changed in this plan:
 
 1. **Task 0 is done** on `origin/alex-branch` (commit `7e74108`, Next.js 16.5). Merge it into `main`; nobody redoes Task 0.
-2. **Demo calls (ids from Alex's `combinedplan.md`):** `eic-challenge-smart-cities` (EIC Accelerator Challenge: Climate-Neutral and Smart Cities, replacing `eic-accelerator`) and `cetp` (CETPartnership Heating & cooling, replacing `bf-tempo` / `bf-sprint-grant`). Rename them in the mocks and `tests/contract.test.ts`.
+2. **Demo calls (ids from Alex's `combinedplan.md`):** `eic-challenge-smart-cities` (EIC Accelerator Challenge: Climate-Neutral and Smart Cities, replacing `eic-accelerator`) and `cetp` (CETPartnership Heating & cooling). `bf-sprint-grant` stays as a real third call (research round 13), plus `if26-sme`. Rename and add them in the mocks and `tests/contract.test.ts`. The recommendation never appears in the free list.
 3. **Contract additions (additive only, so nothing breaks):** `Verdict.effectiveDeadline?` (added to `PAID_KEYS`), `ScanResponse.checked?` and `excluded?`, and `CreditsResponse` with CREEM ledger entries. The effort range and per-document working go in `effort.drivers` (no type change). `RecurringInfo` is now filled from published call pages, not only Time Machine.
 4. **Track A:** new Task A1 seeds calls, odds, openings, documents and winners from `research/`; A3 adds the word-for-word quote check; A4 adds the effective deadline and effort with the working shown; A6 builds the recurring badge from published pages, with Time Machine as an extra.
 5. **Track B:** `GET /api/credits` also returns CREEM `entries` for the usage page; B1 decides by 12:00 whether to fall back to a SQLite ledger.
@@ -201,11 +201,11 @@ test("mock verdict for eic-accelerator has stage odds", async () => {
 
 Most demo data was already found and checked (see `research/` and `FINAL_PLAN.md` section 3). Turn it into seed files instead of searching again.
 
-- [ ] `data/seed/calls.json`: EIC Smart Cities, CETP Heating & cooling, DUT 2026, EU Innovation Fund SME call, each with funder, rules-page URL, deadline (or `null`), amount, and `openings` (CETP 2022–2026 from `research/cetp-district-heating-winners.md`).
+- [ ] `data/seed/calls.json`: five real calls (`FINAL_PLAN.md` section 7, must-have 2): EIC Smart Cities, CETP Heating & cooling, Business Finland Sprint Grant (`bf-sprint-grant`, keep Alex's id), EU Innovation Fund SME call IF26 (`if26-sme`), and DUT 2026 (closed), each with funder, rules-page URL, deadline (or `null`), amount, and `openings` (CETP 2022–2026 from `research/cetp-district-heating-winners.md`).
 - [ ] `data/seed/odds.json`: EIC 453 → 88 → 35 and CETP 378 → 121 → 109 → 50, each with its source URL.
 - [ ] `data/seed/winners.json`: the 35 EIC winners (from the PDF text in `research/eic-accelerator-winners-2026-nov.md`; mark the four `consumers-protection.org` websites as unverified), the CETP district-heating projects, and the Nordic national winners. Every row keeps `source_url`.
 - [ ] `data/seed/documents.json`: the documents each call needs (EIC short and full proposal, interview; CETP pre-proposal and full proposal) with their sources, for the effort estimate.
-- [ ] Rename the mocks to `eic-challenge-smart-cities` and `cetp` in `lib/data/mock.ts` (CETP replaces `bf-sprint-grant`) and update `tests/contract.test.ts`, which calls `buildVerdict("eic-accelerator", …)`. If Alex has already pushed `lib/data/live/known-calls.ts`, put the seed there instead of new files.
+- [ ] Rename the EIC mock to `eic-challenge-smart-cities`, add `cetp`, and keep `bf-sprint-grant` (now a real call) in `lib/data/mock.ts`. Update `tests/contract.test.ts`, which calls `buildVerdict("eic-accelerator", …)`. If Alex has already pushed `lib/data/live/known-calls.ts`, put the seed there instead of new files.
 - [ ] At the **11:30 Keenable workshop**, ask them to enable Time Machine for our org (the 403 `request_id` helps) and confirm SELECT is called over MCP at `https://select.keenable.ai/mcp` with `X-API-Key`.
 - [ ] Commit: `feat(data): seed calls, odds, winners from research`.
 
