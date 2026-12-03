@@ -141,7 +141,8 @@ Rules:
     trl: profile.trl,
     summary: profile.summary,
   };
-  return { company, calls };
+  const checked = KNOWN_CALLS.length + Math.min(results.length, 30);
+  return { company, calls, checked, excluded: Math.max(0, checked - calls.length) };
 }
 
 function slug(s: string): string {

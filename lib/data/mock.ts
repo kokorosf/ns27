@@ -1,4 +1,5 @@
 import { MOCK_SOURCE_URL, type CallSummary, type ScanResponse, type Verdict } from "@/lib/types";
+import { effectiveDeadlineFor } from "./deadline";
 
 // Mock data for building screens and payments before the live data track is ready.
 // Real, checked values carry their real source URL. Everything else points at
@@ -13,14 +14,28 @@ const EIC_TOPIC_URL =
 
 const CALLS: CallSummary[] = [
   {
-    id: "eic-accelerator",
-    title: "EIC Accelerator",
+    id: "eic-challenge-smart-cities",
+    title: "EIC Accelerator Challenge 2027: Climate-Neutral and Smart Cities",
     funder: "European Innovation Council",
-    url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+    url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator/eic-accelerator-challenges-2027/climate-neutral-and-smart-cities_en",
     deadline: "2027-01-20",
     amountEur: 2_500_000,
-    fitReason: "Single deep-tech SME with a piloted product looking for a large grant to scale.",
+    fitReason: "The challenge names smart thermal networks and waste heat for districts, which is what the company builds.",
     recurring: null,
+  },
+  {
+    id: "cetp",
+    title: "Clean Energy Transition Partnership (CETP) joint call",
+    funder: "CETPartnership, with Business Finland funding Finnish partners",
+    url: "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
+    deadline: null,
+    amountEur: null,
+    fitReason: "Heating and cooling is one of the call's modules; the 2026 call closed, the next is expected around June 2027.",
+    recurring: {
+      pastOpenings: ["2022-09-14", "2023-09-20", "2024-09-19", "2025-06-11", "2026-06-08"],
+      nextExpected: "2027-06",
+      source: { url: "https://cetpartnership.eu/calls/joint-call-2026", title: "CETPartnership joint calls" },
+    },
   },
   {
     id: "bf-sprint-grant",
@@ -36,6 +51,8 @@ const CALLS: CallSummary[] = [
 
 export async function mockScan(url: string): Promise<ScanResponse> {
   return {
+    checked: 12,
+    excluded: 9,
     company: {
       url,
       name: "Sample company (name to be chosen)",
@@ -54,7 +71,7 @@ export async function mockScan(url: string): Promise<ScanResponse> {
 export async function mockVerdict(callId: string, companyUrl: string): Promise<Verdict> {
   const createdAt = new Date().toISOString();
 
-  if (callId === "eic-accelerator") {
+  if (callId === "eic-challenge-smart-cities") {
     const successRate = 35 / 453;
     const hours = 120;
     return {
@@ -125,6 +142,62 @@ export async function mockVerdict(callId: string, companyUrl: string): Promise<V
       },
       eurPerHour: Math.round((2_500_000 * successRate) / hours),
       createdAt,
+      effectiveDeadline: effectiveDeadlineFor(callId),
+    };
+  }
+
+  if (callId === "cetp") {
+    return {
+      callId,
+      companyUrl,
+      recommendation: "dont_apply",
+      headline: "The 2026 call closed on 8 October 2026. Don't apply alone: join a research-institute-led consortium and start partner talks now.",
+      rules: [
+        {
+          text: "Finnish parties join a joint transnational project",
+          status: "fail",
+          why: "The website names no partners in other countries.",
+          source: {
+            url: "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
+            quote: "Finnish parties can apply for funding from Innovation Funding Agency Business Finland to participate in a joint project.",
+          },
+        },
+        {
+          text: "SME project budget of at least €100,000",
+          status: "pass",
+          why: "Mock: the planned pilot exceeds this.",
+          source: { url: "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026", quote: "for SMEs, at least EUR 100,000" },
+        },
+        {
+          text: "Total financing secured for the whole project",
+          status: "unclear",
+          why: "The website says nothing about the company's financing.",
+          source: {
+            url: "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
+            quote: "has secured total financing for the duration of the project",
+          },
+        },
+      ],
+      odds: {
+        round: "Joint Call 2025",
+        stages: [
+          { label: "Applied", count: 378 },
+          { label: "Invited", count: 121 },
+          { label: "Eligible", count: 109 },
+          { label: "Funded", count: 50 },
+        ],
+        successRate: 50 / 378,
+        source: { url: "https://cetpartnership.eu/news/cetpartnership-selects-projects-for-funding-under-joint-call-2025" },
+      },
+      winners: [],
+      lookalikes: {
+        summary: "Mock: funded district-heating projects were led by research institutes with partners in three countries.",
+        closest: [],
+      },
+      effort: { hours: 200, drivers: ["Pre-proposal, max 10 pages", "Full proposal with IPR, data management, gender and risk", "Consortium building"] },
+      eurPerHour: null,
+      createdAt,
+      effectiveDeadline: null,
     };
   }
 

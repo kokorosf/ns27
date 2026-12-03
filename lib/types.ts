@@ -15,7 +15,11 @@ export interface CallSummary {
   recurring: RecurringInfo | null; // filled only if Time Machine works
 }
 export interface RecurringInfo { pastOpenings: string[]; nextExpected: string | null; source: Source }
-export interface ScanResponse { company: CompanyProfile; calls: CallSummary[] }
+export interface ScanResponse {
+  company: CompanyProfile; calls: CallSummary[];
+  checked?: number; // calls looked at (known calls + search results), real count
+  excluded?: number; // checked minus the calls shown
+}
 
 /** source.quote holds the funder's own words. */
 export interface Rule { text: string; status: RuleStatus; why: string; source: Source }
@@ -39,14 +43,18 @@ export interface CompanyFacts {
   financialsSource: Source | null; // where the revenue / result / staff figures were read
 }
 
+/** The deadline that actually binds once preparation steps are counted (e.g. EIC short-proposal GO first). Always derived. */
+export interface EffectiveDeadline { date: string; why: string; source: Source }
+
 /** Paid: never leaves the server unless a credit was debited. */
 export interface Verdict {
   callId: string; companyUrl: string; recommendation: Recommendation; headline: string;
   rules: Rule[]; odds: Odds | null; winners: Winner[]; lookalikes: Lookalikes | null;
   effort: Effort; eurPerHour: number | null; createdAt: string;
   companyFacts?: CompanyFacts | null; // optional: absent in mocks and for companies outside the Finnish register
+  effectiveDeadline?: EffectiveDeadline | null; // optional: only where we can derive it (EIC)
 }
-export const PAID_KEYS = ["recommendation", "headline", "rules", "odds", "winners", "lookalikes", "effort", "eurPerHour", "companyFacts"] as const;
+export const PAID_KEYS = ["recommendation", "headline", "rules", "odds", "winners", "lookalikes", "effort", "eurPerHour", "companyFacts", "effectiveDeadline"] as const;
 
 // API responses
 export type VerdictResponse =

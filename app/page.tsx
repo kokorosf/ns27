@@ -123,7 +123,12 @@ export default function Home() {
         {scan && (
           <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <section className="space-y-3">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">{scan.calls.length} calls that fit</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">
+                {scan.calls.length} calls that fit
+                {scan.checked != null && (
+                  <span className="font-normal normal-case tracking-normal"> · {scan.checked} checked, {scan.excluded ?? 0} excluded</span>
+                )}
+              </h3>
               {scan.calls.map((c) => (
                 <button
                   key={c.id}
@@ -185,6 +190,12 @@ function VerdictCard({ call, v }: { call: CallSummary; v: Verdict }) {
           )}
         </div>
         <p className="mt-2 text-lg font-medium">{v.headline}</p>
+        {v.effectiveDeadline && (
+          <p className="mt-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-900">
+            Stated deadline {call.deadline ? fmtDate(call.deadline) : "?"} · <span className="font-semibold">effective {fmtDate(v.effectiveDeadline.date)}</span>{" "}
+            (derived). {v.effectiveDeadline.why} <Src href={v.effectiveDeadline.source.url}>source</Src>
+          </p>
+        )}
       </div>
 
       {f && (
@@ -237,13 +248,16 @@ function VerdictCard({ call, v }: { call: CallSummary; v: Verdict }) {
       {v.odds && (
         <Block title={`Odds last round · ${v.odds.round}`}>
           <div className="space-y-1.5">
-            {v.odds.stages.map((s) => (
+            {v.odds.stages.map((s, i) => (
               <div key={s.label} className="flex items-center gap-2 text-sm">
                 <span className="w-24 shrink-0 text-zinc-600">{s.label}</span>
                 <div className="h-5 flex-1 rounded bg-zinc-100">
                   <div className="h-5 rounded bg-zinc-800" style={{ width: `${Math.max(2, (s.count / v.odds!.stages[0].count) * 100)}%` }} />
                 </div>
                 <span className="w-12 shrink-0 text-right font-medium">{s.count}</span>
+                <span className="w-12 shrink-0 text-right text-zinc-500">
+                  {i > 0 ? `${Math.round((s.count / v.odds!.stages[i - 1].count) * 100)}%` : ""}
+                </span>
               </div>
             ))}
           </div>

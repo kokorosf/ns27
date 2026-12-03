@@ -4,6 +4,7 @@ import { fetchPages, search, type FetchedPage } from "@/lib/keenable";
 import { extractJson } from "@/lib/llm";
 import { findPublicFinancials, lookupFinnishCompany, type PublicFinancials, type RegistryFacts } from "@/lib/registry";
 import type { CompanyFacts, Effort, Lookalikes, Odds, Rule, Verdict, Winner } from "@/lib/types";
+import { effectiveDeadlineFor } from "../deadline";
 import { eurPerHour, recommendationFor } from "../score";
 import { normalizeForMatch, numberAppears, quoteAppears } from "../verify";
 import { knownCall, type KnownCall } from "./known-calls";
@@ -196,6 +197,7 @@ ${companyBlock}
     eurPerHour: eurPerHour(call.amountEur, odds?.successRate ?? null, effort.hours),
     createdAt: new Date().toISOString(),
     companyFacts,
+    effectiveDeadline: effectiveDeadlineFor(callId),
   };
   saveVerdict(verdict);
   return verdict;
