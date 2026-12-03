@@ -91,7 +91,7 @@ function buildServer(): McpServer {
       if (data.status === "insufficient_credits") {
         const co = await createCheckout("p10", DEMO_USER_ID).catch(() => ({ checkoutUrl: undefined }));
         return text(
-          `Payment required: no credits left (balance ${data.balance}). Ask your owner to buy credits` +
+          `Payment required: no credits left (balance ${data.balance}). Ask your workspace manager to buy credits` +
             (co.checkoutUrl ? ` here: ${co.checkoutUrl} (10 credits for €${PACKS.p10.priceEur}, paid through CREEM)` : " with buy_credits") +
             `, then call get_verdict again.`,
           { status: "payment_required", balance: data.balance, checkoutUrl: co.checkoutUrl ?? null },
@@ -129,7 +129,7 @@ function buildServer(): McpServer {
         return { ...text(`Checkout failed: ${err instanceof Error ? err.message : "CREEM unavailable"}`), isError: true };
       }
       const p = PACKS[pack];
-      return text(`Ask your owner to pay here: ${data.checkoutUrl}\n${p.credits} credit${p.credits > 1 ? "s" : ""} for €${p.priceEur}.`, {
+      return text(`Only the workspace manager can pay. Send them this link: ${data.checkoutUrl}\n${p.credits} credit${p.credits > 1 ? "s" : ""} for €${p.priceEur}.`, {
         checkoutUrl: data.checkoutUrl,
         pack,
       });

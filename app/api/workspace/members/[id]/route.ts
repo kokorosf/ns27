@@ -1,8 +1,9 @@
 import { DEMO_USER_ID } from "@/lib/types";
-import { setLimit } from "@/lib/workspace";
+import { isManager, MANAGER_ONLY, setLimit } from "@/lib/workspace";
 
 // PATCH {monthlyLimit: number | null} → sets a member's monthly verdict limit (null = no limit).
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  if (!isManager(req, DEMO_USER_ID)) return Response.json({ error: MANAGER_ONLY }, { status: 403 });
   const { id } = await params;
   const body = (await req.json().catch(() => ({}))) as { monthlyLimit?: unknown };
   try {

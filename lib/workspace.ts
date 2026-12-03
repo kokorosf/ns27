@@ -136,3 +136,10 @@ export function memberFromRequest(req: Request, workspaceId: string): string {
   const id = m ? decodeURIComponent(m[1]) : null;
   return id && getMember(workspaceId, id) ? id : managerId(workspaceId);
 }
+
+/** Only the workspace manager may change limits, add consultants or buy credits. */
+export function isManager(req: Request, workspaceId: string): boolean {
+  return getMember(workspaceId, memberFromRequest(req, workspaceId))?.role === "manager";
+}
+
+export const MANAGER_ONLY = "Only the workspace manager can do this. Switch 'Acting as' to the manager.";

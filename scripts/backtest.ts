@@ -83,10 +83,17 @@ const CASES: Case[] = [
   { name: "Accenture (IE)", url: "https://www.accenture.com/", group: "should not qualify", why: "global consultancy, not an SME" },
 ];
 
+// Every page any verdict read, with its Time Machine capture date: the no-leak proof.
+const PAGES = new Map<string, string | null>();
+
 async function runCase(c: Case): Promise<{ c: Case; v?: Verdict; error?: string; secs: number }> {
   const t = Date.now();
   try {
-    const v = await buildVerdictLive("eic-accelerator", c.url, { asOf: AS_OF, sources: SOURCES });
+    const v = await buildVerdictLive("eic-accelerator", c.url, {
+      asOf: AS_OF,
+      sources: SOURCES,
+      onPages: (pages) => pages.filter((p) => p.used).forEach((p) => PAGES.set(p.url, p.capturedAt)),
+    });
     return { c, v, secs: (Date.now() - t) / 1000 };
   } catch (err) {
     return { c, error: err instanceof Error ? err.message : String(err), secs: (Date.now() - t) / 1000 };
@@ -141,6 +148,20 @@ async function main() {
     "",
     `**Winners not stopped (apply or apply with fixes): ${winnersGo} of ${winners.length}.**`,
     `**Should-not-qualify companies stopped (don't apply): ${negativesStopped} of ${negatives.length}.**`,
+  );
+
+  // No-leak proof: every page read was captured before AS_OF.
+  const captured = [...PAGES.entries()].sort((a, b) => (b[1] ?? "").localeCompare(a[1] ?? ""));
+  const after = captured.filter(([, at]) => !at || at > AS_OF);
+  lines.push(
+    "",
+    "## No-leak check",
+    "",
+    `Every page the verdicts read came from Keenable Time Machine as captured on or before ${AS_OF.slice(0, 10)}. Pages read: ${captured.length}. Latest capture: ${captured[0]?.[1]?.slice(0, 10) ?? "none"}. Captured after ${AS_OF.slice(0, 10)} or undated: **${after.length}**.`,
+    "",
+    "| Latest captures | Captured |",
+    "|---|---|",
+    ...captured.slice(0, 8).map(([u, at]) => `| ${u} | ${at?.slice(0, 10) ?? "undated"} |`),
   );
 
   const report = lines.join("\n");

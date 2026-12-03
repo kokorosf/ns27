@@ -94,6 +94,7 @@ export default function CreditsPage() {
           <p className="mt-1 text-sm text-zinc-600">
             One credit unlocks one verdict. No subscription. <span className="font-medium text-zinc-900">Can&apos;t verify it? Your credit comes back.</span>
           </p>
+          <p className="mt-1 text-xs text-zinc-500">Credits belong to the whole workspace; only the workspace manager can buy them.</p>
         </section>
 
         <section className="grid gap-3 sm:grid-cols-3">

@@ -29,3 +29,16 @@ test("usage log names who opened what, newest first", () => {
   const log = usageLog(WS);
   expect(log[0]).toMatchObject({ memberName: "AI agent (MCP)", callId: "cetp", refunded: false });
 });
+
+test("only the manager can change limits", async () => {
+  const { PATCH } = await import("@/app/api/workspace/members/[id]/route");
+  const req = (who: string) =>
+    new Request("http://localhost/api/workspace/members/x", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", cookie: `gv_member=${encodeURIComponent(who)}` },
+      body: JSON.stringify({ monthlyLimit: 7 }),
+    });
+  const ctx = { params: Promise.resolve({ id: encodeURIComponent("demo:anna") }) };
+  expect((await PATCH(req("demo:anna"), ctx)).status).toBe(403);
+  expect((await PATCH(req("demo:manager"), ctx)).status).toBe(200);
+});

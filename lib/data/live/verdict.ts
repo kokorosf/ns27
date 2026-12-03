@@ -107,6 +107,8 @@ export interface VerdictOptions {
   asOf?: string;
   /** Replace the call's sources (e.g. the previous round's pages for a backtest). */
   sources?: Partial<VerdictSources>;
+  /** Called with every page the verdict read and when it was captured (backtests: proof that nothing came from after asOf). */
+  onPages?: (pages: { url: string; capturedAt: string | null; used: boolean }[]) => void;
 }
 
 export async function buildVerdictLive(callId: string, companyUrl: string, opts: VerdictOptions = {}): Promise<Verdict> {
@@ -124,6 +126,8 @@ export async function buildVerdictLive(callId: string, companyUrl: string, opts:
   const extra = extraUrls.length
     ? (opts.asOf ? await fetchAsOf(extraUrls, opts.asOf) : await fetchPages(extraUrls, { maxChars: 8_000 })).filter(ok)
     : [];
+
+  opts.onPages?.([...fetched, ...extra].map((p) => ({ url: p.finalUrl, capturedAt: p.publishedAt, used: Boolean(p.content) })));
 
   const rulesPages = sources.rulesUrls.map(page).filter(ok);
   const resultsPages = sources.resultsUrls.map(page).filter(ok);
@@ -173,6 +177,7 @@ List between 4 and 8 of the call's eligibility rules and hard requirements, most
 - exclusions (companies in difficulty, previous winners, sectors not funded)
 For each rule, quote the funder's exact words from a CALL PAGE: one sentence or list item, copied character for character. Do not paraphrase, translate, shorten mid-sentence or fix typos. If you cannot quote a rule, leave it out.
 Status: pass if the website, the official register or the public financials show the company meets it; fail if they show it doesn't; unclear if they don't say. In "why", name which of these you used.
+Requirements about the application itself (how and where to submit, page limits, project duration, which module or topic to choose, documents to attach) are not facts about the company: never mark them pass. Leave them out, or mark them unclear and say what the applicant must do.
 A mandatory requirement the company must already have in place to apply (a consortium with partners in other countries, a co-applicant) is fail when the website names no such partners: say what is missing and how to get it. Something only encouraged or recommended is never fail, at most unclear.
 Effort: break the hours down by part of the work, and label them as estimates.
 For every fail or unclear rule, add "ask": the one question a consultant would ask the client on the first call to settle it. If the NOTE says the call has closed, ask about preparing for the next edition (partners, budget, documents), never about the closed round's deadlines or submissions. Pick the input that fits the answer: yesno for a yes/no fact (set passIf); number for a count or amount with a limit in the rule (staff, budget in EUR, TRL; set op and threshold, and min/max when a slider makes sense); choice for 2-4 distinct answers that lead to different outcomes; text only when nothing else fits.
