@@ -180,6 +180,14 @@ Details and links in `research/cetp-district-heating-winners.md`.
 
 **A possible first customer:** brnsftcapital.com is a Finnish consultancy that writes Business Finland applications for AI projects and blogs about whether consultants are "worth the fee", exactly the people who screen prospects before taking them on.
 
+### Round 7 (about 11:35): Nordic national winners are public too
+
+Details in `research/nordic-national-winners.md`.
+
+- **Vinnova (Sweden)** publishes one page per funded project and **Innovationsfonden (Denmark)** a filterable list of every grant; Keenable reads both. Together with Business Finland's CSV, that's national winner data for three Nordic countries, none of which GrantMatcher covers.
+- **Closest real winner to our sample company:** Vinnova case 2025-01019, Umeå Energi + Umeå University, an **AI decision-support system that predicts boiler leaks** in combined heat and power plants, designed to meet the **EU AI Act's rules for high-risk AI in energy supply**. That gives the card a concrete tip: *"similar funded projects addressed AI Act compliance; say how you will"*.
+- **The same funding ladder shows up again:** Solstice Energy Storage (sand heat storage) got a Danish **Innofounder** grant in 2025–26, then won Startup 4 Climate 2026 and was an E-Prize finalist; Utilifeed went from a Vinnova grant to a CETP consortium.
+
 **What this means for the demo:** the second call should be **CETP (Heating and cooling module)**. It has a full funnel with real numbers, a module that fits our sample company, a Finnish funding route through Business Finland, and a Finnish lookalike winner (Polar Night Energy). It also has a rule our sample company **fails or can't confirm**: CETP needs a **transnational consortium**, which makes a good "don't apply yet: find partners first" verdict. The 2026 call closed on 8 October 2026 (see round 4), so the verdict becomes "opens again around June 2027: find partners now".
 
 ## Demo
