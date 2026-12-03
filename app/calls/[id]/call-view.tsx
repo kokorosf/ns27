@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowLeft, Lock, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CallMeta } from "@/components/call-meta";
@@ -80,28 +81,29 @@ function BuyAndUnlock({ callId, companyUrl }: { callId: string; companyUrl: stri
     }
   }
   return (
-    <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-      <p>You have no credits left. Buy a pack: you come straight back here and this verdict opens.</p>
-      <div className="mt-2 flex flex-wrap items-center gap-2">
+    <div role="alert" className="rounded-xl border-[1.5px] border-unclear bg-white px-5 py-4">
+      <p className="text-lg font-bold">You have no credits left.</p>
+      <p className="mt-0.5 text-base text-ink-2">Buy a pack: you come straight back here and this verdict opens.</p>
+      <div className="mt-3 flex flex-wrap items-center gap-2.5">
         <button
           onClick={() => buy("p10")}
           disabled={buying !== null}
-          className="rounded-lg bg-zinc-900 px-3 py-1.5 font-medium text-white disabled:cursor-wait disabled:opacity-50"
+          className="min-h-12 rounded-lg bg-ink px-5 text-[17px] font-semibold text-white hover:bg-ink-2 disabled:cursor-wait disabled:opacity-50"
         >
           {buying === "p10" ? "Opening checkout…" : `Buy ${PACKS.p10.credits} credits (€${PACKS.p10.priceEur}) and unlock`}
         </button>
         <button
           onClick={() => buy("p1")}
           disabled={buying !== null}
-          className="rounded-lg border border-amber-300 bg-white px-3 py-1.5 font-medium disabled:cursor-wait disabled:opacity-50"
+          className="min-h-12 rounded-lg border-[1.5px] border-ink bg-white px-5 text-[17px] font-semibold hover:bg-wash disabled:cursor-wait disabled:opacity-50"
         >
           {buying === "p1" ? "Opening checkout…" : `Buy 1 (€${PACKS.p1.priceEur}) and unlock`}
         </button>
-        <Link href="/credits" className="underline">
+        <Link href="/credits" className="min-h-11 content-center px-2 font-semibold text-cobalt underline underline-offset-2">
           All packs
         </Link>
       </div>
-      {err && <p className="mt-2 text-red-800">{err}</p>}
+      {err && <p className="mt-2 text-base text-fail">{err}</p>}
     </div>
   );
 }
@@ -156,86 +158,102 @@ export function CallView({ callId, companyUrl, autoUnlock = false }: { callId: s
   }
 
   const busy = state.kind === "loading";
+  const notOpenYet = Boolean(call?.recurring?.nextExpected && !call.deadline);
 
   return (
-    <>
-      <Link href="/" className="text-sm text-zinc-600 hover:text-zinc-900">
-        ← All calls{companyName ? ` for ${companyName}` : ""}
+    <div className="flex flex-col gap-6">
+      <Link href="/" className="inline-flex min-h-11 w-fit items-center gap-1.5 text-base text-ink-2 hover:text-ink">
+        <ArrowLeft aria-hidden className="size-4" />
+        All calls{companyName ? ` for ${companyName}` : ""}
       </Link>
 
-      <section className="rounded-xl border border-zinc-200 bg-white p-5">
-        <h1 className="text-xl font-semibold">{call?.title ?? callId}</h1>
+      <section className="max-w-[920px]">
+        {call && <div className="label-caps">{call.funder}</div>}
+        <h1 className="mt-1.5 font-display text-[32px] font-bold leading-[1.1] tracking-tight sm:text-[40px]">{call?.title ?? callId}</h1>
         {call ? (
           <>
             <CallMeta call={call} />
-            <p className="mt-2 text-sm text-zinc-700">{call.fitReason}</p>
-            <p className="mt-2 text-sm">
+            <p className="mt-3 text-[17px] text-ink-2">
+              <span className="label-caps mr-2">Why it fits</span>
+              {call.fitReason}
+            </p>
+            <p className="mt-2 text-[17px]">
               <Src href={call.url}>Official call page</Src>
             </p>
           </>
         ) : (
-          <p className="mt-1 text-sm text-zinc-500">Scan the company again on the first page to see this call&apos;s free details.</p>
+          <p className="mt-2 text-base text-ink-3">Scan the company again on the first page to see this call&apos;s free details.</p>
         )}
-        {!companyUrl && <p className="mt-2 text-sm text-red-700">No company given. Start from the scan on the first page.</p>}
+        {!companyUrl && <p className="mt-2 text-base font-semibold text-fail">No company given. Start from the scan on the first page.</p>}
       </section>
 
-      <WatchCall callId={callId} notOpenYet={Boolean(call?.recurring?.nextExpected && !call.deadline)} />
-
       {state.kind === "unlocked" ? (
-        <VerdictCard call={call} v={state.verdict} />
+        <VerdictCard call={call} v={state.verdict} aside={<WatchCall callId={callId} notOpenYet={notOpenYet} variant="panel" />} />
       ) : (
-        <section className="rounded-xl border border-zinc-900 bg-white p-5">
-          <h2 className="text-base font-semibold">What the verdict card shows</h2>
-          <ul className="mt-3 space-y-2 text-sm">
-            {INSIDE.map(([k, v]) => (
-              <li key={k} className="flex gap-2">
-                <span className="select-none text-zinc-400" aria-hidden>
-                  🔒
-                </span>
-                <span>
-                  <span className="font-medium">{k}:</span> <span className="text-zinc-600">{v}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+        <div className="flex max-w-[920px] flex-col gap-6">
+          <section className="overflow-hidden rounded-xl border-2 border-ink bg-white">
+            <div className="px-6 pt-6 pb-2 sm:px-7">
+              <div className="flex items-center gap-2.5">
+                <Lock aria-hidden className="size-6" />
+                <h2 className="font-display text-[28px] font-bold tracking-tight">The verdict card</h2>
+              </div>
+              <p className="mt-1 text-base text-ink-3">Every line is quoted from the funder&apos;s own pages and links to its source.</p>
+              <ul className="mt-3">
+                {INSIDE.map(([k, v]) => (
+                  <li key={k} className="flex flex-col gap-x-4 gap-y-0.5 border-t border-line py-3 sm:flex-row">
+                    <span className="shrink-0 font-bold sm:w-40">{k}</span>
+                    <span className="text-ink-2">{v}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <button
-              onClick={unlock}
-              disabled={busy || !companyUrl}
-              className="rounded-lg bg-zinc-900 px-4 py-2 font-medium text-white disabled:cursor-wait disabled:opacity-50"
-            >
-              {busy ? "Building the verdict…" : state.kind === "error" ? "Try again" : "Unlock for 1 credit"}
-            </button>
-            <span className="text-sm text-zinc-500">Can&apos;t verify it? Your credit comes back.</span>
-          </div>
+            <div className="flex flex-col gap-4 border-t border-line bg-wash px-6 py-5 sm:px-7">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <button
+                  onClick={unlock}
+                  disabled={busy || !companyUrl}
+                  className="min-h-14 rounded-lg bg-ink px-6 text-lg font-semibold text-white hover:bg-ink-2 disabled:cursor-wait disabled:opacity-50"
+                >
+                  {busy ? "Building the verdict…" : state.kind === "error" ? "Try again" : "Unlock for 1 credit"}
+                </button>
+                <span className="inline-flex items-center gap-2 text-[17px] font-semibold">
+                  <RotateCcw aria-hidden className="size-[18px] text-pass" strokeWidth={2.4} />
+                  Can&apos;t verify it? Your credit comes back.
+                </span>
+              </div>
 
-          <div className="mt-4 space-y-3">
-            <Progress steps={VERDICT_STEPS} active={busy} />
-            {state.kind === "no_credits" && <BuyAndUnlock callId={callId} companyUrl={companyUrl} />}
-            {state.kind === "refunded" && (
-              <p className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm text-sky-900">
-                We couldn&apos;t verify this verdict, so your credit was refunded. {state.reason}
-              </p>
-            )}
-            {state.kind === "limit" && (
-              <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-                {state.member} has used {state.used} of {state.limit} verdicts this month. No credit was taken. Ask the workspace manager to
-                raise the limit on the{" "}
-                <Link href="/workspace" className="font-semibold underline">
-                  workspace page
-                </Link>
-                .
-              </p>
-            )}
-            {state.kind === "error" && (
-              <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
-                Something went wrong: {state.reason}
-              </p>
-            )}
-          </div>
-        </section>
+              <Progress steps={VERDICT_STEPS} active={busy} />
+              {state.kind === "no_credits" && <BuyAndUnlock callId={callId} companyUrl={companyUrl} />}
+              {state.kind === "refunded" && (
+                <div role="status" className="flex gap-3 rounded-xl border border-cobalt/30 bg-cobalt-soft px-5 py-4 text-base text-ink">
+                  <RotateCcw aria-hidden className="mt-0.5 size-5 shrink-0 text-cobalt" />
+                  <p>
+                    <b>Credit refunded.</b> We couldn&apos;t verify this verdict, so your credit came back. <span className="text-ink-2">{state.reason}</span>
+                  </p>
+                </div>
+              )}
+              {state.kind === "limit" && (
+                <p role="alert" className="rounded-xl border-[1.5px] border-unclear bg-unclear-soft px-5 py-4 text-base text-ink">
+                  {state.member} has used {state.used} of {state.limit} verdicts this month. No credit was taken. Ask the workspace manager to
+                  raise the limit on the{" "}
+                  <Link href="/workspace" className="font-semibold text-cobalt underline">
+                    workspace page
+                  </Link>
+                  .
+                </p>
+              )}
+              {state.kind === "error" && (
+                <p role="alert" className="rounded-xl border border-fail/30 bg-fail-soft px-5 py-4 text-base text-ink">
+                  <b className="text-fail">Something went wrong:</b> {state.reason} Use “Try again” above.
+                </p>
+              )}
+            </div>
+          </section>
+
+          <WatchCall callId={callId} notOpenYet={notOpenYet} />
+        </div>
       )}
-    </>
+    </div>
   );
 }

@@ -9,28 +9,32 @@ import { Block, Src } from "./parts";
 export function OddsFunnel({ odds, callId }: { odds: Odds; callId: string }) {
   const first = odds.stages[0]?.count ?? 0;
   const wholeRound = callId.startsWith("eic");
+  const last = odds.stages.length - 1;
   return (
-    <Block title={`Odds last round · ${odds.round}`} note={wholeRound ? "whole Accelerator round, not this Challenge alone" : undefined}>
-      <div className="space-y-1.5">
+    <Block title="Odds last round" note={`${odds.round}${wholeRound ? " · whole Accelerator round, not this Challenge alone" : ""}`}>
+      <div className="grid gap-y-6" style={{ gridTemplateColumns: `repeat(${Math.max(odds.stages.length, 1)}, minmax(0, 1fr))` }}>
         {odds.stages.map((s, i) => {
-          const prev = i > 0 ? odds.stages[i - 1].count : null;
+          const prev = i > 0 ? odds.stages[i - 1] : null;
+          const width = first ? Math.max(1.5, (s.count / first) * 100) : 0;
           return (
-            <div key={`${s.label}-${i}`} className="flex items-center gap-2 text-sm">
-              <span className="w-24 shrink-0 text-zinc-600">{s.label}</span>
-              <div className="h-5 flex-1 rounded bg-zinc-100">
-                <div className="h-5 rounded bg-zinc-800" style={{ width: `${first ? Math.max(2, (s.count / first) * 100) : 0}%` }} />
+            <div key={`${s.label}-${i}`} className={`min-w-0 px-3 sm:px-5 ${i === 0 ? "pl-0 sm:pl-0" : "border-l border-line"}`}>
+              <div className="label-caps truncate">{s.label}</div>
+              <div className={`figure-num text-4xl sm:text-[56px] ${i === last ? "text-cobalt" : ""}`}>{s.count.toLocaleString("en-GB")}</div>
+              <div className="mt-2.5 h-2.5 bg-line">
+                <div className={`h-2.5 ${i === last ? "bg-cobalt" : "bg-ink"}`} style={{ width: `${width}%` }} />
               </div>
-              <span className="w-12 shrink-0 text-right font-medium tabular-nums">{s.count}</span>
-              <span className="w-24 shrink-0 text-right text-xs text-zinc-500 tabular-nums">
-                {prev ? `${pct(s.count / prev)} of ${odds.stages[i - 1].label.toLowerCase()}` : ""}
-              </span>
+              {prev && prev.count > 0 && (
+                <div className="mt-1.5 text-[15px] text-ink-3">
+                  {pct(s.count / prev.count)} of {prev.label.toLowerCase()}
+                </div>
+              )}
             </div>
           );
         })}
       </div>
-      <p className="mt-2 text-sm text-zinc-600">
-        <span className="font-semibold text-zinc-900">{pct1(odds.successRate)}</span> of applications were funded overall. A past-round base
-        rate, not a prediction for this company. <Src href={odds.source.url} />
+      <p className="mt-4 text-[17px] text-ink-2">
+        <b className="text-ink">{pct1(odds.successRate)}</b> of applications were funded overall. A past-round base rate, not a prediction for this
+        company. <Src href={odds.source.url} />
       </p>
     </Block>
   );
