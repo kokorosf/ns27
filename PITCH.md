@@ -1,6 +1,6 @@
 # Pitch: 1:30 pitch + demo, then 1:30 Q&A
 
-One person speaks, one drives the laptop. The speaker never waits for the screen: every line is said **while** the driver clicks. About 207 spoken words: a calm 138 words a minute fills the full 90 seconds, with no slack. If the rehearsal runs long, drop in this order: the last sentence of the 0:37 row (the € per hour stays on screen in the sidebar, so point at it), then "We're also built for CREEM's Agentic Marketplace…" at 1:15 (it's in the Q&A too).
+One person speaks, one drives the laptop. The speaker never waits for the screen: every line is said **while** the driver clicks. About 204 spoken words: a calm 138 words a minute fills the full 90 seconds, with no slack. **16:50 change (Oliver): a live Keenable Time Machine moment at 1:03** (Carbonaide as the web was in April 2026, before it won the EIC Accelerator). To make room, the pack prices (0:27) and the € per hour sentence (0:37) are no longer spoken: both stay on screen (the credits page at 1:15, the sidebar at 0:37), and they're in `research/judge-qa.md` (#2). If the rehearsal still runs long, drop in this order: "so consultants never feed a competitor" at 1:15, then "We're also built for CREEM's Agentic Marketplace…" at 1:15 (it's in the Q&A too).
 
 Every number below is what the app shows for Kaukovahti, replayed from the demo cache. First checked in a timed rehearsal on 3 December (Koko), then rechecked on the new UI (Swiss Evidence, `main` at `5b26c00`). If the cache is rebuilt, recheck the numbers in **bold**.
 
@@ -12,11 +12,11 @@ The new UI animates: counts tick up, the verdict band wipes in, the rules rise o
 |---|---|---|
 | **0:00** | Front page, URL already typed in the box | "Grant consultants screen every startup that calls them: half an hour free, or a pre-study sold for €490 to €990. Usually the answer is 'don't apply'. We do it in about a minute, with sources." |
 | **0:15** | Click **Check grants**. Kaukovahti's company page opens: "**4 calls fit**" counts up and the calls rise in | "Paste a website. Keenable reads it and the funders' own pages. **37 calls checked, 33 ruled out by their own rules, 4 fit.** The list is free." |
-| **0:27** | Open **EIC Smart Cities** → **Unlock for 1 credit** (bottom of the locked card). The verdict band wipes in: **"Eligible if 3 facts check out"** | "A verdict is one credit: €5, down to €3 in packs. CREEM holds the balance, and that was a live debit. No source, credit back." |
-| **0:37** | Point at the rules, then the sidebar (€ per hour, **17 Mar 2027** effective, **20 Jan 2027** struck through), then scroll to **Odds last round** (453 / 88 / 35) | "Every rule is quoted from the funder and checked against the page. Deadline **20 January**, but effectively **17 March**: a short proposal needs a GO first. Last round **453 applied, 35 funded**. About **€2,100 per hour of writing**." |
+| **0:27** | Open **EIC Smart Cities** → **Unlock for 1 credit** (bottom of the locked card). The verdict band wipes in: **"Eligible if 3 facts check out"** | "A verdict is one credit. CREEM holds the balance, and that was a live debit. No source, credit back." |
+| **0:37** | Point at the rules, then the sidebar (**€2,146** per hour, **17 Mar 2027** effective, **20 Jan 2027** struck through), then scroll to **Odds last round** (453 / 88 / 35) | "Every rule is quoted from the funder and checked against the page. Deadline **20 January**, but effectively **17 March**: a short proposal needs a GO first. Last round **453 applied, 35 funded**." |
 | **0:54** | Under the rules, click **Yes, measured in the pilots** → **Yes, a letter of intent is in hand** → **No**. Scroll back up: the band is now teal, **"Eligible: every rule checked passes"** | "What the website can't settle becomes a question for the client's first call. Answer it, and the verdict updates." |
-| **1:03** | Scroll to **Winners like you**, then click **Show all 28** under **Past winners, from their own sites (28)**. The table starts collapsed | "Eligibility tells you if you can apply. Past winners tell you if you should. Backtested with Keenable Time Machine: no winner blocked, 9 of 13 ineligible companies stopped." |
-| **1:15** | Click the dark **CREEM credits** pill in the header: packs, then the usage list from CREEM's ledger | "That's CREEM's own ledger. We're also built for CREEM's Agentic Marketplace: an agent buys a pack and gets its own key; a refund switches it off. And we sell only the check, so consultants never feed a competitor." |
+| **1:03** | Scroll to **Winners like you** (leave the past-winners table closed). Then switch to the **second tab**, preloaded (see the checklist): Carbonaide under the banner **Time Machine · as of 15 Apr 2026**. Point at the banner, then at **European Innovation Council: EIC Accelerator · 6 May 2026** | "Eligibility tells you if you can apply. Past winners tell you if you should. And Keenable Time Machine tests it: this is Carbonaide as the web was in April. We listed the EIC Accelerator. In November, Carbonaide won it." |
+| **1:15** | Click the dark **CREEM credits** pill in the header (either tab: one wallet): packs (€5 / €40 / €150), then the usage list from CREEM's ledger | "That's CREEM's own ledger. We're also built for CREEM's Agentic Marketplace, where agents buy credits. And we sell only the check, so consultants never feed a competitor." |
 | **1:30** | Stop | No slack left: see the timing note above. |
 
 Say the pitch line, "Eligibility tells you if you can apply. Past winners tell you if you should.", exactly once, at 1:03. It's the bridge from the card to the proof.
@@ -35,9 +35,9 @@ In the rehearsal, **Buy → CREEM checkout → back to an open card took about 6
 | Criterion | Where the script earns it |
 |---|---|
 | **Technical execution** | Instant scan with real counts, rules quoted and checked against the page, effective deadline worked out, the verdict recomputing live from the client's answers |
-| **CREEM + Keenable** | Keenable: reading the company's site and the funders' pages (0:15), Time Machine backtest (1:03), SELECT winners table (1:03). CREEM: balance, live debit, refund promise (0:27), its ledger on screen and the Agentic Marketplace (1:15). The screens name both: "read with Keenable" on the scan and the card, "CREEM credits" in the header, "1 credit paid via CREEM" on the card |
-| **Business logic** | Who pays and why (0:00: €490–990 pre-study, unpaid screening), the price (0:27: €5, €4 a check in the 10-pack, €3 in the 50-pack), the neutrality wedge (1:15) |
-| **Creativity** | Effective deadline and € per hour (0:37), client questions that change the verdict (0:54), past winners as a "should you" signal (1:03) |
+| **CREEM + Keenable** | Keenable: reading the company's site and the funders' pages (0:15), Time Machine, live: Carbonaide as of April 2026 → the EIC Accelerator it won (1:03), SELECT winners table (1:03). CREEM: balance, live debit, refund promise (0:27), its ledger on screen and the Agentic Marketplace (1:15). The screens name both: "read with Keenable" on the scan and the card, "CREEM credits" in the header, "1 credit paid via CREEM" on the card |
+| **Business logic** | Who pays and why (0:00: €490–990 pre-study, unpaid screening), the price (on screen at 1:15: packs of €5 / €40 / €150, so €4 a check in the 10-pack and €3 in the 50-pack; spoken in Q&A #2), the neutrality wedge (1:15) |
+| **Creativity** | Effective deadline and € per hour (0:37), client questions that change the verdict (0:54), past winners as a "should you" signal, tested live with Time Machine (1:03) |
 | **Demo** | It runs, end to end, on screen, in under 90 seconds |
 
 ## Stage checklist
@@ -48,14 +48,16 @@ In the rehearsal, **Buy → CREEM checkout → back to an open card took about 6
 - [ ] After the pre-purchase, open `/credits` and check the usage list shows **Pack bought** from CREEM, with no amber "Offline demo ledger" note.
 - [ ] Buy 10 credits with the test card `4111 1111 1111 1111` (any future date, any CVC). The header pill should say **CREEM credits 10**.
 - [ ] Open every page once to warm it: front page, a scan, the EIC Smart Cities page, `/credits`. Then go back to the front page.
-- [ ] Browser zoom 125–150% for the projector. Close other tabs. Turn off notifications.
+- [ ] **Time Machine tab (for 1:03), free, no credit:** open a **second tab** on the front page, type `carbonaide.com`, set the **Time Machine** date to **15 Apr 2026**, click **Check grants** (about 15 s). Check the banner reads **Time Machine · as of 15 Apr 2026** and the list includes **European Innovation Council: EIC Accelerator · 6 May 2026**. Live runs vary (2 or 3 calls fit). If the EIC Accelerator is missing, click **Check again**. If it's still missing, skip the tab and say the old 1:03 line: "Backtested with Keenable Time Machine: no winner blocked, 9 of 13 ineligible companies stopped." Leave the tab on that page.
+- [ ] Browser zoom 125–150% for the projector. Close other tabs, **except the Time Machine tab**. Turn off notifications.
 
 **Right before**
-- [ ] Front page open, **Kaukovahti URL typed in the box**. Wait until the header pill shows "CREEM credits 10" before typing. Text typed before the page has fully loaded is ignored, and **Check grants** stays grey (this happened in rehearsal).
+- [ ] **Tab 1:** front page open, **Kaukovahti URL typed in the box**. **Tab 2:** Carbonaide's Time Machine page (don't reload it). Wait until the header pill shows "CREEM credits 10" before typing. Text typed before the page has fully loaded is ignored, and **Check grants** stays grey (this happened in rehearsal).
 - [ ] Don't unlock EIC Smart Cities before the pitch, or the "live debit" moment is gone. The other three calls can be unlocked in rehearsal.
 
 **If something breaks on stage**
 - Wifi down: nothing switches over by itself. Restart with `./deploy/local-demo.sh --offline` (about 10 seconds, reuses the last build). It serves the scan and the verdicts from the cache, with the offline demo ledger: 10 credits per wallet, buying paused (`ebc653a`). The Credits page then shows an amber "Offline demo ledger" note, so change two lines: at 0:27 say "that was a debit", not "a live debit", and at 1:15 say "That's the ledger", not "That's CREEM's own ledger".
+- Wifi down: the Time Machine tab is already loaded, so don't reload it (a dated check needs the network).
 - A page hangs: say "it reads the funder's page live", and go to the next line. The usage page (1:15) works on its own.
 - Never stage a fake failure, and never claim a number that isn't on the screen.
 
