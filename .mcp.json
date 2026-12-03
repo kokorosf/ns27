@@ -10,6 +10,13 @@
     "creem": {
       "type": "http",
       "url": "https://mcp.creem.io/mcp"
+    },
+    "keenable-select": {
+      "type": "http",
+      "url": "https://select.keenable.ai/mcp",
+      "headers": {
+        "X-API-Key": "${KEENABLE_API_KEY}"
+      }
     }
   }
 }

@@ -53,8 +53,9 @@ Grant consultants who work on success fees come first, then incubators. Every cl
 
 - It reads the company site (fetch), finds calls on funders' own pages (search), and extracts rules, past results and winners.
 - The team tested it: it returned all 11 winners of one EU call in about 2 seconds.
-- **SELECT:** turns a question into a table built from many pages, with every row linked to its source page. Use it for rules and winners.
-- **Time Machine:** searches old snapshots of pages as they looked on a chosen date. It is not enabled for us yet, and we're asking Keenable about it. Planned uses: spot recurring calls before they open, and alert when a call's deadline or rules change.
+- **SELECT:** turns a question into a table built from many pages, with every row linked to its source page. Use it for rules and winners. It is **MCP only** at `https://select.keenable.ai/mcp` (tool `select`, a read-only DuckDB-style query using `WEB_SEARCH(...)`, `WEB_FETCH(...)` and `SEM_EXTRACT...` functions; auth with `X-API-Key`). There is no plain REST endpoint with an API key, so the app must call it as an MCP client. About $0.10 per query. Docs: https://docs.keenable.ai/select.md
+- **Time Machine:** reads pages as Keenable captured them at a past moment. **Early Access: it returns 403 "Feature not enabled" until Keenable turns it on for our organization** (ask at the 11:30 workshop, or email support@keenable.ai with the `request_id` from the 403). Endpoints: `POST /v1/time-machine/search`, `/v1/time-machine/fetch` (up to 10 URLs) and `/v1/time-machine/versions` (lists captured versions of a URL); time parameter `as_of` as a full RFC 3339 timestamp, e.g. `2025-03-01T00:00:00Z`. Planned uses: show that a call recurs every year, and what changed since last round. If it isn't enabled by about 13:00, pitch these as next steps. Docs: https://docs.keenable.ai/api-reference/time-machine.md
+- **Not Time Machine:** normal `/v1/search` takes `query_time`, which only hides pages Keenable found after that date. It does not return old versions of pages. `/v1/fetch` has no date parameter.
 - **API:** base URL `https://api.keenable.ai`, header `X-API-Key`, endpoints `/v1/search` and `/v1/fetch`, MCP endpoint `https://api.keenable.ai/mcp`. Docs are at https://docs.keenable.ai (add `.md` to any page for markdown). Check these details against the docs before relying on them.
 
 ### CREEM (payments)
@@ -93,7 +94,7 @@ Grant consultants who work on success fees come first, then incubators. Every cl
 ## Feature cut (decided 3 December)
 
 - **Build:** the verdict card with odds at each stage (applied → interviewed → funded), plus **Winners like you**: compare the company with the call's past winners ("3 of 35 were Nordic seed-stage cleantech; closest is X").
-- **Test for 10 minutes, keep if it works:** **Calls that aren't open yet.** Keenable search takes a point-in-time cutoff (https://docs.keenable.ai/mcp-server); use it to show a call recurs every year.
+- **Build only if Keenable enables Time Machine by about 13:00:** **Calls that aren't open yet** (read a call's page as it looked in past years to show it recurs). Otherwise pitch it as a next step.
 - **Pitch only, don't build:** checking a consultant's whole client list at once (ranked by € per hour of writing), and credit packs (1 for €5, 10 for €40, 50 for €150).
 - **Cut:** what changed since last round.
 
