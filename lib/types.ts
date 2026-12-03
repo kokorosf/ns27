@@ -106,7 +106,8 @@ export const PACKS: Record<Pack, { credits: number; priceEur: number }> = {
   p10: { credits: 10, priceEur: 40 },
   p50: { credits: 50, priceEur: 150 },
 };
-export const DEMO_USER_ID = "demo";
+// The one demo user. Set DEMO_USER_ID on the server for a fresh wallet (deploy/reset-demo.sh). Server-side only.
+export const DEMO_USER_ID = process.env.DEMO_USER_ID || "demo";
 
 /** One line on the usage page: CREEM's credit entry, labelled with what it was for. Newest first. */
 export interface CreditEntry {
