@@ -32,7 +32,9 @@ const PickSchema = z.object({
       amountEur: z.number().nullable().describe("maximum grant per applicant in euros, only if stated"),
       fit: z
         .enum(["strong", "possible", "weak"])
-        .describe("strong: clearly in scope and the company looks eligible; possible: in scope, one condition unknown; weak: anything less"),
+        .describe(
+          "scope only: strong = the company's field is squarely what the call funds; possible = partly; weak = outside the call's scope. Missing partners, a closed round or other eligibility gaps do not make a fit weak: the paid verdict covers those",
+        ),
       fitReason: z.string().describe("one sentence: why this call fits this company"),
     }),
   ),
@@ -112,7 +114,7 @@ Rules:
 - Only pick a search result if it is a funder's own page for one specific call that is open or opening, not a news article, an aggregator or a list.
 - Skip calls whose deadline has passed, unless the call recurs yearly and the note says when it reopens.
 - Copy the deadline and amount only if the known call or the snippet states them; otherwise null. Never guess.
-- Only include a call when the company's own field matches the call's scope (for example clean energy, deep tech, the creative industries) and nothing on the website rules it out (the company's country, its size, a consumer app for a deep-tech call). Mark each call's fit honestly; weak fits are dropped.
+- Only include a call when the company's own field matches the call's scope (for example clean energy, deep tech, the creative industries) and the company isn't plainly excluded (for example a company outside Europe for a European call, or a consumer app for a deep-tech call). Judge fit on scope: missing partners, a closed round or other conditions to check are for the paid verdict, not reasons to leave a call out. Weak fits are dropped.
 - Order by fit, best first.`,
     PickSchema,
     { effort: "low" },

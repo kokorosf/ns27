@@ -7,6 +7,8 @@
 // Needs KEENABLE_API_KEY and ANTHROPIC_API_KEY in .env.local.
 
 import fs from "node:fs";
+// Scripts never share the running app's database (two writers corrupted its connection once).
+process.env.DB_PATH ??= "data/scripts.db";
 import path from "node:path";
 import { buildVerdictLive } from "@/lib/data/live/verdict";
 import { scanCompanyLive } from "@/lib/data/live/scan";

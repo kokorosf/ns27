@@ -10,6 +10,8 @@
 // EU and associated countries, and a services firm with no deep-tech product.
 
 import fs from "node:fs";
+// Scripts never share the running app's database (two writers corrupted its connection once).
+process.env.DB_PATH ??= "data/scripts.db";
 import path from "node:path";
 import { buildVerdictLive } from "@/lib/data/live/verdict";
 import type { Verdict } from "@/lib/types";
