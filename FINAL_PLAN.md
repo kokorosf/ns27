@@ -45,7 +45,7 @@ A grant consultant pastes a startup's website and gets a free list of open (or s
 
 ## 3. The verdict card
 
-Two real calls for the fictional sample company. Rule quotes marked `"…"` are filled from the live fetch; the numbers shown here are the real ones.
+Two real calls for the fictional sample company, **Kaukovahti** (https://kokorosf.github.io/kaukovahti/; backup copy at `public/sample-company/index.html`, served by the app at `/sample-company/index.html`). Rule quotes marked `"…"` are filled from the live fetch; the numbers shown here are the real ones.
 
 ```
 CETPartnership · Heating & cooling module · Finnish partners via Business Finland      [1 credit ✓]
@@ -651,9 +651,9 @@ grantForCheckout(checkoutId: string, userId: string, pack: Pack): { applied: boo
 
 ## Track C: frontend + pitch
 
-### Task C1: Sample company site (Lovable, about 15 minutes)
+### Task C1: Sample company site (GitHub Pages instead of Lovable)
 
-- [ ] Pick a name and check that no real company uses it. Paste the Lovable prompt (from the team chat), publish, and put the URL in `.env.local` as `SAMPLE_COMPANY_URL` and in `FINAL_PLAN.md` section 3. The footer must say it's a sample company made for a hackathon demo.
+- [x] Name **Kaukovahti**: no hit in the PRH company register (YTJ open data) or a web search. Static page published at https://kokorosf.github.io/kaukovahti/ (public repo `kokorosf/kaukovahti`), backup copy in `public/sample-company/index.html`. `SAMPLE_COMPANY_URL` set in `.env.example`; copy it to `.env.local`. The page says it's fictional at the top and in the footer. It states Espoo, founded 2025, 8 people, seed, TRL 6, two pilots with Finnish municipal energy utilities, and no consortium partners.
 
 ### Task C2: Scan screen
 
