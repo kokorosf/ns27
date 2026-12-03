@@ -19,7 +19,7 @@
 2. `ssh root@<ip>` (Verda's Ubuntu image logs in as root), then `curl -fsSL https://raw.githubusercontent.com/kokorosf/ns27/main/deploy/setup.sh | bash`. This prints the `https://<ip-with-dashes>.sslip.io` URL.
 3. From your laptop: `scp .env.local root@<ip>:/root/ns27/.env.local`, then edit it on the server: `APP_URL=https://<host>`, `LLM_BACKEND=api`, and `ANTHROPIC_API_KEY` (the server has no local Claude CLI).
 4. `bash ~/ns27/deploy/start.sh`.
-5. CREEM dashboard (Test Mode) → Developers → Webhooks → add `https://<host>/api/webhooks/creem` with event `checkout.completed`. Copy that endpoint's secret into the server's `CREEM_WEBHOOK_SECRET` and run `pm2 restart grant-verdict`.
+5. CREEM dashboard (Test Mode) → Developers → Webhooks → add `https://<host>/api/webhooks/creem` with the events `checkout.completed`, `refund.created` and `dispute.created` (a refunded or charged-back pack's unspent credits are taken back). Copy that endpoint's secret into the server's `CREEM_WEBHOOK_SECRET` and run `pm2 restart grant-verdict`.
 6. Buy p1 with test card `4111 1111 1111 1111` on the hosted URL and check that the balance goes up.
 7. Later deploys: `./deploy/push.sh` from the repo root ships the committed code (HEAD), rebuilds and restarts. The app returns 502 for a few seconds while it restarts.
 
