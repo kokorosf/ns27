@@ -1,41 +1,55 @@
-# 2-minute video: shot list and voice-over (for Koko)
+# 2-minute video: the real process, live (for Koko and Oliver)
 
-The video is where the **full CREEM purchase** is shown (the stage pitch skips it to save time). About 230 spoken words in 2:00. Every label below is the app's own wording, checked on the production build at 16:04. Numbers are the cached Kaukovahti run, the same as `PITCH.md`.
+**The plan (Oliver, 16:55):** the **video shows the real process in live mode**: every scan and verdict actually runs, with the waits sped up and labelled. The **stage pitch uses precomputed results** (`PITCH.md`): instant, with a preloaded tab for every extra feature. Same laptop, two servers, no code changes.
 
-## Before recording (5 minutes)
+## Setup: a second, live server on port 3124 (5 minutes)
 
-- [ ] Start the app with a **fresh wallet** (balance 0, so the purchase is real on camera): `./deploy/local-demo.sh --fresh`. Optional: `creem listen` in another terminal. The return page adds the credits even without it. **Keep terminals off screen:** they can show keys.
-- [ ] Browser: one window, zoom 125%, bookmarks bar hidden, other tabs closed, notifications off (macOS Focus).
-- [ ] Open each page once to warm it (front page, the company page, EIC Smart Cities, Sprint, Credits), then go back to the front page and type the Kaukovahti URL: `https://kokorosf.github.io/kaukovahti/`.
-- [ ] CREEM test checkout: card `4111 1111 1111 1111`, any future date (e.g. 12/30), any CVC (e.g. 123), any name, a test email.
-- [ ] Record with QuickTime (File → New Screen Recording) or OBS, 1080p. Voice-over live, or recorded afterwards over the clip.
+The pitch server on **3123** keeps running untouched (track B's `screen` session "pitch"). From the repo root on Oliver's laptop:
 
-## Shot list
+```bash
+DATA_MODE=live APP_URL=http://localhost:3124 DEMO_USER_ID=video-$(date +%s) npx next start -p 3124
+```
 
-| Time | On screen | Voice-over |
+- `DATA_MODE=live`: Kaukovahti is really scanned and judged (Keenable + Claude), not replayed. A shell variable overrides `.env.local` (checked 16:50).
+- A new `DEMO_USER_ID` gives a **fresh wallet with 0 credits**, so the CREEM purchase happens on camera. CREEM sends the buyer back to `APP_URL`, so 3124 must match.
+- It reuses the 16:48 production build. **Don't run `./deploy/local-demo.sh` for the video:** it rebuilds and restarts the pitch server on 3123.
+- Stop it with Ctrl-C after recording. Keep terminals off screen, since they can show keys.
+
+Browser: open `http://localhost:3124`, zoom 125%, hide bookmarks, close other tabs, notifications off. CREEM test card `4111 1111 1111 1111`, any future date, any CVC.
+
+## Shot list: record one continuous take, don't pause during waits
+
+Live runs take time, which is the point of this video. Expected real times on this laptop: scan about 30 s, verdict 20–45 s, Time Machine scan 15–21 s. A live run can give slightly different counts than the stage run (e.g. 36 checked, not 37), so **read the numbers that are on screen**, not the ones in `PITCH.md`.
+
+| Time (edited) | On screen | Voice-over |
 |---|---|---|
-| **0:00–0:12** | Front page, Kaukovahti URL in the box | "Grant consultants screen every startup that calls them, mostly unpaid, and the honest answer is usually 'don't apply'. Grant Verdict gives that answer in about a minute, with sources." |
-| **0:12–0:25** | Click **Check grants**. The company page: **4 calls fit · 37 calls checked, 33 excluded by their rules · read with Keenable** | "Paste a website. Keenable reads it and the funders' own pages: 37 calls checked, 33 ruled out by their own rules, 4 that fit. The list is free." |
-| **0:25–0:50** | Open **EIC Smart Cities** → **Unlock for 1 credit** → "You have no credits left." → **Buy 10 credits (€40) and unlock** → CREEM's test checkout → pay → back on the call, the verdict opens. Header: **CREEM credits 9** | "A verdict costs one credit. With none left, CREEM's checkout opens: ten credits for forty euros. Pay, and you come straight back with the verdict open. CREEM holds the balance; that click was a live debit." |
-| **0:50–1:10** | The band **"Eligible if 3 facts check out"**. Point at a quoted rule and its source link, the sidebar (**17 Mar 2027** effective, **20 Jan 2027** struck through, **€2,146** per hour), then scroll to **Odds last round: 453 / 88 / 35** | "Every rule is quoted from the funder and checked against the page. The deadline says 20 January, but a short proposal needs a GO first, so it's really 17 March. Last round 453 applied and 35 were funded: about 2,100 euros per hour of writing." |
-| **1:10–1:22** | Under the rules: **Yes, measured in the pilots** → **Yes, a letter of intent is in hand** → **No**. Scroll up: **"Eligible: every rule checked passes"** | "What the website can't settle becomes a question for the client's first call. Answer it, and the verdict updates." |
-| **1:22–1:32** | Scroll to **Winners like you** (read with Keenable SELECT) | "Eligibility tells you if you can apply. Past winners tell you if you should." |
-| **1:32–1:47** | **Time Machine (Oliver, 16:50: a main shot now).** Front page → type `carbonaide.com` → set the **Time Machine** date to **15 Apr 2026** → **Check grants** (about 15 s: cut the wait in the edit). The banner **Time Machine · as of 15 Apr 2026**; point at **European Innovation Council: EIC Accelerator · 6 May 2026** | "And Keenable Time Machine tests it: this is Carbonaide, read as the web was in April, before the results. We listed the EIC Accelerator. In November, Carbonaide won it." |
-| **1:47–2:00** | Click the **CREEM credits** pill: the packs, then the usage list ("Read live from CREEM's credit ledger") with the pack and the debits | "That's CREEM's own ledger. AI agents can spend the same credits, and we're built for CREEM's Agentic Marketplace. We sell only the check, so consultants never feed a competitor." |
+| **0:00–0:10** | Front page, Kaukovahti URL typed in | "Grant consultants screen every startup that calls them, mostly unpaid, and the honest answer is usually 'don't apply'. Grant Verdict gives that answer with sources." |
+| **0:10–0:24** | Click **Check grants**. The **live** progress steps: "Reading the website with Keenable…", "Searching…", "step 1 of 5"… **Speed up 4×**, label **"LIVE · 4× · real time 0:30"** (use the real time). The company page: N calls fit, N checked, N excluded, read with Keenable | "This is live. Keenable reads the company's website and the funders' own pages, and each call's rules rule most of them out. The list is free." |
+| **0:24–0:50** | Open **EIC Smart Cities** → **Unlock for 1 credit** → "You have no credits left." → **Buy 10 credits (€40) and unlock** → CREEM's test checkout (speed up the typing 2×) → back on the call. The **live** verdict steps: "Taking one credit…", "Reading the call's rules on the funder's page…", "Checking every quote against its page…". **4×**, label **"LIVE · 4× · real time 0:38"** | "A verdict costs one credit. With none left, CREEM's checkout opens. Pay, and you're back on the call while the verdict is built: CREEM takes the credit, Claude reads the funder's rules, and our code checks every quote against the page. If it can't, the credit comes back." |
+| **0:50–1:08** | The verdict band. A quoted rule with its source link. The sidebar: effective deadline vs stated, € per hour. Scroll to **Odds last round** | "Every rule is quoted word for word, with its source. The real deadline is earlier than the stated one: a short proposal needs a GO first. Last round's published odds, and what an hour of writing is worth." |
+| **1:08–1:18** | Answer the client questions under the rules (e.g. **Yes, measured in the pilots** → **Yes, a letter of intent is in hand** → **No**). The band updates | "What the website can't settle becomes a question for the client's first call. Answer it, and the verdict updates." |
+| **1:18–1:28** | Scroll to **Winners like you** | "Eligibility tells you if you can apply. Past winners tell you if you should." |
+| **1:28–1:45** | Front page → `carbonaide.com`, **Time Machine** date **15 Apr 2026** → **Check grants**. **Live**, 4×, label with the real time. The banner **Time Machine · as of 15 Apr 2026**. Point at the **EIC Accelerator** row, deadline **6 May 2026** (the title varies: e.g. "European Innovation Council (EIC): EIC Accelerator") | "Keenable Time Machine reads the web as it was. This is Carbonaide in April, before the results: we list the EIC Accelerator. In November, Carbonaide won it." |
+| **1:45–2:00** | Click the **CREEM credits** pill: the pack bought and the debit, in "Read live from CREEM's credit ledger" | "That's CREEM's own ledger. AI agents can spend the same credits, and we're built for CREEM's Agentic Marketplace. We sell only the check, so consultants never feed a competitor." |
 
-**Time Machine shot notes:** our shared Keenable key has had Time Machine since about 16:38, so any machine with the current build works. The pitch laptop's server on port 3123 ran a 16:11 build without the date box, so rebuild it first (`./deploy/local-demo.sh`). Live runs vary (2 or 3 calls fit): if the EIC Accelerator isn't listed, click **Check again**. The scan is free; no credit is used.
+**If the Time Machine run doesn't list the EIC Accelerator** (live runs vary: 1 to 3 calls fit), click **Check again**. If it's still missing, cut the shot and say the backtest line instead: "Backtested with Keenable Time Machine: no winner blocked, 9 of 13 ineligible companies stopped."
 
-**Optional extra if there's time (cut first): the written-answer check.** **Sprint** card → **Unlock for 1 credit** → type the client's answer in the R&D question → **Check the answer** → **"Claude Opus: pass."** Voice-over: *"Written answers are judged by Claude Opus against the funder's exact words."*
+**Optional extra, the first thing to cut:** the **Sprint** card → **Unlock for 1 credit** (another live verdict) → type in the R&D question *"A new heat-loss prediction module for older district-heating networks. It's at concept stage; after the project it needs about two years of R&D and pilots."* → **Check the answer** → **"Claude Opus: pass."** Voice-over: *"Written answers are judged by Claude Opus against the funder's exact words."*
 
-Text to type in the Sprint answer box (optional extra): *"A new heat-loss prediction module for older district-heating networks. It's at concept stage; after the project it needs about two years of R&D and pilots."*
+## Edit (Mac: iMovie, or CapCut/DaVinci)
+
+1. Import the recording. At each wait (the scan, the verdict, the Time Machine scan), split the clip and set **speed 4×**. Speed up the checkout typing **2×**.
+2. Add a small title on each sped-up part: **"LIVE · 4× · real time 0:xx"**, with the real duration. That's the honest proof that it runs.
+3. Keep it to **2:00** or less. Add the voice-over (live while recording, or recorded over the edit).
+4. Export at 1080p.
 
 ## Upload
 
-- YouTube, **Unlisted** (or Public if the organisers ask). Title: *"Grant Verdict: sourced go/no-go verdicts for grant consultants (Keenable × CREEM)"*.
+- YouTube, **Unlisted** (or Public if the organisers ask). Title: *"Grant Verdict: sourced go/no-go verdicts for grant consultants (Keenable × CREEM)"*. Allow about 5 minutes for processing.
 - Put the link in the submission with the description and the repo: https://github.com/kokorosf/ns27
 
 ## Don't say or show
 
 - "Listed on CREEM's marketplace": say "built for".
 - A terminal, `.env.local` or the CREEM dashboard with keys.
-- Any number that isn't on the screen.
+- A number that isn't on the screen.
