@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowLeft, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
@@ -16,10 +17,10 @@ const PACK_COPY: Record<Pack, { name: string; perCheck: string | null }> = {
 };
 
 const KIND: Record<CreditEntry["kind"], { label: string; cls: string }> = {
-  grant: { label: "Pack bought", cls: "text-emerald-800" },
-  credit: { label: "Credit added", cls: "text-emerald-800" },
-  debit: { label: "Verdict unlocked", cls: "text-zinc-900" },
-  refund: { label: "Refunded", cls: "text-sky-800" },
+  grant: { label: "Pack bought", cls: "font-semibold text-pass" },
+  credit: { label: "Credit added", cls: "font-semibold text-pass" },
+  debit: { label: "Verdict unlocked", cls: "text-ink" },
+  refund: { label: "↺ Refunded", cls: "font-semibold text-cobalt" },
 };
 
 /** "unlock:eic-challenge-smart-cities" → "eic-challenge-smart-cities"; leaves anything else as it is. */
@@ -79,77 +80,97 @@ export default function CreditsPage() {
   }
 
   return (
-    <div className="min-h-full bg-zinc-50 text-zinc-900">
+    <div className="min-h-full bg-white text-ink">
       <SiteHeader />
-      <main className="mx-auto max-w-3xl space-y-6 px-4 py-6">
-        {lastCall && (
-          <Link href={lastCall} className="text-sm text-zinc-600 hover:text-zinc-900">
-            ← Back to your call
-          </Link>
-        )}
+      <main className="mx-auto flex max-w-[1040px] flex-col gap-9 px-5 pt-6 pb-20 sm:px-8">
+        <div>
+          {lastCall && (
+            <Link href={lastCall} className="inline-flex min-h-11 items-center gap-1.5 text-base text-ink-2 hover:text-ink">
+              <ArrowLeft aria-hidden className="size-4" />
+              Back to your call
+            </Link>
+          )}
+          <h1 className="mt-2 font-display text-5xl leading-none font-extrabold tracking-[-0.03em]">Credits</h1>
+          <p className="mt-2 text-[19px] text-ink-2">One credit unlocks one verdict. No subscription.</p>
+        </div>
+
+        <div className="flex items-center gap-3.5 rounded-xl bg-ink px-6 py-5 text-white">
+          <RotateCcw aria-hidden className="size-7 shrink-0 text-[#4ade80]" strokeWidth={2.4} />
+          <span className="font-display text-2xl font-bold tracking-tight sm:text-[26px]">Can&apos;t verify it? Your credit comes back.</span>
+        </div>
+
+        <div>
+          <section className="grid gap-4 sm:grid-cols-3">
+            {(Object.keys(PACKS) as Pack[]).map((p) => {
+              const featured = p === "p10";
+              return (
+                <div
+                  key={p}
+                  className={`flex flex-col gap-1 rounded-xl p-6 ${featured ? "border-2 border-cobalt bg-cobalt-soft" : "border border-line-strong bg-white"}`}
+                >
+                  <span className={`label-caps ${featured ? "text-cobalt" : ""}`}>{PACK_COPY[p].name}</span>
+                  <span className="figure-num text-[52px] font-extrabold">{eur(PACKS[p].priceEur)}</span>
+                  <span className={PACK_COPY[p].perCheck ? "font-semibold text-pass" : "text-ink-3"}>{PACK_COPY[p].perCheck ?? "€5 per check"}</span>
+                  <button
+                    onClick={() => buy(p)}
+                    disabled={buying !== null}
+                    className={`mt-4 min-h-[52px] rounded-lg px-5 text-[17px] font-semibold disabled:cursor-wait disabled:opacity-50 ${
+                      featured ? "bg-cobalt text-white hover:bg-cobalt-dark" : "border-[1.5px] border-ink bg-white text-ink hover:bg-wash"
+                    }`}
+                  >
+                    {buying === p ? "Opening checkout…" : `Buy ${PACKS[p].credits} credit${PACKS[p].credits > 1 ? "s" : ""}`}
+                  </button>
+                </div>
+              );
+            })}
+          </section>
+          <p className="mt-3 text-sm text-ink-3">Payments by CREEM, in test mode: use a test card. Prices include VAT.</p>
+          {buyError && (
+            <p role="alert" className="mt-3 rounded-xl border border-fail/30 bg-fail-soft px-5 py-4 text-base text-ink">
+              <b className="text-fail">Checkout failed:</b> {buyError}
+            </p>
+          )}
+        </div>
 
         <section>
-          <h1 className="text-2xl font-semibold">Credits</h1>
-          <p className="mt-1 text-sm text-zinc-600">
-            One credit unlocks one verdict. No subscription. <span className="font-medium text-zinc-900">Can&apos;t verify it? Your credit comes back.</span>
-          </p>
-        </section>
-
-        <section className="grid gap-3 sm:grid-cols-3">
-          {(Object.keys(PACKS) as Pack[]).map((p) => (
-            <div key={p} className={`flex flex-col rounded-xl border bg-white p-4 ${p === "p10" ? "border-zinc-900" : "border-zinc-200"}`}>
-              <div className="text-sm text-zinc-500">{PACK_COPY[p].name}</div>
-              <div className="mt-1 text-2xl font-semibold">{eur(PACKS[p].priceEur)}</div>
-              <div className="h-5 text-sm text-emerald-800">{PACK_COPY[p].perCheck ?? "€5 per check"}</div>
-              <button
-                onClick={() => buy(p)}
-                disabled={buying !== null}
-                className="mt-4 rounded-lg bg-zinc-900 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
-              >
-                {buying === p ? "Opening checkout…" : `Buy ${PACKS[p].credits} credit${PACKS[p].credits > 1 ? "s" : ""}`}
-              </button>
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
+            <div>
+              <h2 className="font-display text-[28px] font-bold tracking-tight">Usage</h2>
+              <p className="text-[15px] text-ink-3">Read live from CREEM&apos;s credit ledger: every pack, unlock and refund.</p>
             </div>
-          ))}
-        </section>
-        <p className="-mt-3 text-xs text-zinc-500">Payments by CREEM, in test mode: use a test card. Prices include VAT.</p>
-        {buyError && (
-          <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
-            {buyError}
-          </p>
-        )}
-
-        <section className="rounded-xl border border-zinc-200 bg-white p-4">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="text-base font-semibold">Usage</h2>
-            <div className="text-sm">
-              Balance: <span className="font-semibold">{data?.balance ?? "…"}</span>
-              <button onClick={load} className="ml-3 text-zinc-500 underline hover:text-zinc-900">
-                refresh
+            <div className="flex items-baseline gap-3.5">
+              <span className="label-caps">Balance</span>
+              <span className="figure-num text-[44px] font-extrabold">{data?.balance ?? "…"}</span>
+              <button onClick={load} className="min-h-10 rounded-lg border border-line-strong px-3 text-[15px] font-medium hover:border-ink">
+                Refresh
               </button>
             </div>
           </div>
-          <p className="mt-1 text-xs text-zinc-500">Read live from CREEM&apos;s credit ledger: every pack, unlock and refund.</p>
 
-          {loadError && <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">Couldn&apos;t load your credits: {loadError}</p>}
-          {data && data.entries.length === 0 && <p className="mt-3 text-sm text-zinc-500">No activity yet.</p>}
+          {loadError && (
+            <p role="alert" className="mt-4 rounded-xl border border-fail/30 bg-fail-soft px-5 py-4 text-base text-ink">
+              Couldn&apos;t load your credits: {loadError}
+            </p>
+          )}
+          {data && data.entries.length === 0 && <p className="mt-4 text-[17px] text-ink-3">No activity yet.</p>}
           {data && data.entries.length > 0 && (
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead className="text-left text-xs uppercase tracking-wide text-zinc-500">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[520px] text-base">
+                <thead className="text-left">
                   <tr>
-                    <th className="py-2 pr-3 font-medium">When</th>
-                    <th className="py-2 pr-3 font-medium">What</th>
-                    <th className="py-2 pr-3 font-medium">For</th>
-                    <th className="py-2 text-right font-medium">Credits</th>
+                    <th className="label-caps py-2.5 pr-3">When</th>
+                    <th className="label-caps py-2.5 pr-3">What</th>
+                    <th className="label-caps py-2.5 pr-3">For</th>
+                    <th className="label-caps py-2.5 text-right">Credits</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.entries.map((e) => (
-                    <tr key={e.id} className="border-t border-zinc-100">
-                      <td className="py-2 pr-3 whitespace-nowrap text-zinc-600">{fmtDateTime(e.createdAt)}</td>
-                      <td className={`py-2 pr-3 ${KIND[e.kind]?.cls ?? ""}`}>{KIND[e.kind]?.label ?? e.kind}</td>
-                      <td className="py-2 pr-3 font-mono text-xs text-zinc-600">{what(e.reference)}</td>
-                      <td className={`py-2 text-right font-medium tabular-nums ${e.side === "credit" ? "text-emerald-800" : "text-zinc-900"}`}>
+                    <tr key={e.id} className="border-t border-line">
+                      <td className="py-3.5 pr-3 font-mono whitespace-nowrap text-ink-2">{fmtDateTime(e.createdAt)}</td>
+                      <td className={`py-3.5 pr-3 ${KIND[e.kind]?.cls ?? ""}`}>{KIND[e.kind]?.label ?? e.kind}</td>
+                      <td className="py-3.5 pr-3 font-mono text-sm break-all text-ink-3">{what(e.reference)}</td>
+                      <td className={`py-3.5 text-right font-mono font-semibold tabular-nums ${e.side === "credit" ? "text-pass" : "text-ink"}`}>
                         {e.side === "credit" ? "+" : "−"}
                         {e.amount}
                       </td>
