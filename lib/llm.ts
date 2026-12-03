@@ -72,6 +72,18 @@ async function extractViaApi<S extends z.ZodType>(prompt: string, schema: S, opt
 
 // ---------- cli backend ----------
 
+/**
+ * The environment for the local CLI, without ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN. With either set, `claude -p`
+ * uses it instead of the developer's Claude Code login (checked 3 Dec: an invalid key in the env makes the CLI fail
+ * with "Invalid API key"), so a server that loaded the key from .env.local would bill the API on the "cli" backend.
+ */
+export function cliEnv(env: Record<string, string | undefined> = process.env): NodeJS.ProcessEnv {
+  const out = { ...env } as NodeJS.ProcessEnv;
+  delete out.ANTHROPIC_API_KEY;
+  delete out.ANTHROPIC_AUTH_TOKEN;
+  return out;
+}
+
 interface CliResult {
   type?: string;
   subtype?: string;
@@ -102,7 +114,7 @@ async function extractViaCli<S extends z.ZodType>(prompt: string, schema: S, opt
   const stdout = await new Promise<string>((resolve, reject) => {
     const child = spawn(process.env.CLAUDE_BIN || "claude", args, {
       cwd: os.tmpdir(),
-      env: process.env,
+      env: cliEnv(), // the Claude Code login, never the API key
       stdio: ["pipe", "pipe", "pipe"],
     });
     let out = "";
