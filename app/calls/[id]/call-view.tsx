@@ -81,7 +81,7 @@ function BuyAndUnlock({ callId, companyUrl }: { callId: string; companyUrl: stri
     }
   }
   return (
-    <div role="alert" className="rounded-xl border-[1.5px] border-unclear bg-white px-5 py-4">
+    <div role="alert" className="animate-rise rounded-xl border-[1.5px] border-unclear bg-white px-5 py-4">
       <p className="text-lg font-bold">You have no credits left.</p>
       <p className="mt-0.5 text-base text-ink-2">Buy a pack: you come straight back here and this verdict opens.</p>
       <div className="mt-3 flex flex-wrap items-center gap-2.5">
@@ -167,7 +167,7 @@ export function CallView({ callId, companyUrl, autoUnlock = false }: { callId: s
         All calls{companyName ? ` for ${companyName}` : ""}
       </Link>
 
-      <section className="max-w-[920px]">
+      <section className="max-w-[920px] animate-rise">
         {call && <div className="label-caps">{call.funder}</div>}
         <h1 className="mt-1.5 font-display text-[32px] font-bold leading-[1.1] tracking-tight sm:text-[40px]">{call?.title ?? callId}</h1>
         {call ? (
@@ -191,16 +191,20 @@ export function CallView({ callId, companyUrl, autoUnlock = false }: { callId: s
         <VerdictCard call={call} v={state.verdict} aside={<WatchCall callId={callId} notOpenYet={notOpenYet} variant="panel" />} />
       ) : (
         <div className="flex max-w-[920px] flex-col gap-6">
-          <section className="overflow-hidden rounded-xl border-2 border-ink bg-white">
+          <section className="animate-rise overflow-hidden rounded-xl border-2 border-ink bg-white shadow-[0_24px_48px_-32px_rgb(0_0_0/0.35)] [animation-delay:120ms]">
             <div className="px-6 pt-6 pb-2 sm:px-7">
               <div className="flex items-center gap-2.5">
-                <Lock aria-hidden className="size-6" />
+                <Lock key={state.kind} aria-hidden className={`size-6 ${state.kind === "no_credits" ? "animate-shake text-unclear" : ""}`} />
                 <h2 className="font-display text-[28px] font-bold tracking-tight">The verdict card</h2>
               </div>
               <p className="mt-1 text-base text-ink-3">Every line is quoted from the funder&apos;s own pages and links to its source.</p>
               <ul className="mt-3">
-                {INSIDE.map(([k, v]) => (
-                  <li key={k} className="flex flex-col gap-x-4 gap-y-0.5 border-t border-line py-3 sm:flex-row">
+                {INSIDE.map(([k, v], i) => (
+                  <li
+                    key={k}
+                    className="stagger flex animate-rise flex-col gap-x-4 gap-y-0.5 border-t border-line py-3 sm:flex-row"
+                    style={{ "--i": i, "--d": "220ms" } as React.CSSProperties}
+                  >
                     <span className="shrink-0 font-bold sm:w-40">{k}</span>
                     <span className="text-ink-2">{v}</span>
                   </li>
@@ -226,15 +230,15 @@ export function CallView({ callId, companyUrl, autoUnlock = false }: { callId: s
               <Progress steps={VERDICT_STEPS} active={busy} />
               {state.kind === "no_credits" && <BuyAndUnlock callId={callId} companyUrl={companyUrl} />}
               {state.kind === "refunded" && (
-                <div role="status" className="flex gap-3 rounded-xl border border-cobalt/30 bg-cobalt-soft px-5 py-4 text-base text-ink">
-                  <RotateCcw aria-hidden className="mt-0.5 size-5 shrink-0 text-cobalt" />
+                <div role="status" className="flex animate-rise gap-3 rounded-xl border border-cobalt/30 bg-cobalt-soft px-5 py-4 text-base text-ink">
+                  <RotateCcw aria-hidden className="mt-0.5 size-5 shrink-0 animate-spin-back text-cobalt" />
                   <p>
                     <b>Credit refunded.</b> We couldn&apos;t verify this verdict, so your credit came back. <span className="text-ink-2">{state.reason}</span>
                   </p>
                 </div>
               )}
               {state.kind === "limit" && (
-                <p role="alert" className="rounded-xl border-[1.5px] border-unclear bg-unclear-soft px-5 py-4 text-base text-ink">
+                <p role="alert" className="animate-rise rounded-xl border-[1.5px] border-unclear bg-unclear-soft px-5 py-4 text-base text-ink">
                   {state.member} has used {state.used} of {state.limit} verdicts this month. No credit was taken. Ask the workspace manager to
                   raise the limit on the{" "}
                   <Link href="/workspace" className="font-semibold text-cobalt underline">
@@ -244,7 +248,7 @@ export function CallView({ callId, companyUrl, autoUnlock = false }: { callId: s
                 </p>
               )}
               {state.kind === "error" && (
-                <p role="alert" className="rounded-xl border border-fail/30 bg-fail-soft px-5 py-4 text-base text-ink">
+                <p role="alert" className="animate-rise rounded-xl border border-fail/30 bg-fail-soft px-5 py-4 text-base text-ink">
                   <b className="text-fail">Something went wrong:</b> {state.reason} Use “Try again” above.
                 </p>
               )}

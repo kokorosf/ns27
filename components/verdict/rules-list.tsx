@@ -42,8 +42,12 @@ export function RulesList({
           const m = MARK[r.status];
           const moved = r.answered && r.status !== r.originalStatus;
           return (
-            <li key={i} className="flex gap-4 border-b border-line py-5">
-              <span aria-label={m.label} className={`grid size-9 shrink-0 place-items-center rounded-lg text-lg font-extrabold ${m.cls}`}>
+            <li key={i} className="stagger flex animate-rise gap-4 border-b border-line py-5" style={{ "--i": i, "--d": "640ms" } as React.CSSProperties}>
+              <span
+                key={r.status}
+                aria-label={m.label}
+                className={`grid size-9 shrink-0 place-items-center rounded-lg text-lg font-extrabold ${moved ? "animate-pop" : ""} ${m.cls}`}
+              >
                 {m.sign}
               </span>
               <div className="min-w-0 flex-1">

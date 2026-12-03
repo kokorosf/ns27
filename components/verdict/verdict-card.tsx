@@ -2,6 +2,7 @@
 
 import { Ban, CircleCheck, Wrench } from "lucide-react";
 import { useMemo, useState } from "react";
+import { CountUp, Reveal } from "@/components/motion/count-up";
 import { applyAnswers } from "@/lib/data/answers";
 import { MOCK_SOURCE_URL, type CallSummary, type ClientAnswers, type CompanyFacts, type Source, type Verdict } from "@/lib/types";
 import { daysUntil, eur, fmtDate } from "@/lib/ui/format";
@@ -63,15 +64,20 @@ export function VerdictCard({ call, v, aside }: { call: CallSummary | null; v: V
   return (
     <SourceIndex.Provider value={index}>
       <article>
-        <section className="flex flex-wrap overflow-hidden rounded-xl bg-ink text-white">
-          <div className={`flex min-w-[260px] flex-[1_1_260px] flex-col justify-center gap-1 px-7 py-6 sm:flex-none ${badge.bar}`}>
-            <span className="text-[13px] font-semibold uppercase tracking-[0.06em] opacity-80">Verdict</span>
+        {/* The reveal: the bar rises, the verdict colour wipes in, the icon lands, the headline follows, one sheen. */}
+        <section className="flex animate-rise flex-wrap overflow-hidden rounded-xl bg-ink text-white shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)]">
+          <div
+            key={live.recommendation}
+            className={`relative flex min-w-[260px] flex-[1_1_260px] animate-wipe flex-col justify-center gap-1 overflow-hidden px-7 py-6 [animation-delay:120ms] sm:flex-none ${badge.bar}`}
+          >
+            <span className="animate-rise text-[13px] font-semibold uppercase tracking-[0.06em] opacity-80 [animation-delay:300ms]">Verdict</span>
             <span className="flex items-center gap-3 font-display text-4xl font-extrabold leading-none tracking-tight sm:text-[40px]">
-              <badge.Icon aria-hidden className="size-9 shrink-0" strokeWidth={2.6} />
-              {badge.label}
+              <badge.Icon aria-hidden className="size-9 shrink-0 animate-pop [animation-delay:420ms]" strokeWidth={2.6} />
+              <span className="animate-rise [animation-delay:360ms]">{badge.label}</span>
             </span>
+            <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen bg-gradient-to-r from-transparent via-white/45 to-transparent" />
           </div>
-          <div className="flex min-w-0 flex-[1_1_420px] flex-col justify-center gap-2 px-7 py-6">
+          <div className="flex min-w-0 flex-[1_1_420px] animate-rise flex-col justify-center gap-2 px-7 py-6 [animation-delay:480ms]">
             <p className={`font-display text-2xl font-semibold leading-snug sm:text-[25px] ${live.changed ? "text-neutral-400" : ""}`}>
               {v.headline}
               {live.changed && <span className="ml-1 text-base font-normal">(written before the answers)</span>}
@@ -95,7 +101,11 @@ export function VerdictCard({ call, v, aside }: { call: CallSummary | null; v: V
           <div className="flex min-w-0 flex-[999_1_600px] flex-col gap-11">
             {v.companyFacts && <FactsBlock f={v.companyFacts} />}
             <RulesList rules={live.rules} answers={answers} onAnswer={(id, val) => setAnswers((a) => ({ ...a, [id]: val }))} />
-            {v.changes && <ChangesBlock changes={v.changes} />}
+            {v.changes && (
+              <Reveal>
+                <ChangesBlock changes={v.changes} />
+              </Reveal>
+            )}
             {v.odds ? (
               <OddsFunnel odds={v.odds} callId={v.callId} />
             ) : (
@@ -103,18 +113,32 @@ export function VerdictCard({ call, v, aside }: { call: CallSummary | null; v: V
                 <p className="text-[17px] text-ink-2">Not published: we found no applicant or award counts for a past round.</p>
               </Block>
             )}
-            <Lookalikes lookalikes={v.lookalikes} winners={v.winners} />
-            {v.winnersTable && v.winnersTable.length > 0 && <WinnersTable rows={v.winnersTable} />}
-            <EffortBox effort={v.effort} eurPerHour={v.eurPerHour} />
+            <Reveal>
+              <Lookalikes lookalikes={v.lookalikes} winners={v.winners} />
+            </Reveal>
+            {v.winnersTable && v.winnersTable.length > 0 && (
+              <Reveal>
+                <WinnersTable rows={v.winnersTable} />
+              </Reveal>
+            )}
+            <Reveal>
+              <EffortBox effort={v.effort} eurPerHour={v.eurPerHour} />
+            </Reveal>
             <p className="text-[15px] text-ink-3">
               Built {fmtDate(v.createdAt)} from the funder&apos;s own pages. Every quote was checked against the page it links to. Guidance, not
               legal advice: the official call documents prevail.
             </p>
           </div>
 
-          <aside className="flex w-full min-w-0 flex-[1_1_300px] flex-col border-t-2 border-ink lg:max-w-[360px]">
+          <aside
+            className="flex w-full min-w-0 flex-[1_1_300px] animate-rise flex-col border-t-2 border-ink [animation-delay:560ms] lg:max-w-[360px]"
+          >
             {v.eurPerHour != null && (
-              <Stat label="Per hour of writing" value={eur(v.eurPerHour)} note={<>amount × odds ÷ hours <Derived /></>} />
+              <Stat
+                label="Per hour of writing"
+                value={<CountUp value={v.eurPerHour} format={eur} duration={1100} />}
+                note={<>amount × odds ÷ hours <Derived /></>}
+              />
             )}
             {eff && (
               <Stat label="Effective deadline" labelClass="text-unclear" value={fmtDate(eff.date)} note={<>{days(eff.date)} <Derived /></>}>
@@ -131,7 +155,7 @@ export function VerdictCard({ call, v, aside }: { call: CallSummary | null; v: V
                 note={superseded ? `${days(stated)} · see the effective deadline` : days(stated)}
               />
             )}
-            <Stat label="Effort" value={`~${v.effort.hours} h`} note="estimate, working shown under Effort" />
+            <Stat label="Effort" value={<CountUp value={v.effort.hours} format={(n) => `~${Math.round(n)} h`} />} note="estimate, working shown under Effort" />
             {sources.length > 0 && (
               <div className="border-b border-line py-4">
                 <div className="label-caps">Sources on this card ({sources.length})</div>
@@ -139,7 +163,7 @@ export function VerdictCard({ call, v, aside }: { call: CallSummary | null; v: V
                   {sources.map((s, i) => (
                     <li key={s.url} className="flex min-w-0 items-start gap-2 text-sm">
                       <span className="mt-px w-5 shrink-0 text-right font-mono font-semibold">{i + 1}</span>
-                      <a href={s.url} target="_blank" rel="noreferrer" className="min-w-0 text-cobalt hover:text-cobalt-dark">
+                      <a href={s.url} target="_blank" rel="noreferrer" className="min-w-0 text-cobalt transition-colors hover:text-cobalt-dark">
                         <span className="block truncate font-mono font-medium">{host(s.url)} ↗</span>
                         {s.title && <span className="line-clamp-1 text-ink-3">{s.title}</span>}
                       </a>
@@ -166,7 +190,7 @@ function Stat({
 }: {
   label: string;
   labelClass?: string;
-  value: string;
+  value: React.ReactNode;
   valueClass?: string;
   note?: React.ReactNode;
   children?: React.ReactNode;
