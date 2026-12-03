@@ -237,6 +237,22 @@ Details in `research/nordic-national-winners.md`.
 - **Card line for EIC:** *"63 Finnish companies have won the EIC Accelerator; 4 are in energy diagnostics or grid tech, like you. SKYFORA won twice."* (Our classification of the descriptions; link each one.)
 - **Note:** eiceu.com is an EIC-only winners database, so it's a data source and an EIC-only competitor for "past winners", not for national calls. A stale search snippet said "42 companies", so the live page count (63) matters; read pages live, don't trust snippets.
 
+### Round 11 (about 11:40): national coverage map of every competitor
+
+- **Granter QuickMatch:** "The QuickMatch grant search for **Europe and Portugal** is free" (recaply.co); launched at Web Summit 2025 as "the first free AI tool… Just simply enter your company's URL" (Granter's Instagram). Granter's full platform: "a paid yearly subscription from €1,500" (recaply.co); one analysis cites "a database of more than 8,000 grants" (fundraisingfox.com). All **[unverified]** (third-party pages; granter.ai/quickmatch returned no text).
+- **National coverage, side by side** (for a pitch slide or Q&A):
+
+| Tool | National calls covered | Source |
+|---|---|---|
+| GrantMatcher | Spain, Portugal, France, Germany | its data-sources page [checked] |
+| Granter QuickMatch | Portugal | recaply.co [unverified] |
+| EUnita | Romania | competitor check [checked] |
+| AllGrants (Dealflow) | Multi-country programmes (EIT, Eureka); no Business Finland calls found | Keenable search [signal, not proof] |
+| eiceu.com | EIC only | its country pages [checked] |
+| **Us** | **Finland, Sweden, Denmark** (Business Finland, Vinnova, Innovationsfonden) + partnerships (CETP, DUT), read live | research files [checked] |
+
+- **For `FINAL_PLAN.md` (not yet in it):** round 9 (AllGrants; every competitor is also a consultancy, so neutrality is our edge with consultants) and round 10 (63 Finnish EIC winners on eiceu.com; CeLLife, Geyser Batteries, SKYFORA closest to the sample company).
+
 **What this means for the demo:** the second call should be **CETP (Heating and cooling module)**. It has a full funnel with real numbers, a module that fits our sample company, a Finnish funding route through Business Finland, and a Finnish lookalike winner (Polar Night Energy). It also has a rule our sample company **fails or can't confirm**: CETP needs a **transnational consortium**, which makes a good "don't apply yet: find partners first" verdict. The 2026 call closed on 8 October 2026 (see round 4), so the verdict becomes "opens again around June 2027: find partners now".
 
 ## Demo
