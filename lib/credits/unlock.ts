@@ -2,6 +2,7 @@ import { buildVerdict } from "@/lib/data";
 import { isVerified } from "@/lib/data/score";
 import { getDb } from "@/lib/db";
 import { InsufficientCredits, balance, debit, refund } from "./ledger";
+import { PublicError } from "@/lib/errors";
 import { checkLimit, markRefunded, recordUsage } from "@/lib/workspace";
 import type { Verdict, VerdictCheckResponse, VerdictResponse } from "@/lib/types";
 
@@ -92,7 +93,7 @@ export async function retryPendingRefunds(userId: string): Promise<number> {
 }
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
-  return Promise.race([p, new Promise<T>((_, rej) => setTimeout(() => rej(new Error(`Verdict took longer than ${ms / 1000} s`)), ms))]);
+  return Promise.race([p, new Promise<T>((_, rej) => setTimeout(() => rej(new PublicError(`The verdict took longer than ${ms / 1000} s`)), ms))]);
 }
 
 /** Read-only: the stored verdict if this user already paid for this call + company, else "locked". Never debits. */
@@ -150,9 +151,12 @@ export async function unlockVerdict(userId: string, callId: string, rawCompanyUr
   try {
     verdict = await withTimeout(buildVerdict(callId, companyUrl), VERDICT_TIMEOUT_MS);
   } catch (err) {
-    const reason = err instanceof Error ? err.message : "Verdict failed";
-    const back = await refundUnlock(userId, callId, companyUrl, debitTxnId, reason);
-    return json({ status: "error", reason: `${reason}. ${back ? "Your credit was refunded." : PENDING}`, balance: await safeBalance(userId) }, 503);
+    // Show only messages written for users (PublicError); anything else may hold file paths or API details: log it.
+    const detail = err instanceof Error ? err.message : "Verdict failed";
+    if (!(err instanceof PublicError)) console.error("verdict build failed", callId, companyUrl, detail);
+    const shown = err instanceof PublicError ? `${err.message.trim().replace(/[.\s]+$/, "")}.` : "We couldn't build this verdict right now.";
+    const back = await refundUnlock(userId, callId, companyUrl, debitTxnId, detail);
+    return json({ status: "error", reason: `${shown} ${back ? "Your credit was refunded." : PENDING}`, balance: await safeBalance(userId) }, 503);
   }
 
   // 4. Not verified (no rules, or a rule without a source): refund, no paid fields.

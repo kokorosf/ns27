@@ -1,4 +1,5 @@
 import type { ScanResponse, Verdict } from "@/lib/types";
+import { PublicError } from "@/lib/errors";
 import { mockScan, mockVerdict } from "./mock";
 
 export type DataMode = "mock" | "live" | "offline" | "hybrid";
@@ -83,7 +84,7 @@ export function isSampleCompany(url: string): boolean {
  * Offline mode replays one cached company. Any other website is refused with this, instead of silently getting the
  * sample company's results as if they were its own. The message is safe to show.
  */
-export class SampleOnly extends Error {}
+export class SampleOnly extends PublicError {}
 
 async function onlyTheCachedCompany(url: string): Promise<void> {
   if (isSampleCompany(url)) return;
@@ -103,7 +104,7 @@ async function onlyTheCachedCompany(url: string): Promise<void> {
 }
 
 /** A live call refused because the hourly cap on the demo server is used up. The message is safe to show. */
-export class LiveLimitReached extends Error {}
+export class LiveLimitReached extends PublicError {}
 
 const liveUse: Record<"scan" | "verdict", number[]> = { scan: [], verdict: [] };
 

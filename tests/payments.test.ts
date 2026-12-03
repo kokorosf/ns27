@@ -18,6 +18,7 @@ import { POST as checkoutPOST } from "@/app/api/checkout/route";
 import { GET as confirmGET } from "@/app/api/checkout/confirm/route";
 import { GET as invoicesGET } from "@/app/api/credits/invoices/route";
 import { retryPendingRefunds } from "@/lib/credits/unlock";
+import { PublicError } from "@/lib/errors";
 import { withLabels } from "@/lib/credits/labels";
 import { NextRequest } from "next/server";
 
@@ -183,6 +184,24 @@ test("CREEM keeps failing the refund: never reported as refunded, kept pending, 
   expect(await balance("demo")).toBe(1);
   expect(await retryPendingRefunds("demo")).toBe(0); // done once
   expect(await balance("demo")).toBe(1);
+});
+
+test("a failed build shows a plain message, never internal paths; a message written for users passes through", async () => {
+  await grant("demo", 2, "g", "g");
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  h.impl = async () => {
+    throw new Error("No cached result at data/cache/verdict-x.json. Run the cache script while online.");
+  };
+  expect((await (await unlock()).json()).reason).toBe("We couldn't build this verdict right now. Your credit was refunded.");
+  expect(log).toHaveBeenCalledWith("verdict build failed", expect.any(String), URL_, expect.stringContaining("data/cache"));
+  h.impl = async () => {
+    throw new PublicError("This demo server replays one cached sample company, so it can't read x.example right now.");
+  };
+  expect((await (await unlock()).json()).reason).toBe(
+    "This demo server replays one cached sample company, so it can't read x.example right now. Your credit was refunded.",
+  );
+  expect(await balance("demo")).toBe(2);
+  log.mockRestore();
 });
 
 test("retry after a refund is charged again (not a free replay of the reversed debit)", async () => {
