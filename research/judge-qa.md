@@ -61,7 +61,7 @@ For Koko (track C). Each answer is written to be **said in about 15 seconds**, f
 **12. "What's next?"** *(updated 16:15: the old answer said Time Machine wasn't enabled; it is)*
 > "Listing on CREEM's Agentic Marketplace: the connection is built, and CREEM switches listings on by invitation. Then more national funders, since each one is a few pages Keenable reads. And consultants reselling a check to their own client, with CREEM splitting the payment."
 - Marketplace: built and deployed (`6f29b7a`, `a7ab1da`); see question 15. Invitation-only [checked in docs].
-- Keenable Time Machine **is on** (since about 13:00): it powers the backtests and the "not open now, expected around June 2027" badge.
+- Keenable Time Machine **is on for Alex's Keenable key** (since about 13:00): it powers the backtests and the "not open now, expected around June 2027" badge. **The pitch laptop and the hosted demo use another key without Time Machine** (16:38: a dated check answers "We couldn't read that website"). So the new date picker on the home page (Carbonaide as of 15 Apr 2026 → the EIC Accelerator it won) **only works live on Alex's laptop**, unless the key is fixed before the rehearsal.
 - Revenue splits: CREEM feature, needs a verified store and verified recipients [checked in docs], so it's next, not today.
 
 ---
@@ -117,3 +117,4 @@ Don't say: "it predicts winners"; "we tested losers" without saying they're Seal
 - "Opus decides if you're eligible." It judges one written client answer against one quoted rule; the claim is still the client's.
 - "Time Machine isn't enabled." It is, and it powers the backtests and the "expected June 2027" badge.
 - "Read live" during the stage demo. The sample company is replayed from a Keenable read: say "read with Keenable".
+- Don't type a date into the home page's Time Machine box on the pitch laptop unless the 17:30 rehearsal shows it working there: its Keenable key has no Time Machine (FeatureNotEnabled). If a judge asks to see Time Machine, point to the backtest numbers, or use Alex's laptop.
