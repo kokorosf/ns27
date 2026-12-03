@@ -179,7 +179,19 @@ ${about.map((p) => `\nPAGE ${p.finalUrl}\n"""\n${p.content}\n"""`).join("\n")}`,
           rs.filter((r) => !r.acquiredAt || r.acquiredAt <= at).map((r) => ({ url: r.url, title: r.title, snippet: r.snippet, publishedAt: r.acquiredAt })),
         )
       : search(q, o);
-  const settled = await Promise.allSettled(queries.map(run));
+  // Time Machine: the researched calls' own pages as Keenable captured them before the day. Title and text come from
+  // that copy (never today's deadline, rules or winners); a call whose page has no copy from then is left out.
+  // One fetch per call, so the result keeps the call's own address: the verdict then finds it as the researched call.
+  const knownThen: Promise<SearchResult[]> = at
+    ? Promise.all(
+        KNOWN_CALLS.map((k) =>
+          timeMachineFetch([k.url], at, 3_000)
+            .then(([p]) => (p?.content ? [{ url: k.url, title: p.title ?? k.title, snippet: p.content.slice(0, 1_500), publishedAt: p.acquiredAt }] : []))
+            .catch(() => []),
+        ),
+      ).then((xs) => xs.flat())
+    : Promise.resolve([]);
+  const settled = [{ status: "fulfilled" as const, value: await knownThen }, ...(await Promise.allSettled(queries.map(run)))];
   const seen = new Set<string>();
   const results: SearchResult[] = [];
   for (const s of settled) {
