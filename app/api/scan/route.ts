@@ -26,6 +26,6 @@ export async function POST(req: Request) {
     if (err instanceof LiveLimitReached) return Response.json({ error: err.message }, { status: 429 });
     if (err instanceof SampleOnly) return Response.json({ error: err.message }, { status: 422 });
     console.error("scan failed", err);
-    return Response.json({ error: "We couldn't read that website. Try again in a moment." }, { status: 503 });
+    return Response.json({ error: "We couldn't read that website. Check the address, or try again in a moment." }, { status: 503 });
   }
 }

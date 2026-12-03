@@ -62,10 +62,13 @@ const notAPack: GrantAnswer = { status: "failed", failure_reason: "This product 
 async function decide(ask: GrantAsk): Promise<GrantAnswer> {
   const db = getDb();
   const test = ask.test === true;
-  const row = db.prepare("SELECT user_id, revoked_at FROM agent_grants WHERE grant_id = ?").get(ask.grantId) as
-    | { user_id: string; revoked_at: string | null }
+  const row = db.prepare("SELECT user_id, revoked_at, test FROM agent_grants WHERE grant_id = ?").get(ask.grantId) as
+    | { user_id: string; revoked_at: string | null; test: number }
     | undefined;
   const credits = creditsFor(ask);
+  if (row?.test === 1 && !test && (ask.action === "provision" || ask.action === "top_up")) {
+    return { status: "failed", failure_reason: "This is a test grant: it takes no paid orders." };
+  }
 
   switch (ask.action) {
     case "provision": {
@@ -88,6 +91,10 @@ async function decide(ask: GrantAsk): Promise<GrantAnswer> {
       return { status: "ready" };
     }
     case "revoke": {
+      // A revoke can arrive before its provision was stored: keep it as a revoked row, so a late provision is refused.
+      db.prepare(
+        "INSERT OR IGNORE INTO agent_grants(grant_id, user_id, key_hash, key_hint, test, revoked_at, created_at) VALUES (?, ?, ?, NULL, ?, ?, ?)",
+      ).run(ask.grantId, walletOf(ask.grantId), `revoked:${ask.grantId}`, test ? 1 : 0, now(), now());
       db.prepare("UPDATE agent_grants SET revoked_at = ? WHERE grant_id = ? AND revoked_at IS NULL").run(now(), ask.grantId);
       return { status: "ready" };
     }
@@ -117,8 +124,15 @@ function withKey(answer: GrantAnswer, ask: GrantAsk): GrantAnswer {
 export async function answerGrantAsk(ask: GrantAsk): Promise<GrantAnswer> {
   if (!ask?.grantId || !ask.operationId || !ask.action) return { status: "failed", failure_reason: "The ask has no grantId, operationId or action." };
   const db = getDb();
-  const prev = db.prepare("SELECT answer FROM grant_answers WHERE operation_id = ?").get(ask.operationId) as { answer: string } | undefined;
-  if (prev) return withKey(JSON.parse(prev.answer) as GrantAnswer, ask);
+  const prev = db.prepare("SELECT answer, grant_id, action FROM grant_answers WHERE operation_id = ?").get(ask.operationId) as
+    | { answer: string; grant_id: string; action: string }
+    | undefined;
+  if (prev) {
+    if (prev.grant_id !== ask.grantId || prev.action !== ask.action) {
+      return { status: "failed", failure_reason: "This operationId was already used for another ask." };
+    }
+    return withKey(JSON.parse(prev.answer) as GrantAnswer, ask);
+  }
 
   const work = decide(ask).then(
     (answer) => {
