@@ -3,7 +3,7 @@ import { getDb } from "@/lib/db";
 import { fetchPages, search, timeMachineFetch, type FetchedPage } from "@/lib/keenable";
 import { extractJson } from "@/lib/llm";
 import { findPublicFinancials, lookupFinnishCompany, type PublicFinancials, type RegistryFacts } from "@/lib/registry";
-import type { CompanyFacts, Effort, Lookalikes, Odds, Rule, Verdict, Winner } from "@/lib/types";
+import type { ClientQuestion, CompanyFacts, Effort, Lookalikes, Odds, Rule, Verdict, Winner } from "@/lib/types";
 import { effectiveDeadlineFor } from "../deadline";
 import { eurPerHour, recommendationFor } from "../score";
 import { normalizeForMatch, numberAppears, quoteAppears } from "../verify";
@@ -23,6 +23,23 @@ const RulesSchema = z.object({
       why: z
         .string()
         .describe("one or two sentences on this company, citing what its website says or doesn't say; for fail or unclear, end with what to do about it"),
+      ask: z
+        .object({
+          question: z.string().describe("one short question the consultant asks the client, in plain words"),
+          kind: z.enum(["yesno", "number", "choice", "text"]),
+          passIf: z.boolean().nullable().describe("yesno: the answer that passes the rule"),
+          unit: z.string().nullable().describe("number: unit, e.g. employees, EUR, TRL"),
+          min: z.number().nullable().describe("number: lower end of a sensible slider range"),
+          max: z.number().nullable().describe("number: upper end of a sensible slider range"),
+          op: z.enum(["<", "<=", ">", ">=", "=="]).nullable().describe("number: the answer passes when answer op threshold"),
+          threshold: z.number().nullable().describe("number: the limit from the rule"),
+          options: z
+            .array(z.object({ label: z.string(), status: z.enum(["pass", "fail", "unclear"]) }))
+            .nullable()
+            .describe("choice: 2-4 answers, each with the status it leads to"),
+        })
+        .nullable()
+        .describe("fail or unclear rules only: the one client question that settles the rule; null for pass rules"),
     }),
   ),
   financials: z
@@ -142,6 +159,7 @@ For each rule, quote the funder's exact words from a CALL PAGE: one sentence or 
 Status: pass if the website, the official register or the public financials show the company meets it; fail if they show it doesn't; unclear if they don't say. In "why", name which of these you used.
 A mandatory requirement the company must already have in place to apply (a consortium with partners in other countries, a co-applicant) is fail when the website names no such partners: say what is missing and how to get it. Something only encouraged or recommended is never fail, at most unclear.
 Effort: break the hours down by part of the work, and label them as estimates.
+For every fail or unclear rule, add "ask": the one question a consultant would ask the client on the first call to settle it. Pick the input that fits the answer: yesno for a yes/no fact (set passIf); number for a count or amount with a limit in the rule (staff, budget in EUR, TRL; set op and threshold, and min/max when a slider makes sense); choice for 2-4 distinct answers that lead to different outcomes; text only when nothing else fits.
 Financials: copy the latest year's revenue, result and headcount from PUBLIC FINANCIALS if given.
 Effort: estimate the hours to prepare the application from what the pages say about the process (page limits, videos, interviews, annexes, consortium building).`,
       RulesSchema,
@@ -178,7 +196,13 @@ ${companyBlock}
       if (process.env.DEBUG_VERDICT) console.warn(`[verdict] dropped rule, quote not on page ${r.page}: "${r.quote}"`);
       continue;
     }
-    rules.push({ text: r.text, status: r.status, why: r.why, source: { url: home.url, title: home.title ?? undefined, quote: r.quote } });
+    rules.push({
+      text: r.text,
+      status: r.status,
+      why: r.why,
+      source: { url: home.url, title: home.title ?? undefined, quote: r.quote },
+      ask: r.status === "pass" ? null : toClientQuestion(r.ask, `q${rules.length + 1}`),
+    });
   }
 
   // ---- verify odds: every count must be written on its page ----
@@ -355,6 +379,37 @@ async function fetchAsOf(urls: string[], asOf: string): Promise<FetchedPage[]> {
       error: r?.content ? null : "not captured by then",
     };
   });
+}
+
+/** Turns Claude's flat question into the typed ClientQuestion; anything incomplete becomes a free-text question. */
+function toClientQuestion(raw: z.infer<typeof RulesSchema>["rules"][number]["ask"], id: string): ClientQuestion | null {
+  if (!raw || !raw.question.trim()) return null;
+  const question = raw.question.trim();
+  const text: ClientQuestion = { id, question, input: { kind: "text", placeholder: null } };
+  switch (raw.kind) {
+    case "yesno":
+      return raw.passIf === null ? text : { id, question, input: { kind: "yesno", passIf: raw.passIf } };
+    case "number":
+      if (raw.op === null || raw.threshold === null) return text;
+      return {
+        id,
+        question,
+        input: {
+          kind: "number",
+          unit: raw.unit,
+          min: raw.min,
+          max: raw.max !== null && raw.min !== null && raw.max <= raw.min ? null : raw.max,
+          op: raw.op,
+          threshold: raw.threshold,
+        },
+      };
+    case "choice": {
+      const options = (raw.options ?? []).filter((o) => o.label.trim());
+      return options.length >= 2 ? { id, question, input: { kind: "choice", options: options.slice(0, 4) } } : text;
+    }
+    default:
+      return text;
+  }
 }
 
 /** Up to two same-site links that look like About / Team / Company pages, in any of a few languages. */

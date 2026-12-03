@@ -7,7 +7,7 @@
     "sector": "District heating / energy software",
     "teamSize": 8,
     "trl": 6,
-    "summary": "Kaukovahti (a fictional sample company made up for a hackathon demo) is an Espoo-based Finnish Oy founded in 2025. It builds software for district-heating utilities that reads existing sensor and meter data (temperatures, pressures, flow, substation readings) and uses machine learning to predict which pipe sections and substations are likely to fail within 90 days. It also detects small leaks and produces a ranked renewal list with estimated heat-loss savings. It connects to existing SCADA and meter systems and needs no new sensors. The prototype is at TRL 6, with two pilots running since 2026 with Finnish municipal energy utilities. The team of 8 covers data science, energy engineering and software. It is seed stage, funded by founders and angel investors, and sells yearly subscriptions priced by network length. Plans: convert pilots to paid deployments in 2027, extend to heat-loss and CO₂ reduction, expand to Sweden and Denmark, and raise a seed extension and seek public R&D funding. It has no research or industrial consortium partners yet."
+    "summary": "Kaukovahti is a fictional sample company (made up for a hackathon demo, per the page). It is presented as software for district-heating utilities, based in Espoo, Finland, founded 2025 as an Oy. It uses existing sensor and meter data (temperatures, pressures, flow, substation readings) from SCADA and meter systems, with no new sensors needed, to predict which pipe sections and substations are likely to fail within 90 days. Features: failure forecasts, leak detection, and renewal planning with estimated heat-loss savings. The team of 8 covers data science, energy engineering and software. Seed stage, funded by founders and angel investors. TRL 6, with two pilots with Finnish municipal energy utilities that started in 2026. Revenue model is a yearly subscription priced by network length. Plans: paid deployments with both pilots in 2027, extending to heat-loss and CO₂ reduction, expanding to Sweden and Denmark, a seed extension and public R&D/innovation funding. No research or industrial consortium partners yet."
   },
   "calls": [
     {
@@ -17,7 +17,7 @@
       "url": "https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding",
       "deadline": null,
       "amountEur": 100000,
-      "fitReason": "Continuous Finnish grant for small companies funding R&D for international growth, matching Kaukovahti's Sweden and Denmark expansion plans.",
+      "fitReason": "Continuous Business Finland grant for small Finnish companies; suits Kaukovahti's R&D and expansion to Sweden and Denmark.",
       "recurring": null
     },
     {
@@ -27,17 +27,17 @@
       "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator/eic-accelerator-challenges-2027/climate-neutral-and-smart-cities_en",
       "deadline": "2027-01-20",
       "amountEur": 2500000,
-      "fitReason": "The challenge covers district energy and smart thermal networks, which fits a TRL 6 district-heating software startup.",
+      "fitReason": "Covers smart thermal networks and district energy, matching its district-heating failure-prediction software at TRL 6.",
       "recurring": null
     },
     {
-      "id": "eic-accelerator",
-      "title": "EIC Accelerator",
-      "funder": "European Innovation Council",
-      "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
-      "deadline": "2027-01-20",
-      "amountEur": 2500000,
-      "fitReason": "Single-SME grant plus equity for scaling a deep-tech innovation, which suits a seed-stage ML company seeking public R&D funding.",
+      "id": "business-finland-smart-energy-finland",
+      "title": "Smart Energy Finland",
+      "funder": "Business Finland",
+      "url": "https://businessfinland.fi/en/for-finnish-customers/services/programs/smart-energy-finland",
+      "deadline": null,
+      "amountEur": null,
+      "fitReason": "Business Finland smart energy program with continuous applications, fitting a Finnish energy software company seeking public R&D funding.",
       "recurring": null
     },
     {
@@ -47,7 +47,7 @@
       "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
       "deadline": null,
       "amountEur": null,
-      "fitReason": "Covers heating and cooling technologies and recurs yearly (next expected around June 2027), though Kaukovahti would need to build a consortium.",
+      "fitReason": "Yearly call covering heating and cooling; the next one is expected around June 2027, though it needs consortium partners.",
       "recurring": {
         "pastOpenings": [
           "2023-09-20",
@@ -68,7 +68,7 @@
       "url": "https://businessfinland.fi/en/services/funding/calls/2026/dut-funding-call-2026",
       "deadline": null,
       "amountEur": null,
-      "fitReason": "Covers urban energy projects, and the next call is expected around September 2027, so Kaukovahti can build a consortium with its municipal utility pilots.",
+      "fitReason": "Urban energy call that reopens around September 2027; it could suit pilots with municipal utilities.",
       "recurring": {
         "pastOpenings": [
           "2024-09-02",

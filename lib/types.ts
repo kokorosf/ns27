@@ -22,7 +22,27 @@ export interface ScanResponse {
 }
 
 /** source.quote holds the funder's own words. */
-export interface Rule { text: string; status: RuleStatus; why: string; source: Source }
+export interface Rule {
+  text: string; status: RuleStatus; why: string; source: Source;
+  ask?: ClientQuestion | null; // optional: a question for the client that settles this rule (fail/unclear rules)
+}
+
+/**
+ * A question the consultant asks the client to settle a rule. The input decides how the screen shows it, and how
+ * an answer changes the rule's status (see lib/data/answers.ts, which also recomputes the recommendation):
+ *   yesno  -> yes/no buttons; the answer equal to passIf passes, the other fails
+ *   number -> a number field, or a slider when min and max are both set; passes when `value op threshold` holds
+ *   choice -> one option per button or dropdown entry; each option carries the status it leads to
+ *   text   -> free text, kept as a note; the rule stays as it was
+ */
+export type ClientInput =
+  | { kind: "yesno"; passIf: boolean }
+  | { kind: "number"; unit: string | null; min: number | null; max: number | null; op: "<" | "<=" | ">" | ">=" | "=="; threshold: number }
+  | { kind: "choice"; options: { label: string; status: RuleStatus }[] }
+  | { kind: "text"; placeholder: string | null };
+export interface ClientQuestion { id: string; question: string; input: ClientInput }
+/** One answer per question id: boolean for yesno, number for number, the option label for choice, a string for text. */
+export type ClientAnswers = Record<string, boolean | number | string | null>;
 export interface OddsStage { label: "Applied" | "Interviewed" | "Funded" | string; count: number }
 export interface Odds { round: string; stages: OddsStage[]; successRate: number; source: Source }
 export interface Winner {

@@ -161,6 +161,22 @@ function formatVerdict(v: Verdict, credits: number): string {
   for (const r of v.rules) {
     out.push(`- [${r.status}] ${r.text}: "${r.source.quote ?? ""}" (${r.source.url})`, `  ${r.why}`);
   }
+  const asks = v.rules.filter((r) => r.ask);
+  if (asks.length) {
+    out.push("", "Ask the client (each answer settles one rule):");
+    for (const r of asks) {
+      const i = r.ask!.input;
+      const how =
+        i.kind === "yesno"
+          ? `yes/no, passes if ${i.passIf ? "yes" : "no"}`
+          : i.kind === "number"
+            ? `number${i.unit ? ` (${i.unit})` : ""}, passes if ${i.op} ${i.threshold}`
+            : i.kind === "choice"
+              ? i.options.map((o) => `"${o.label}" → ${o.status}`).join("; ")
+              : "free text";
+      out.push(`- ${r.ask!.question} [${how}]`);
+    }
+  }
   if (v.odds) {
     out.push(
       "",

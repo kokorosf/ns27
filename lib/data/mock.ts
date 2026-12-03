@@ -101,6 +101,11 @@ export async function mockVerdict(callId: string, companyUrl: string): Promise<V
           status: "unclear",
           why: "A patent application is filed, but no public evidence of novelty was found.",
           source: { url: MOCK_SOURCE_URL, title: "Mock source", quote: "Mock quote: not taken from the funder's page." },
+          ask: {
+            id: "q1",
+            question: "What technology readiness level has the product reached in the pilots?",
+            input: { kind: "number", unit: "TRL", min: 1, max: 9, op: ">=", threshold: 6 },
+          },
         },
       ],
       odds: {
@@ -157,6 +162,7 @@ export async function mockVerdict(callId: string, companyUrl: string): Promise<V
           text: "Finnish parties join a joint transnational project",
           status: "fail",
           why: "The website names no partners in other countries.",
+          ask: { id: "q1", question: "Do you already have partners in at least two other participating countries?", input: { kind: "yesno", passIf: true } },
           source: {
             url: "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
             quote: "Finnish parties can apply for funding from Innovation Funding Agency Business Finland to participate in a joint project.",
@@ -172,6 +178,18 @@ export async function mockVerdict(callId: string, companyUrl: string): Promise<V
           text: "Total financing secured for the whole project",
           status: "unclear",
           why: "The website says nothing about the company's financing.",
+          ask: {
+            id: "q2",
+            question: "How is the company's share of the project financed?",
+            input: {
+              kind: "choice",
+              options: [
+                { label: "Equity already raised covers it", status: "pass" },
+                { label: "Round in progress, not closed", status: "unclear" },
+                { label: "Not financed yet", status: "fail" },
+              ],
+            },
+          },
           source: {
             url: "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
             quote: "has secured total financing for the duration of the project",
