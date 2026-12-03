@@ -128,6 +128,24 @@ test("revoke (full refund or chargeback) switches the key off; later top-ups fai
   expect((await ask({ action: "provision", operationId: "op_again" })).body).toMatchObject({ status: "failed" });
 });
 
+test("a revoke that arrives before its provision is kept: the late provision is refused (QA by ns27-ed)", async () => {
+  expect((await ask({ action: "revoke", grantId: "grt_early" })).body).toEqual({ status: "ready" });
+  expect((await ask({ action: "provision", grantId: "grt_early" })).body).toMatchObject({ status: "failed" });
+  expect(await balance("mkt_grt_early")).toBe(0);
+});
+
+test("a test grant takes no paid orders; an operationId reused for another ask is refused (QA by ns27-ed)", async () => {
+  const key = (await ask({ action: "provision", grantId: "grt_t", test: true })).body.env.GRANT_VERDICT_API_KEY as string;
+  expect((await ask({ action: "top_up", grantId: "grt_t", orderId: "ord_9" })).body).toMatchObject({ status: "failed" });
+  expect((await ask({ action: "provision", grantId: "grt_t", operationId: "op_paid" })).body).toMatchObject({ status: "failed" });
+  expect(await balance("mkt_grt_t")).toBe(0);
+  expect((await me(key)).status).toBe(200);
+
+  expect((await ask({ action: "provision", grantId: "grt_a", operationId: "op_same" })).body).toMatchObject({ status: "ready" });
+  expect((await ask({ action: "provision", grantId: "grt_b", operationId: "op_same" })).body).toMatchObject({ status: "failed" });
+  expect(await balance("mkt_grt_b")).toBe(0);
+});
+
 test("CREEM's review test: test asks give a working key with no credits, then close it", async () => {
   const p = await ask({ action: "provision", grantId: "grt_review", test: true });
   expect(p.body).toMatchObject({ status: "ready", entitlement: { credits: 0 } });
