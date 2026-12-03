@@ -6,7 +6,7 @@ import { fetchPages, search, timeMachineFetch, timeMachineSearch, timeMachineVer
 import { extractJson } from "@/lib/llm";
 import { lookupFinnishCompany } from "@/lib/registry";
 import type { CallSummary, CompanyProfile, ScanResponse } from "@/lib/types";
-import { numberAppears, quoteAppears } from "@/lib/data/verify";
+import { normalizeForMatch, numberAppears } from "@/lib/data/verify";
 import { KNOWN_CALLS, type KnownCall } from "./known-calls";
 import { pastEditions } from "./recurring";
 import { registriesFor } from "./registries";
@@ -371,6 +371,12 @@ const DeadlineSchema = z.object({
   ),
 });
 
+/** A deadline quote is often just a date ("6 May 2026"), shorter than a rule quote: it must hold a year and be on the page. */
+function dateQuoted(quote: string, text: string): boolean {
+  const q = normalizeForMatch(quote).replace(/^["'.…\s]+|["'.…\s]+$/g, "");
+  return q.length >= 6 && /\b20\d\d\b/.test(q) && normalizeForMatch(text).includes(q);
+}
+
 /** The lines of a call page that mention a deadline or cut-off and a year (any of the usual languages). */
 function deadlineLines(text: string): string {
   // Windows around each deadline word that hold a year: pages often arrive as one long line, so whole lines would
@@ -399,30 +405,35 @@ export async function fillDeadlines(calls: CallSummary[], at: string | null, tod
   if (calls.length === 0) return;
   // The call's page, plus the pages a researched call names for its cut-off dates.
   const pagesFor = (c: CallSummary) => [c.url, ...(KNOWN_CALLS.find((k) => k.id === c.id || k.url === c.url)?.deadlineUrls ?? [])].slice(0, 5);
-  const texts = await Promise.all(
-    calls.map(async (c) => {
-      const pages = at
-        ? await timeMachineFetch(pagesFor(c), at, 40_000).catch(() => [])
-        : await fetchPages(pagesFor(c), { maxChars: 40_000 }).catch(() => []);
-      return pages.map((p) => p.content ?? "").join("\n");
-    }),
-  );
+  const read = async (c: CallSummary) => {
+    const pages = at
+      ? await timeMachineFetch(pagesFor(c), at, 40_000).catch(() => [])
+      : await fetchPages(pagesFor(c), { maxChars: 40_000 }).catch(() => []);
+    return pages.map((p) => p.content ?? "").join("\n");
+  };
+  // One more try for a page that came back empty (a rate limit or a slow copy shouldn't drop a deadline).
+  const texts = await Promise.all(calls.map(async (c) => (await read(c)).trim() || (await read(c))));
   const items = calls.map((c, i) => ({ c, lines: deadlineLines(texts[i] ?? "") })).filter((x) => x.lines);
-  if (items.length === 0) return;
-  const out = await extractJson(
-    `Today is ${today}. For each CALL, give the next application deadline or cut-off date on or after today that its text states, and quote the words that state it. Only a date for applying (not an event, a results date or a project end date). null when the text gives none on or after today. If the text lists dates for several calls and doesn't say which are this call's, give a date only when every list has the same next date on or after today; otherwise null.
+  const ask = async (xs: typeof items) => {
+    if (xs.length === 0) return;
+    const out = await extractJson(
+      `Today is ${today}. For each CALL, give the next application deadline or cut-off date on or after today that its text states, and quote the words that state it. Only a date for applying (not an event, a results date or a project end date). null when the text gives none on or after today. If the text lists dates for several calls and doesn't say which are this call's, give a date only when every list has the same next date on or after today; otherwise null.
 
-${items.map((x, i) => `CALL ${i + 1}: ${x.c.title}\n"""\n${x.lines}\n"""`).join("\n\n")}`,
-    DeadlineSchema,
-    { effort: "low" },
-  );
-  if (process.env.DEBUG_DEADLINES) console.error("[deadlines]", JSON.stringify(items.map((x) => x.lines)), JSON.stringify(out));
-  for (const d of out.deadlines) {
-    const x = items[d.call - 1];
-    if (!x || !d.deadline || !/^\d{4}-\d{2}-\d{2}$/.test(d.deadline) || d.deadline < today) continue;
-    if (!d.quote || !quoteAppears(d.quote, x.lines)) continue;
-    x.c.deadline = d.deadline;
-  }
+${xs.map((x, i) => `CALL ${i + 1}: ${x.c.title}\n"""\n${x.lines}\n"""`).join("\n\n")}`,
+      DeadlineSchema,
+      { effort: "low" },
+    );
+    if (process.env.DEBUG_DEADLINES) console.error("[deadlines]", JSON.stringify(xs.map((x) => x.lines)), JSON.stringify(out));
+    for (const d of out.deadlines) {
+      const x = xs[d.call - 1];
+      if (!x || !d.deadline || !/^\d{4}-\d{2}-\d{2}$/.test(d.deadline) || d.deadline < today) continue;
+      if (!d.quote || !dateQuoted(d.quote, x.lines)) continue;
+      x.c.deadline = d.deadline;
+    }
+  };
+  await ask(items);
+  // Asked once more for calls whose page has dates but got none: the answer still has to quote the page.
+  await ask(items.filter((x) => !x.c.deadline));
 }
 
 /** A short title that doesn't name its funder ("Project grants") gets the funder in front, so it stands on its own. */
