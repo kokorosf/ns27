@@ -73,7 +73,12 @@ export const KNOWN_CALLS: KnownCall[] = [
     amountEur: null,
     summary:
       "Transnational consortia for clean energy technologies, including heating and cooling. Yearly call; the 2026 call closed 8 October 2026.",
-    rulesUrls: ["https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026"],
+    rulesUrls: [
+      "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
+      // Call text: the consortium rule ("at least three Beneficiary Partners ... from at least three different countries")
+      // sits about 27,300 characters in (research/rule-quotes-verified.md), inside the verdict's 32,000-character read.
+      "https://cetpartnership.eu/wp-content/uploads/2026/06/CETP_Joint-Call-2026-CallText_v20260612_FINAL.pdf",
+    ],
     resultsUrls: ["https://cetpartnership.eu/news/cetpartnership-selects-projects-for-funding-under-joint-call-2025"],
     winnersUrls: ["https://cetpartnership.eu/news/cetpartnership-selects-projects-for-funding-under-joint-call-2025"],
     roundLabel: "Joint Call 2025",

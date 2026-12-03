@@ -69,7 +69,7 @@ export async function buildVerdictLive(callId: string, companyUrl: string): Prom
   const sources = await sourcesFor(call);
 
   const urls = unique([companyUrl, ...sources.rulesUrls, ...sources.resultsUrls, ...sources.winnersUrls]);
-  const fetched = await fetchPages(urls.slice(0, 20), { maxChars: 25_000 });
+  const fetched = await fetchPages(urls.slice(0, 20), { maxChars: 32_000 });
   const page = (u: string) => fetched[urls.indexOf(u)];
   const company = page(companyUrl);
   if (!company?.content) throw new Error(`Could not read the company website ${companyUrl}`);
