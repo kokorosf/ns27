@@ -1,4 +1,6 @@
 import { LiveLimitReached, SampleOnly, scanCompany } from "@/lib/data";
+import { recordScan } from "@/lib/scan-history";
+import { DEMO_USER_ID } from "@/lib/types";
 
 /** POST {url} -> ScanResponse. Free: the company profile and the matching calls, never paid fields. */
 export async function POST(req: Request) {
@@ -21,7 +23,8 @@ export async function POST(req: Request) {
   }
 
   try {
-    return Response.json(await scanCompany(url.toString()));
+    // Kept for the workspace's list of earlier checks, with what changed since the last check of this website.
+    return Response.json(recordScan(DEMO_USER_ID, await scanCompany(url.toString())));
   } catch (err) {
     if (err instanceof LiveLimitReached) return Response.json({ error: err.message }, { status: 429 });
     if (err instanceof SampleOnly) return Response.json({ error: err.message }, { status: 422 });

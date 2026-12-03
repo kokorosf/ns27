@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { CallBadges } from "@/components/call-meta";
 import { CountUp } from "@/components/motion/count-up";
 import { Progress } from "@/components/progress";
 import { SiteHeader } from "@/components/site-header";
-import type { CallSummary, ScanResponse } from "@/lib/types";
+import type { CallSummary, ScanHistoryRow, ScanResponse } from "@/lib/types";
 import { daysUntil, eur, fmtDate } from "@/lib/ui/format";
 import { callHref, saveScan, useStoredScan } from "@/lib/ui/session";
 
@@ -27,15 +27,20 @@ export default function Home() {
   const [typed, setTyped] = useState<string | null>(null);
   const [scanning, setScanning] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [historyKey, setHistoryKey] = useState(0);
   const url = typed ?? stored?.company.url ?? "";
   const scan = scanning || error ? null : stored;
 
   async function runScan(e: React.FormEvent) {
     e.preventDefault();
+    await scanWebsite(url);
+  }
+
+  async function scanWebsite(typedUrl: string) {
     setError(null);
     setScanning(true);
     try {
-      const target = /^https?:\/\//i.test(url.trim()) ? url.trim() : `https://${url.trim()}`;
+      const target = /^https?:\/\//i.test(typedUrl.trim()) ? typedUrl.trim() : `https://${typedUrl.trim()}`;
       const res = await fetch("/api/scan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -44,11 +49,24 @@ export default function Home() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error ?? "The scan failed. Try again.");
       saveScan(data as ScanResponse);
+      setTyped(null);
+      setHistoryKey((k) => k + 1);
     } catch (err) {
       setError(err instanceof Error ? err.message : "The scan failed. Try again.");
     } finally {
       setScanning(false);
     }
+  }
+
+  /** A website checked before: show its stored list; re-check it first when the list is more than a day old. */
+  async function openPrevious(companyUrl: string) {
+    setError(null);
+    const res = await fetch(`/api/scans?url=${encodeURIComponent(companyUrl)}`);
+    const data = (await res.json().catch(() => null)) as ScanResponse | null;
+    if (!res.ok || !data || data.stale) return scanWebsite(companyUrl);
+    saveScan(data);
+    setTyped(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
@@ -127,7 +145,28 @@ export default function Home() {
                     by their rules
                   </span>
                 )}
+                {scan.scannedAt && (
+                  <span className="text-[15px] text-ink-3">
+                    Checked {fmtWhen(scan.scannedAt)} ·{" "}
+                    <button type="button" onClick={() => scanWebsite(scan.company.url)} className="font-semibold text-brand hover:underline">
+                      Check again
+                    </button>
+                  </span>
+                )}
               </div>
+              {scan.sinceLastCheck && (
+                <p className="mt-4 rounded-lg border border-line bg-wash px-4 py-3 text-base text-ink-2">
+                  <b className="text-ink">Since the check on {fmtWhen(scan.sinceLastCheck.since)}:</b>{" "}
+                  {scan.sinceLastCheck.added.length === 0 && scan.sinceLastCheck.removed.length === 0
+                    ? "no change."
+                    : [
+                        scan.sinceLastCheck.added.length ? `new: ${scan.sinceLastCheck.added.join("; ")}` : "",
+                        scan.sinceLastCheck.removed.length ? `gone: ${scan.sinceLastCheck.removed.join("; ")}` : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                </p>
+              )}
               {scan.calls.length === 0 && (
                 <p className="mt-6 rounded-xl border border-dashed border-line-strong p-8 text-center text-[17px] text-ink-3">
                   No open or upcoming call fits this company right now.
@@ -139,8 +178,82 @@ export default function Home() {
             </section>
           </>
         )}
+
+        <ScanHistory refreshKey={historyKey} current={scan?.company.url ?? null} onOpen={openPrevious} disabled={scanning} />
       </main>
     </div>
+  );
+}
+
+function fmtWhen(iso: string): string {
+  const d = new Date(iso);
+  const time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  return d.toDateString() === new Date().toDateString() ? `today at ${time}` : `${fmtDate(iso.slice(0, 10))} at ${time}`;
+}
+
+/** Websites this workspace checked before. Opening one shows its stored list (re-checked when older than a day). */
+function ScanHistory({
+  refreshKey,
+  current,
+  onOpen,
+  disabled,
+}: {
+  refreshKey: number;
+  current: string | null;
+  onOpen: (url: string) => void;
+  disabled: boolean;
+}) {
+  const [rows, setRows] = useState<ScanHistoryRow[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/scans")
+      .then((r) => (r.ok ? r.json() : { scans: [] }))
+      .then((d: { scans: ScanHistoryRow[] }) => live && setRows(d.scans))
+      .catch(() => live && setRows([]));
+    return () => {
+      live = false;
+    };
+  }, [refreshKey]);
+  if (!rows || rows.length === 0) return null;
+  return (
+    <section className="mt-4">
+      <h3 className="label-caps mb-2">Checked before in this workspace</h3>
+      <div className="overflow-x-auto rounded-xl border border-line bg-white">
+        <table className="w-full text-left text-base">
+          <thead className="text-[14px] text-ink-3">
+            <tr className="border-b border-line">
+              <th className="px-4 py-2.5 font-medium">Company</th>
+              <th className="px-4 py-2.5 font-medium">Country</th>
+              <th className="px-4 py-2.5 font-medium">Calls</th>
+              <th className="px-4 py-2.5 font-medium">Last checked</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.url} className={`border-b border-line last:border-0 ${r.url === current ? "bg-wash" : ""}`}>
+                <td className="px-4 py-2.5">
+                  <button
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => onOpen(r.url)}
+                    className="text-left font-semibold text-brand hover:underline disabled:opacity-50"
+                  >
+                    {r.name}
+                  </button>
+                  <div className="text-[14px] text-ink-3">{r.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</div>
+                </td>
+                <td className="px-4 py-2.5 text-ink-2">{r.country ?? "–"}</td>
+                <td className="px-4 py-2.5 font-mono">{r.calls}</td>
+                <td className="px-4 py-2.5 text-ink-2">
+                  {fmtWhen(r.scannedAt)}
+                  {r.stale && <span className="ml-2 text-[14px] text-ink-3">(re-checks when opened)</span>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
 

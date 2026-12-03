@@ -19,7 +19,16 @@ export interface ScanResponse {
   company: CompanyProfile; calls: CallSummary[];
   checked?: number; // calls looked at (known calls + search results), real count
   excluded?: number; // checked minus the calls shown
+  scannedAt?: string; // when this list was made (ISO); stored scans are re-checked when older than a day
+  stale?: boolean; // a stored scan older than a day
+  sinceLastCheck?: ScanChanges | null; // what changed since the previous check of the same website
 }
+
+/** Calls that appeared or went away since the previous check (titles). Removed = closed or no longer found. */
+export interface ScanChanges { since: string; added: string[]; removed: string[] }
+
+/** A website the workspace checked before (GET /api/scans). */
+export interface ScanHistoryRow { url: string; name: string; country: string | null; calls: number; scannedAt: string; stale: boolean }
 
 /** source.quote holds the funder's own words. */
 export interface Rule {
