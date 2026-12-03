@@ -129,8 +129,14 @@ export default function CreditsPage() {
               </button>
             </div>
           </div>
+          {data?.offline && (
+            <p role="status" className="mt-2 rounded-lg border border-amber-200 bg-amber-50 p-2 text-xs text-amber-900">
+              Offline demo ledger: CREEM can&apos;t be reached from here, so these demo credits are kept on this server and buying is
+              paused until the network is back.
+            </p>
+          )}
           <p className="mt-1 text-xs text-zinc-500">
-            Read live from CREEM&apos;s credit ledger: every pack, unlock and refund.
+            {data?.offline ? "Every unlock and refund, from the offline demo ledger." : "Read live from CREEM's credit ledger: every pack, unlock and refund."}
             {data?.invoices && (
               <>
                 {" "}

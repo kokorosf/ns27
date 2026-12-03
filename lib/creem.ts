@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { getDb } from "@/lib/db";
 import { balance, CreemError, creemFetch, grant, takeBack } from "@/lib/credits/ledger";
+import { creemOffline } from "@/lib/credits/offline";
 import { PACKS, type Pack } from "@/lib/types";
 
 // CREEM checkout + webhook helpers (test mode). Docs: https://docs.creem.io/code/webhooks.md,
@@ -40,6 +41,7 @@ export function safeNext(next: unknown): string | null {
 
 /** Creates a hosted CREEM checkout for a credit pack. The browser goes to checkoutUrl. `next`: see safeNext. */
 export async function createCheckout(pack: Pack, userId: string, next?: string | null): Promise<{ checkoutUrl: string; checkoutId: string }> {
+  if (creemOffline()) throw new Error("buying credits needs the network, and this server runs the offline demo ledger (CREEM_OFFLINE=1)");
   const back = safeNext(next);
   const c = await creemFetch<{ id: string; checkout_url: string }>("/v1/checkouts", {
     method: "POST",

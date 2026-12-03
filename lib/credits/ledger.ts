@@ -1,5 +1,6 @@
 import { getDb } from "@/lib/db";
 import type { CreditEntry } from "@/lib/types";
+import { creemOffline, offlineCreem } from "./offline";
 
 // Thin wrapper over CREEM's Customer Credits API. CREEM holds the balance; SQLite only maps
 // our user to the CREEM customer + credit account and labels each transaction for the usage page.
@@ -24,6 +25,12 @@ function base(): string {
 
 /** Calls CREEM with the API key. Throws CreemError with CREEM's error code on any non-2xx answer. */
 export async function creemFetch<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+  if (creemOffline()) {
+    // Offline demo ledger: same paths, shapes and errors, answered from SQLite (lib/credits/offline.ts).
+    const r = offlineCreem(init.method ?? "GET", path, init.body);
+    if (r.status >= 400) throw new CreemError(r.status, r.code ?? null, r.message ?? `offline ${r.status} on ${path}`);
+    return r.json as T;
+  }
   const key = process.env.CREEM_API_KEY;
   if (!key) throw new CreemError(500, "missing_key", "CREEM_API_KEY is not set");
   const res = await fetch(`${base()}${path}`, {
@@ -48,7 +55,11 @@ function accountRow(userId: string): { creem_customer_id: string; creem_account_
 
 /** The user's CREEM credit account id, or null if none exists yet. Never calls CREEM. */
 export function accountId(userId: string): string | null {
-  return accountRow(userId)?.creem_account_id ?? null;
+  const real = accountRow(userId)?.creem_account_id ?? null;
+  if (real) return real;
+  // Offline demo ledger: a local wallet for a user with no CREEM account yet. Never stored as a CREEM account, so
+  // going back online can't leave the user pointing at an account CREEM doesn't have.
+  return creemOffline() ? `cca_off_${userId}` : null;
 }
 
 /**

@@ -18,6 +18,8 @@ CREATE TABLE IF NOT EXISTS credit_log(txn_id TEXT PRIMARY KEY, user_id TEXT, kin
 CREATE TABLE IF NOT EXISTS grants(checkout_id TEXT PRIMARY KEY, user_id TEXT, pack TEXT, credits INTEGER, created_at TEXT);
 CREATE TABLE IF NOT EXISTS refunds(debit_txn_id TEXT PRIMARY KEY, user_id TEXT, call_id TEXT, company_url TEXT, refund_txn_id TEXT, reason TEXT, created_at TEXT);
 -- A pack refunded or charged back at CREEM: the unspent credits taken back, once per refund or dispute id.
+-- Offline demo ledger (CREEM_OFFLINE=1, lib/credits/offline.ts): CREEM's credits endpoints answered locally.
+CREATE TABLE IF NOT EXISTS offline_txns(id TEXT PRIMARY KEY, account TEXT, side TEXT, amount INTEGER, idem_key TEXT, body TEXT, reversal_of TEXT, created_at TEXT);
 CREATE TABLE IF NOT EXISTS takebacks(refund_id TEXT PRIMARY KEY, checkout_id TEXT, user_id TEXT, credits INTEGER, created_at TEXT);
 `;
 

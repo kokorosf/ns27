@@ -117,7 +117,7 @@ export interface CreditEntry {
   side: "credit" | "debit"; amount: number; reference: string | null; createdAt: string;
 }
 /** GET /api/credits */
-export interface CreditsResponse { balance: number; entries: CreditEntry[]; invoices?: boolean } // invoices: this browser paid, so /api/credits/invoices opens its CREEM portal
+export interface CreditsResponse { balance: number; entries: CreditEntry[]; invoices?: boolean; offline?: boolean } // invoices: this browser paid, so /api/credits/invoices opens its CREEM portal; offline: the offline demo ledger is on (CREEM_OFFLINE=1)
 
 /** Marks mock values that nobody has verified, so they cannot be mistaken for real data. */
 export const MOCK_SOURCE_URL = "https://example.invalid/mock";
