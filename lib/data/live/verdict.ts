@@ -20,7 +20,9 @@ const RulesSchema = z.object({
       quote: z.string().describe("the funder's exact words from the page, copied character for character, 8-40 words"),
       page: z.number().int().describe("number of the CALL PAGE the quote is from"),
       status: z.enum(["pass", "fail", "unclear"]),
-      why: z.string().describe("one sentence on this company, citing what its website says or doesn't say"),
+      why: z
+        .string()
+        .describe("one or two sentences on this company, citing what its website says or doesn't say; for fail or unclear, end with what to do about it"),
     }),
   ),
   financials: z
@@ -35,7 +37,9 @@ const RulesSchema = z.object({
     .describe("latest-year figures from PUBLIC FINANCIALS, null if none are given"),
   effort: z.object({
     hours: z.number().int().describe("estimated hours to prepare the application"),
-    drivers: z.array(z.string()).describe("2-5 things that drive the effort: page limits, video, interview, consortium, annexes"),
+    drivers: z
+      .array(z.string())
+      .describe('2-5 parts of the work, each with its own hour estimate, e.g. "Short proposal, max 10 pages + 3-min video: ~40 h"; the hours must add up to the total'),
   }),
 });
 
@@ -51,8 +55,9 @@ const PastRoundSchema = z.object({
     .describe("null unless the pages state how many applied and how many were funded"),
   winners: z.array(
     z.object({
-      company: z.string().describe("winner's name exactly as written on the page"),
+      company: z.string().describe("winner's name (company or project) exactly as written on the page"),
       country: z.string().nullable(),
+      year: z.number().int().nullable().describe("year it won, if the page says"),
       page: z.number().int().describe("number of the WINNERS PAGE that names it"),
       similarity: z.number().int().min(0).max(10).describe("how similar to this company: field, technology, country, stage"),
       whySimilar: z.string().describe("one short phrase"),
@@ -61,7 +66,9 @@ const PastRoundSchema = z.object({
   lookalikesSummary: z
     .string()
     .nullable()
-    .describe('one sentence like "6 of 35 winners were Nordic; about 15 worked on energy or climate"; null if no winners'),
+    .describe(
+      'two sentences: who among the winners resembles this company (counts you can read off the pages), then how they got in and the next step for this company, marked "(our reading)"; null if no winners',
+    ),
 });
 
 export async function buildVerdictLive(callId: string, companyUrl: string): Promise<Verdict> {
@@ -105,8 +112,10 @@ List between 4 and 8 of the call's eligibility rules and hard requirements, most
 - exclusions (companies in difficulty, previous winners, sectors not funded)
 For each rule, quote the funder's exact words from a CALL PAGE: one sentence or list item, copied character for character. Do not paraphrase, translate, shorten mid-sentence or fix typos. If you cannot quote a rule, leave it out.
 Status: pass if the website, the official register or the public financials show the company meets it; fail if they show it doesn't; unclear if they don't say. In "why", name which of these you used.
+A mandatory requirement the company must already have in place to apply (a consortium with partners in other countries, a co-applicant) is fail when the website names no such partners: say what is missing and how to get it. Something only encouraged or recommended is never fail, at most unclear.
+Effort: break the hours down by part of the work, and label them as estimates.
 Financials: copy the latest year's revenue, result and headcount from PUBLIC FINANCIALS if given.
-Effort: estimate the hours to prepare the application from what the pages say about the process.`,
+Effort: estimate the hours to prepare the application from what the pages say about the process (page limits, videos, interviews, annexes, consortium building).`,
       RulesSchema,
       { effort: "medium" },
     ),
@@ -116,7 +125,7 @@ Effort: estimate the hours to prepare the application from what the pages say ab
           `You summarise the previous round of a funding call for a grant consultant.
 
 CALL: ${call.title} (${call.funder})
-PREVIOUS ROUND: ${sources.roundLabel ?? "the most recent round on these pages"}
+PREVIOUS ROUND (for the odds): ${sources.roundLabel ?? "the most recent round on these pages"}
 
 ${numbered("RESULTS PAGE", resultsPages)}
 
@@ -125,8 +134,8 @@ ${numbered("WINNERS PAGE", winnersPages)}
 ${companyBlock}
 
 1. odds: the selection funnel of that round, using only numbers written on a RESULTS PAGE. null if the pages don't give both the number of applications and the number funded.
-2. winners: up to 8 winners named on a WINNERS PAGE, most similar to this company first. Copy each name exactly as written.
-3. lookalikesSummary: one sentence counting how many winners resemble this company (country or region, field). Only counts you can read off the pages.`,
+2. winners: up to 8 winners (companies or funded projects) named on a WINNERS PAGE, most similar to this company first. Copy each name exactly as written. A WINNERS PAGE may describe one winner or one project, or list winners from several rounds.
+3. lookalikesSummary: first, how many winners resemble this company (country or region, field), using only counts you can read off the pages. Then the pattern in how those winners got in (for example who led the project, which countries, what funding came first) and the next step it suggests for this company, marked "(our reading)".`,
           PastRoundSchema,
           { effort: "low" },
         ),
@@ -168,7 +177,7 @@ ${companyBlock}
     winners.push({
       company: w.company,
       country: w.country,
-      year: sources.roundYear ?? new Date().getFullYear(),
+      year: w.year && numberAppears(w.year, home.content) ? w.year : (sources.roundYear ?? new Date().getFullYear()),
       amountEur: null,
       source: { url: home.url, title: home.title ?? undefined },
       whySimilar: w.whySimilar,

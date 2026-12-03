@@ -115,7 +115,18 @@ Rules:
     const r = !k && p.resultNumber ? results[p.resultNumber - 1] : undefined;
     if (!k && !r) continue; // Claude named something we didn't give it
     const call: CallSummary = k
-      ? { id: k.id, title: k.title, funder: k.funder, url: k.url, deadline: k.deadline, amountEur: k.amountEur, fitReason: p.fitReason, recurring: null }
+      ? {
+          id: k.id,
+          title: k.title,
+          funder: k.funder,
+          url: k.url,
+          deadline: k.deadline,
+          amountEur: k.amountEur,
+          fitReason: p.fitReason,
+          recurring: k.openings
+            ? { pastOpenings: k.openings.dates, nextExpected: k.openings.nextExpected, source: { url: k.openings.sourceUrl } }
+            : null,
+        }
       : {
           id: slug(`${p.funder}-${p.title}`),
           title: p.title,

@@ -17,6 +17,8 @@ export interface KnownCall {
   winnersUrls: string[]; // past-round winners
   roundLabel: string | null; // which past round the numbers describe
   roundYear: number | null;
+  /** Past openings, for the "not open yet, expected …" badge. nextExpected is our derivation. */
+  openings?: { dates: string[]; nextExpected: string | null; sourceUrl: string };
   note?: string; // shown in the verdict when relevant (e.g. "closed, reopens June 2027")
 }
 
@@ -38,6 +40,7 @@ export const KNOWN_CALLS: KnownCall[] = [
     ],
     winnersUrls: [
       "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
+      "https://eiceu.com/countries/finland", // all-time Finnish EIC winners (63), unofficial tracker
     ],
     roundLabel: "May–July 2026 cut-offs (results 16 November 2026)",
     roundYear: 2026,
@@ -60,6 +63,7 @@ export const KNOWN_CALLS: KnownCall[] = [
     ],
     winnersUrls: [
       "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
+      "https://eiceu.com/countries/finland", // all-time Finnish EIC winners (63), unofficial tracker
     ],
     roundLabel: "EIC Accelerator May–July 2026 cut-offs, all topics (results 16 November 2026)",
     roundYear: 2026,
@@ -80,9 +84,21 @@ export const KNOWN_CALLS: KnownCall[] = [
       "https://cetpartnership.eu/wp-content/uploads/2026/06/CETP_Joint-Call-2026-CallText_v20260612_FINAL.pdf",
     ],
     resultsUrls: ["https://cetpartnership.eu/news/cetpartnership-selects-projects-for-funding-under-joint-call-2025"],
-    winnersUrls: ["https://cetpartnership.eu/news/cetpartnership-selects-projects-for-funding-under-joint-call-2025"],
+    // Funded district-heating projects and the path of the company most like ours (research/cetp-district-heating-winners.md)
+    winnersUrls: [
+      "https://cetpartnership.eu/projects/thermal-energy-storing-and-digitalization-in-district-heating-to-enable-transition-to-renewable-and-resource-efficient-energy-systems",
+      "https://cetpartnership.eu/projects/refurbishing-buildings-into-systemic-leverage-points-for-clean-energy-transition",
+      "https://cetpartnership.eu/projects/highly-flexible-and-modular-pcm-based-thermal-energy-storage-system-for-efficient-heating-applications-in-the-built-environment",
+      "https://utilifeed.com/blog/utilifeed-partners-with-leading-european-entities-in-the-training-project-for-advanced-district-heating-solutions",
+      "https://vinnova.se/en/p/digitalisation-of-analytical-functions-for-district-heating-utilities",
+    ],
     roundLabel: "Joint Call 2025",
     roundYear: 2025,
+    openings: {
+      dates: ["2022-09-14", "2023-09-20", "2024-09-19", "2025-06-11", "2026-06-08"],
+      nextExpected: "2027-06",
+      sourceUrl: "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
+    },
     note: "The 2026 call closed on 8 October 2026. It opens every year; since 2025 in June, so expect the next one around June 2027.",
   },
   {
@@ -95,9 +111,14 @@ export const KNOWN_CALLS: KnownCall[] = [
     summary: "Transnational projects on urban transitions: positive energy districts, urban energy, mobility, circular cities.",
     rulesUrls: ["https://businessfinland.fi/en/services/funding/calls/2026/dut-funding-call-2026", "https://dutpartnership.eu/calls/dut-call-2026"],
     resultsUrls: ["https://dutpartnership.eu/news/39-projects-suggested-funding-dut-call-2025"],
-    winnersUrls: ["https://dutpartnership.eu/news/39-projects-suggested-funding-dut-call-2025"],
+    winnersUrls: ["https://dutpartnership.eu/news/39-projects-suggested-funding-dut-call-2025", "https://dutpartnership.eu/projects/pedpower"],
     roundLabel: "DUT Call 2025",
     roundYear: 2025,
+    openings: {
+      dates: ["2025-09-01", "2026-09-01"],
+      nextExpected: "2027-09",
+      sourceUrl: "https://dutpartnership.eu/calls/dut-call-2026",
+    },
     note: "The 2026 call closed to new applicants on 17 November 2026; expect the next one around September 2027.",
   },
   {
