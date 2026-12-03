@@ -63,7 +63,7 @@ Grant consultants who work on success fees come first, then incubators. Every cl
 - Customers buy prepaid credits at a hosted checkout. One verdict check costs one credit, about €5.
 - The credit is refunded automatically if we can't verify the verdict, for example when no source is found for the rules.
 - An AI assistant can call the same check through the API or an MCP tool and pay with the same credits.
-- CREEM has a customer credits API: create an account, add or deduct credits with idempotency keys, and check the balance (for example `POST https://api.creem.io/v1/customer-credits/accounts`, auth header `x-api-key`).
+- **Credits:** CREEM's public docs only describe customer credits through their Convex component (https://docs.creem.io/code/sdks/convex/one-time-and-credits.md), with no REST endpoint. **Decision: our own SQLite credit ledger is the source of truth**, and CREEM provides the products, hosted checkout, webhooks and checkout lookup. Task B1 in the plan checks for a REST credits API (CREEM MCP tools or the CREEM team at the venue).
 - Use test keys in CREEM's test mode (sandbox) for checkout and webhooks. Docs are at https://docs.creem.io, with an index at `/llms.txt`. Check these details against the docs before relying on them.
 - **Webhook:** verify the signature, process each event only once (store event ids), and add credits when a checkout succeeds.
 - **Server rule:** deduct the credit before returning paid fields. Paid fields never leave the server unpaid.
