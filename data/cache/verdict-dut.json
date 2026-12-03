@@ -7,7 +7,7 @@
     {
       "text": "Consortium needs at least three funded partners from three countries",
       "status": "fail",
-      "why": "Website says Kaukovahti has \"no research or industrial consortium partners yet\" and works only with Finnish pilot utilities. No foreign partners are named. Build a consortium via the DUT matchmaking platform.",
+      "why": "The website says Kaukovahti has \"no research or industrial consortium partners yet\" and works only with Finnish pilot utilities. No transnational consortium exists. Build one with partners from two other DUT countries, e.g. via the DUT matchmaking platform, before the next call.",
       "source": {
         "url": "https://dutpartnership.eu/calls/dut-call-2026",
         "title": "DUT Call 2026",
@@ -15,7 +15,7 @@
       },
       "ask": {
         "id": "q1",
-        "question": "Do you already have contacts at companies, cities or research bodies in two other DUT countries (e.g. Sweden, Denmark) who could join a consortium?",
+        "question": "Do you already have contacts at companies, cities or research groups in two other DUT countries (e.g. Sweden, Denmark) who could join a consortium?",
         "input": {
           "kind": "choice",
           "options": [
@@ -28,17 +28,18 @@
               "status": "unclear"
             },
             {
-              "label": "No foreign contacts yet",
+              "label": "No international contacts yet",
               "status": "fail"
             }
           ]
         }
-      }
+      },
+      "unclearKind": null
     },
     {
-      "text": "Consortium must include at least one urban government authority",
+      "text": "Consortium must include an urban government authority",
       "status": "unclear",
-      "why": "Website names two pilots with Finnish municipal energy utilities, which could qualify as municipally owned service providers. It does not say they would join a consortium. Ask whether they would.",
+      "why": "The website says it has two pilots with Finnish municipal energy utilities, which may count as municipally owned service providers. It does not say whether they would join a consortium. Ask them to commit as partners.",
       "source": {
         "url": "https://dutpartnership.eu/calls/dut-call-2026",
         "title": "DUT Call 2026",
@@ -46,129 +47,102 @@
       },
       "ask": {
         "id": "q2",
-        "question": "Would either municipal pilot utility agree to join a DUT consortium as a partner?",
+        "question": "Would either of your two municipal utility pilot customers be willing to join a DUT consortium as a partner?",
         "input": {
           "kind": "yesno",
           "passIf": true
         }
-      }
-    },
-    {
-      "text": "Finnish company must fulfil Business Finland R&D funding criteria and have capabilities for an ambitious project",
-      "status": "unclear",
-      "why": "Website shows an 8-person team in data science, energy engineering and software, at TRL 6, and says it is seeking public R&D funding. It does not show whether it meets all Business Finland criteria. No register or financial data was available.",
-      "source": {
-        "url": "https://businessfinland.fi/en/services/funding/calls/2026/dut-funding-call-2026",
-        "title": "Driving Urban Transitions (DUT) Partnership Funding Call 2026",
-        "quote": "fulfils Business Finland’s funding criteria for research and development projects"
       },
-      "ask": {
-        "id": "q3",
-        "question": "Have you discussed your R&D project with Business Finland, or received any of its funding before?",
-        "input": {
-          "kind": "choice",
-          "options": [
-            {
-              "label": "Yes, already in contact",
-              "status": "pass"
-            },
-            {
-              "label": "No contact yet",
-              "status": "unclear"
-            },
-            {
-              "label": "Received funding earlier",
-              "status": "unclear"
-            }
-          ]
-        }
-      }
+      "unclearKind": "condition"
     },
     {
-      "text": "Company must have secured total financing for the project duration",
+      "text": "Company must have secured total financing for the whole project",
       "status": "unclear",
-      "why": "Website says the company is seed stage, funded by founders and angels, and plans a seed extension. It does not say the project's full financing is secured.",
+      "why": "The website says Kaukovahti is seed stage, funded by founders and angels, and plans a seed extension. No financials are given. It is unclear whether it can fund the project share not covered by the grant. Plan the financing before the next call.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/dut-funding-call-2026",
         "title": "Driving Urban Transitions (DUT) Partnership Funding Call 2026",
         "quote": "has secured total financing for the duration of the project"
       },
       "ask": {
-        "id": "q4",
-        "question": "How much funding do you have secured or committed to cover your share of a 36-month project?",
+        "id": "q3",
+        "question": "How much own or investor funding could you commit to cover your share of a 36-month project budget, in EUR?",
         "input": {
           "kind": "number",
           "unit": "EUR",
           "min": 0,
-          "max": 2000000,
+          "max": 1000000,
           "op": ">=",
           "threshold": 100000
         }
-      }
+      },
+      "unclearKind": "condition"
     },
     {
-      "text": "SME project budget must be at least EUR 100,000",
+      "text": "For SMEs, project budget must be at least EUR 100,000",
       "status": "unclear",
-      "why": "Website gives no project budget. An 8-person company could plausibly plan a project above EUR 100,000, but this isn't stated.",
+      "why": "The website gives no project budget. With 8 staff, a project of EUR 100,000 or more is plausible. The budget is to be planned for the next call.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/dut-funding-call-2026",
         "title": "Driving Urban Transitions (DUT) Partnership Funding Call 2026",
         "quote": "To ensure impact of funding, the project budget must be significant in relation to the scale of the applicant’s business; for SMEs, at least EUR 100,000."
       },
       "ask": {
-        "id": "q5",
-        "question": "What total project budget would you plan for your part of the project, in EUR?",
+        "id": "q4",
+        "question": "What would be your planned Finnish project budget in EUR?",
         "input": {
           "kind": "number",
           "unit": "EUR",
-          "min": 50000,
+          "min": 0,
           "max": 1000000,
           "op": ">=",
           "threshold": 100000
         }
-      }
+      },
+      "unclearKind": "fact"
     },
     {
-      "text": "Project must aim at significant international business",
+      "text": "Finnish applicant must meet Business Finland R&D funding criteria and aim at international business",
       "status": "pass",
-      "why": "Website lists plans to sell to district-heating utilities in Sweden and Denmark. This supports the international business aim.",
+      "why": "The website says it plans to sell to utilities in Sweden and Denmark and that it is looking for public R&D funding. This points to international business ambitions and a capable 8-person data science, energy engineering and software team. Business Finland's full criteria are not checked.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/dut-funding-call-2026",
         "title": "Driving Urban Transitions (DUT) Partnership Funding Call 2026",
         "quote": "aims to develop significant international business through the project"
       },
-      "ask": null
+      "ask": null,
+      "unclearKind": null
     },
     {
-      "text": "Project must fit one of the DUT transition pathways",
+      "text": "Project must fit DUT themes such as Positive Energy Districts, circular economy or 15-minute city",
       "status": "unclear",
-      "why": "Website describes software that cuts heat loss and CO₂ in district heating. That could fit Positive Energy Districts or Circular Urban Economies, but the site doesn't say so. Position the project against a pathway.",
+      "why": "The website describes district-heating failure prediction and heat-loss and CO₂ reduction. This could fit Positive Energy Districts or energy efficiency, but the site does not link it to urban transition. Frame the project around one Transition Pathway.",
       "source": {
         "url": "https://dutpartnership.eu/calls/dut-call-2026",
         "title": "DUT Call 2026",
-        "quote": "Projects should contribute to one or more of our three thematic areas, the Transition Pathways: 15-minute City, Circular Urban Economies and Positive Energy Districts."
+        "quote": "Projects should contribute to one or more of our three thematic areas, the [Transition Pathways](https://dutpartnership.eu/transition-pathways): 15-minute City, Circular Urban Economies and Positive Energy Districts."
       },
       "ask": {
-        "id": "q7",
-        "question": "Which DUT transition pathway would your project best fit?",
+        "id": "q6",
+        "question": "Can you frame your heat-loss reduction work as part of a Positive Energy District or other urban transition project with a city?",
         "input": {
-          "kind": "choice",
-          "options": [
-            {
-              "label": "Positive Energy Districts",
-              "status": "pass"
-            },
-            {
-              "label": "Circular Urban Economies",
-              "status": "unclear"
-            },
-            {
-              "label": "Not sure / none",
-              "status": "unclear"
-            }
-          ]
+          "kind": "yesno",
+          "passIf": true
         }
-      }
+      },
+      "unclearKind": "condition"
+    },
+    {
+      "text": "Company must have capability for an ambitious R&D project",
+      "status": "pass",
+      "why": "The website describes a team of 8 covering data science, energy engineering and software, and a TRL 6 prototype demonstrated in real networks. This suggests R&D capability. Fit with Business Finland's detailed criteria is still to be checked.",
+      "source": {
+        "url": "https://businessfinland.fi/en/services/funding/calls/2026/dut-funding-call-2026",
+        "title": "Driving Urban Transitions (DUT) Partnership Funding Call 2026",
+        "quote": "has the capabilities to implement an ambitious R&D project"
+      },
+      "ask": null,
+      "unclearKind": null
     }
   ],
   "odds": {
@@ -203,11 +177,11 @@
         "url": "https://dutpartnership.eu/projects/pedpower",
         "title": "PEDPower | dut"
       },
-      "whySimilar": "Finnish-led PED project on district heating, IoT, flexibility; includes Finnish SMEs and Espoo"
+      "whySimilar": "Finnish-coordinated PED project on district heating, IoT, demand response, with Finnish SMEs and Espoo"
     }
   ],
   "lookalikes": {
-    "summary": "One winner among the 39 resembles this company: PEDPower, coordinated by VTT in Finland, on district heating, waste heat and IoT-based flexibility, with four Finnish companies (Salusfin Oy, MeshWorks Wireless Oy, Iotoi Oy, AccuHeat Oy) and the City of Espoo as a partner; the other 38 are listed by name only, so nothing can be read off about them. (our reading) PEDPower was led by a research institute with Finnish SMEs as funded partners in a multi-country consortium (Czech Republic, Portugal, Slovenia), so Kaukovahti, which has no consortium partners yet, could approach VTT-type coordinators or similar PED projects as a Finnish technology partner, and line up municipal partners and foreign research partners before the next call.",
+    "summary": "One of the 39 funded projects, PEDPower, clearly resembles this company: it is coordinated from Finland (VTT), covers district heating and IoT-based flexibility, and includes four Finnish SME partners (Salusfin Oy, MeshWorks Wireless Oy, Iotoi Oy, AccuHeat Oy) plus the City of Espoo as a non-funded partner. It got in as a research-led consortium with Czech, Portuguese and Slovenian partners and municipal validation partners; Kaukovahti could approach VTT-type coordinators or similar research organisations to join a PED consortium as a Finnish SME partner, using its two municipal utility pilots as validation (our reading).",
     "closest": [
       {
         "company": "PEDPower",
@@ -218,21 +192,21 @@
           "url": "https://dutpartnership.eu/projects/pedpower",
           "title": "PEDPower | dut"
         },
-        "whySimilar": "Finnish-led PED project on district heating, IoT, flexibility; includes Finnish SMEs and Espoo"
+        "whySimilar": "Finnish-coordinated PED project on district heating, IoT, demand response, with Finnish SMEs and Espoo"
       }
     ]
   },
   "effort": {
-    "hours": 110,
+    "hours": 160,
     "drivers": [
-      "Consortium building via the matchmaking platform and partner talks (estimate): ~35 h",
-      "Stage 1 pre-proposal in UDiManager, concise description and partner descriptions (estimate): ~25 h",
-      "Stage 2 full proposal, work plan and budget (estimate): ~35 h",
-      "Business Finland national application and PIC registration (estimate): ~15 h"
+      "Consortium building with partners in two other countries and an urban authority (estimate): ~50 h",
+      "Stage 1 pre-proposal on UDiManager plus Business Finland national annex and budget (estimate): ~40 h",
+      "Stage 2 full proposal, work plan, partner descriptions and Letters of Intent (estimate): ~55 h",
+      "Financing plan and Business Finland eligibility checks (estimate): ~15 h"
     ]
   },
   "eurPerHour": null,
-  "createdAt": "2026-12-03T12:37:56.607Z",
+  "createdAt": "2026-12-03T12:56:49.703Z",
   "companyFacts": null,
   "effectiveDeadline": null,
   "winnersTable": null,
@@ -242,39 +216,39 @@
     "items": [
       {
         "kind": "changed",
-        "text": "Total call budget increased from about €44 million to about €49 million.",
+        "text": "Total call budget increased from about €44M to about €49M.",
         "quoteNow": "The total available budget for this Call is approximately EUR 49 M of budget committed by the participating Funding Agencies.",
         "quoteBefore": "The total available budget for this call is approximately €44 million committed by the participating funding agencies."
       },
       {
         "kind": "changed",
-        "text": "Stage 2 full proposal deadline moved from 23 April 2026 to 15 April 2027.",
-        "quoteNow": "Stage 2 opens for full proposal submission in February 2027 and closes on 15 April 2027 13:00 (CEST).",
-        "quoteBefore": "Stage 2 opens for full proposal submission in February 2026 and closes on 23 April 2026 13:00 (CEST)."
+        "text": "Stage 2 full-proposal deadline moved from 23 April 2026 to 15 April 2027.",
+        "quoteNow": "closes on 15 April 2027 13:00 (CEST)",
+        "quoteBefore": "closes on 23 April 2026 13:00 (CEST)"
       },
       {
         "kind": "new",
-        "text": "Cross-cutting topic applications must now include a private sector organisation as Main Applicant or Co-applicant.",
+        "text": "Cross-cutting topic proposals must now include a private sector organisation as Main Applicant or Co-applicant.",
         "quoteNow": "Each consortium submitting an application to the cross-cutting topic must include at least one private sector organisation (industry, company, business, SME, branch/sector organization) either as a Main Applicant or Co-applicant.",
         "quoteBefore": null
       },
       {
         "kind": "removed",
-        "text": "General preference for a company, consumer or civil society representative in consortia is no longer stated.",
+        "text": "Previous preferred (not mandatory) inclusion of company, consumer or civil society representatives was dropped.",
         "quoteNow": null,
         "quoteBefore": "Moreover, consortia should include preferably at least one representative from companies and commercial organisations, consumers or civil society."
       },
       {
         "kind": "changed",
-        "text": "The Principal Investigator role is renamed Project Contact Point, with the same limits on proposals.",
-        "quoteNow": "A PCP must only participate in a maximum of two proposals, and only once as the PCP of a Main Applicant.",
-        "quoteBefore": "A Principal Investigator (PI) must only participate in a maximum of two proposals, and only once as the PI of a Main Applicant."
+        "text": "The lead-investigator role (limited to two proposals, once as main applicant) is renamed from PI to Project Contact Point (PCP).",
+        "quoteNow": "What is a Project Contact Point (PCP)?",
+        "quoteBefore": "What is a Principal Investigator?"
       },
       {
         "kind": "removed",
-        "text": "The Xjenza Malta scheme allowing Malta-based cooperation partners up to €300,000 is no longer mentioned.",
+        "text": "Xjenza Malta cooperation (Malta partners reimbursed up to €300,000) and the participating-country list are no longer shown on the page.",
         "quoteNow": null,
-        "quoteBefore": "Malta-based researchers can join the DUT Call as cooperation partners and be reimbursed up to €300,000 for their participation in a successfully funded DUT project"
+        "quoteBefore": "Malta-based researchers can join the DUT Call as cooperation partners and be reimbursed up to €300,000 for their participation"
       }
     ]
   }

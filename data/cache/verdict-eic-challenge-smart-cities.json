@@ -2,23 +2,24 @@
   "callId": "eic-challenge-smart-cities",
   "companyUrl": "https://kokorosf.github.io/kaukovahti/",
   "recommendation": "apply_with_fixes",
-  "headline": "Apply, but first confirm: project must address one of the challenge priorities (energy and buildings, transport, resources).",
+  "headline": "Apply once this is in place: letter of intent from a Cities Mission city is strongly encouraged.",
   "rules": [
     {
       "text": "Applicant must be a single SME established in a Member State or Associated Country",
       "status": "pass",
-      "why": "Website: Finnish limited company (Oy) in Espoo with 8 people, so it is almost certainly an SME in a Member State. The register was not available, so the legal registration is unverified. Note the site says the company is fictional.",
+      "why": "Website: Finnish limited company (Oy) in Espoo with 8 people, so it is very likely an SME in a Member State. The page says the company is fictional and no register entry was available, so confirm the legal entity.",
       "source": {
         "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIC-2027-ACCELERATOR-01",
         "title": "EU Funding & Tenders Portal",
         "quote": "a single company classified as a SME, and established within a Member State or an Associated Country (see Annex 2); or"
       },
-      "ask": null
+      "ask": null,
+      "unclearKind": null
     },
     {
-      "text": "Project must address one of the challenge priorities (energy and buildings, transport, resources)",
+      "text": "Project must fit one challenge priority: energy and buildings, transport, or resource management",
       "status": "unclear",
-      "why": "Website: district-heating failure prediction and heat-loss reduction fits Energy and Buildings (district energy, waste heat networks) loosely. But it is analytics software, not clearly deep tech, and not a named example like retrofits or storage. Position the pitch around decarbonising district energy and the deep-tech (ML) novelty.",
+      "why": "Website: predictive failure and leak detection software for district heating, with heat-loss reduction planned. It plausibly fits Energy and Buildings (waste heat, thermal networks, energy efficiency). It is mainly analytics software, and the deep-tech and decarbonisation case must be shown. Frame the application around heat-loss and CO2 cuts.",
       "source": {
         "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator/eic-accelerator-challenges-2027/climate-neutral-and-smart-cities_en",
         "title": "Climate-Neutral and Smart Cities",
@@ -26,30 +27,31 @@
       },
       "ask": {
         "id": "q2",
-        "question": "Can you show that the ML heat-loss and CO2 reduction is a deep-tech innovation, with measured savings from the pilots?",
+        "question": "Can you quantify the heat loss and CO2 reduction your software delivers in the pilot networks?",
         "input": {
           "kind": "choice",
           "options": [
             {
-              "label": "Yes, measured savings and novel technology",
+              "label": "Yes, measured in pilots",
               "status": "pass"
             },
             {
-              "label": "Some data, still early",
+              "label": "Estimates only",
               "status": "unclear"
             },
             {
-              "label": "No data yet",
+              "label": "Not yet",
               "status": "fail"
             }
           ]
         }
-      }
+      },
+      "unclearKind": "fact"
     },
     {
       "text": "Letter of intent from a Cities Mission city is strongly encouraged",
       "status": "unclear",
-      "why": "Website: pilots are with Finnish municipal energy utilities, but no Mission city or letter of intent is mentioned. This is only encouraged, not mandatory. Ask whether the pilot utilities' cities are Mission cities (e.g. Espoo, Helsinki) and request letters.",
+      "why": "Website: pilots are with Finnish municipal energy utilities, one in a city network, but no letter of intent is mentioned. It is encouraged, not mandatory. Ask the city-network pilot whether its city is a Mission city and request a letter of intent, or use the Cities Mission Platform.",
       "source": {
         "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator/eic-accelerator-challenges-2027/climate-neutral-and-smart-cities_en",
         "title": "Climate-Neutral and Smart Cities",
@@ -57,41 +59,37 @@
       },
       "ask": {
         "id": "q3",
-        "question": "Are either pilot utilities' cities part of the EU Cities Mission, and would they sign a letter of intent?",
+        "question": "Is your city-network pilot in a Cities Mission city, and can it provide a letter of intent?",
         "input": {
           "kind": "yesno",
           "passIf": true
         }
-      }
+      },
+      "unclearKind": "condition"
     },
     {
-      "text": "Company must be a start-up or SME (up to 499 employees for small mid-caps)",
+      "text": "Company must be an SME (small mid-caps only for investment component)",
       "status": "pass",
-      "why": "Website: 8 full-time staff, far below the SME and small mid-cap limits, so SME status is likely. No official financials were available to confirm turnover or balance sheet.",
+      "why": "Website: 8 full-time staff, founded 2025, so it is well within SME size. It does not need the small mid-cap route.",
       "source": {
         "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIC-2027-ACCELERATOR-01",
         "title": "EU Funding & Tenders Portal",
         "quote": "a single company classified as a small mid-cap (up to 499 employees) established in a Member State or an Associated Country, but only for “investment component only” support or for “blended finance” in exceptional cases for rapid scale up purposes; or"
       },
-      "ask": null
+      "ask": null,
+      "unclearKind": null
     },
     {
-      "text": "Not a concurrent submitter to Accelerator or STEP Scale Up calls",
-      "status": "unclear",
-      "why": "Website says nothing about other EIC submissions. The company states it is looking for public R&D funding, so a prior application is possible.",
+      "text": "Company must be established in a Member State or Associated Country",
+      "status": "pass",
+      "why": "Website: headquarters in Espoo, Finland, an EU Member State, and all staff work from the Espoo office.",
       "source": {
         "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIC-2027-ACCELERATOR-01",
         "title": "EU Funding & Tenders Portal",
-        "quote": "Concurrent submissions to the EIC Accelerator, the EIC STEP Scale Up call and the EIC STEP Defence Scale Up call-before the evaluation feedback has been provided for the earlier submission - are not permitted;"
+        "quote": "a single company classified as a SME, and established within a Member State or an Associated Country (see Annex 2); or"
       },
-      "ask": {
-        "id": "q5",
-        "question": "Has the company submitted to EIC Accelerator or STEP Scale Up and is it still awaiting feedback?",
-        "input": {
-          "kind": "yesno",
-          "passIf": false
-        }
-      }
+      "ask": null,
+      "unclearKind": null
     }
   ],
   "odds": {
@@ -118,6 +116,17 @@
   },
   "winners": [
     {
+      "company": "Carbonaide Oy",
+      "country": "Finland",
+      "year": 2026,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish climate-tech, July 2026 cut-off, blended finance"
+    },
+    {
       "company": "CeLLife Technologies Oy",
       "country": "Finland",
       "year": 2025,
@@ -126,18 +135,7 @@
         "url": "https://eiceu.com/countries/finland",
         "title": "EIC Accelerator Winners in Finland: 63 Companies"
       },
-      "whySimilar": "Finnish energy-sector diagnostics via signal-processing software (battery health)"
-    },
-    {
-      "company": "Carbonaide Oy",
-      "country": "Finland",
-      "year": 2026,
-      "amountEur": null,
-      "source": {
-        "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
-        "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
-      },
-      "whySimilar": "Finnish climate-tech, July 2026 round, blended finance"
+      "whySimilar": "Finnish data/signal-processing diagnostics for energy assets"
     },
     {
       "company": "SKYFORA OY",
@@ -148,7 +146,7 @@
         "url": "https://eiceu.com/countries/finland",
         "title": "EIC Accelerator Winners in Finland: 63 Companies"
       },
-      "whySimilar": "Finnish data/forecasting software for decision making"
+      "whySimilar": "Finnish data-driven forecasting software, won twice"
     },
     {
       "company": "Teraloop Oy",
@@ -159,29 +157,7 @@
         "url": "https://eiceu.com/countries/finland",
         "title": "EIC Accelerator Winners in Finland: 63 Companies"
       },
-      "whySimilar": "Finnish energy-system technology"
-    },
-    {
-      "company": "Quanturi Oy",
-      "country": "Finland",
-      "year": 2022,
-      "amountEur": null,
-      "source": {
-        "url": "https://eiceu.com/countries/finland",
-        "title": "EIC Accelerator Winners in Finland: 63 Companies"
-      },
-      "whySimilar": "Finnish data analytics and AI for operators"
-    },
-    {
-      "company": "MODVION AB",
-      "country": "Sweden",
-      "year": 2026,
-      "amountEur": null,
-      "source": {
-        "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
-        "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
-      },
-      "whySimilar": "Nordic energy infrastructure, 2026 round"
+      "whySimilar": "Finnish energy-sector infrastructure technology"
     },
     {
       "company": "Aurelia Turbines Oy",
@@ -193,11 +169,44 @@
         "title": "EIC Accelerator Winners in Finland: 63 Companies"
       },
       "whySimilar": "Finnish distributed energy generation"
+    },
+    {
+      "company": "Quanturi Oy",
+      "country": "Finland",
+      "year": 2022,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish data analytics software with ML"
+    },
+    {
+      "company": "MODVION AB",
+      "country": "Sweden",
+      "year": 2026,
+      "amountEur": null,
+      "source": {
+        "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
+        "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
+      },
+      "whySimilar": "Nordic energy-sector climate technology"
     }
   ],
   "lookalikes": {
-    "summary": "Among the 35 winners in the May–July 2026 round, only 1 (Carbonaide Oy) is Finnish, and a few others work in energy or monitoring (Modvion, Plantvoice, Unbound Potential, Pulsetrain). The Finland page lists 63 Finnish companies with 66 awards across earlier rounds, including software or data-driven energy firms such as CeLLife Technologies Oy and SKYFORA OY, and most recent Finnish entries took blended finance. None of them is a district-heating software company. (our reading) Finnish winners in energy and data tend to be tech-proven, with blended grant-plus-equity funding, so Kaukovahti (TRL 6, 2 pilots, 8 people) would likely need paid deployments and a clearer climate-impact case, such as quantified CO₂ and heat-loss reduction, before applying. The 2026 round took 35 of 453 full applications, so competition is steep.",
+    "summary": "None of the winners is a close match: the 2026 round list has one Finnish company (Carbonaide Oy) among 35, and the Finland page lists 63 Finnish winners over several years, with a handful in energy or data analytics (for example CeLLife Technologies Oy, SKYFORA OY, Quanturi Oy) but none in district heating. The Finnish winners that resemble Kaukovahti are mostly software or data-analytics and energy companies, many of them winning with blended finance, and the 2026 round was highly selective (35 of 453 full applications), so a seed-stage firm with 2 pilots and no consortium partners would be a long shot (our reading); a sensible next step is to turn the pilots into paid deployments and gather measured heat-loss or CO₂ savings before a full application, and to consider Seal of Excellence or national funding routes in the meantime (our reading).",
     "closest": [
+      {
+        "company": "Carbonaide Oy",
+        "country": "Finland",
+        "year": 2026,
+        "amountEur": null,
+        "source": {
+          "url": "https://eiceu.com/countries/finland",
+          "title": "EIC Accelerator Winners in Finland: 63 Companies"
+        },
+        "whySimilar": "Finnish climate-tech, July 2026 cut-off, blended finance"
+      },
       {
         "company": "CeLLife Technologies Oy",
         "country": "Finland",
@@ -207,18 +216,7 @@
           "url": "https://eiceu.com/countries/finland",
           "title": "EIC Accelerator Winners in Finland: 63 Companies"
         },
-        "whySimilar": "Finnish energy-sector diagnostics via signal-processing software (battery health)"
-      },
-      {
-        "company": "Carbonaide Oy",
-        "country": "Finland",
-        "year": 2026,
-        "amountEur": null,
-        "source": {
-          "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
-          "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
-        },
-        "whySimilar": "Finnish climate-tech, July 2026 round, blended finance"
+        "whySimilar": "Finnish data/signal-processing diagnostics for energy assets"
       },
       {
         "company": "SKYFORA OY",
@@ -229,21 +227,21 @@
           "url": "https://eiceu.com/countries/finland",
           "title": "EIC Accelerator Winners in Finland: 63 Companies"
         },
-        "whySimilar": "Finnish data/forecasting software for decision making"
+        "whySimilar": "Finnish data-driven forecasting software, won twice"
       }
     ]
   },
   "effort": {
-    "hours": 110,
+    "hours": 90,
     "drivers": [
-      "Short proposal (form, pitch deck, up to 10 pages) and 3-min video: ~45 h (estimate)",
-      "Cities Mission letters of intent and pilot utility evidence: ~20 h (estimate)",
-      "Impact, market and financial plan data: ~25 h (estimate)",
-      "Funding & Tenders portal registration, SME and admin documents, review: ~20 h (estimate)"
+      "Estimate: short proposal (form, pitch deck, 3-min video) with challenge fit and impact case: ~45 h",
+      "Estimate: Mission-city letter of intent outreach and pilot evidence: ~20 h",
+      "Estimate: budget, financial plan and investment component: ~15 h",
+      "Estimate: eligibility checks, portal registration and submission: ~10 h"
     ]
   },
-  "eurPerHour": 1756,
-  "createdAt": "2026-12-03T12:37:06.107Z",
+  "eurPerHour": 2146,
+  "createdAt": "2026-12-03T12:55:51.219Z",
   "companyFacts": null,
   "effectiveDeadline": {
     "date": "2027-03-17",
