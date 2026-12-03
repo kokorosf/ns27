@@ -7,7 +7,7 @@ import { Progress } from "@/components/progress";
 import { WatchCall } from "@/components/watch-call";
 import { Src } from "@/components/verdict/parts";
 import { VerdictCard } from "@/components/verdict/verdict-card";
-import type { Verdict, VerdictResponse } from "@/lib/types";
+import type { Verdict, VerdictCheckResponse, VerdictResponse } from "@/lib/types";
 import { announceBalance, callHref, saveLastCall, useStoredCall, useStoredScan } from "@/lib/ui/session";
 
 const VERDICT_STEPS = [
@@ -47,6 +47,21 @@ export function CallView({ callId, companyUrl }: { callId: string; companyUrl: s
   // Remember this page so the checkout return page can bring the user back to it.
   useEffect(() => {
     saveLastCall(callHref(callId, companyUrl));
+  }, [callId, companyUrl]);
+
+  // Already paid for this call + company? Open it straight away. The server checks; this never takes a credit.
+  useEffect(() => {
+    if (!companyUrl) return;
+    let cancelled = false;
+    fetch(`/api/calls/${encodeURIComponent(callId)}/verdict?companyUrl=${encodeURIComponent(companyUrl)}`, { cache: "no-store" })
+      .then((r) => r.json() as Promise<VerdictCheckResponse>)
+      .then((d) => {
+        if (!cancelled && d.status === "unlocked") setState((s) => (s.kind === "locked" ? { kind: "unlocked", verdict: d.verdict } : s));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, [callId, companyUrl]);
 
   async function unlock() {

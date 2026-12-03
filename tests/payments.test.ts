@@ -11,7 +11,7 @@ import { fakeCreem } from "./fake-creem";
 const h = vi.hoisted(() => ({ impl: null as null | ((callId: string, companyUrl: string) => Promise<unknown>) }));
 vi.mock("@/lib/data", () => ({ buildVerdict: (callId: string, companyUrl: string) => h.impl!(callId, companyUrl) }));
 
-import { POST as verdictPOST } from "@/app/api/calls/[id]/verdict/route";
+import { GET as verdictGET, POST as verdictPOST } from "@/app/api/calls/[id]/verdict/route";
 import { POST as webhookPOST } from "@/app/api/webhooks/creem/route";
 import { POST as checkoutPOST } from "@/app/api/checkout/route";
 import { GET as confirmGET } from "@/app/api/checkout/confirm/route";
@@ -127,6 +127,28 @@ test("buildVerdict throws → 503 error, credit refunded, no paid keys", async (
   const text = await res.text();
   expect(JSON.parse(text)).toMatchObject({ status: "error", balance: 1 });
   noPaidKeys(text);
+});
+
+test("GET check: locked with no paid keys before paying, the verdict after; never debits", async () => {
+  const check = (callId = "eic-challenge-smart-cities", url = URL_) =>
+    verdictGET(new Request(`http://localhost/api/calls/${callId}/verdict?companyUrl=${encodeURIComponent(url)}`), {
+      params: Promise.resolve({ id: callId }),
+    });
+  await grant("demo", 1, "g", "g");
+  const before = await check();
+  expect(before.status).toBe(200);
+  const text = await before.text();
+  expect(JSON.parse(text)).toMatchObject({ status: "locked", balance: 1 });
+  noPaidKeys(text);
+  await unlock();
+  const after = await (await check()).json();
+  expect(after.status).toBe("unlocked");
+  expect(after.verdict.rules.length).toBeGreaterThan(0);
+  expect(after.balance).toBe(0);
+  // another company, or no company: still locked
+  noPaidKeys(await (await check("eic-challenge-smart-cities", "https://other.example")).text());
+  noPaidKeys(await (await check("eic-challenge-smart-cities", "")).text());
+  expect(creem.calls.filter((c) => c.path.endsWith("/debit")).length).toBe(1);
 });
 
 test("retry after a refund is charged again (not a free replay of the reversed debit)", async () => {

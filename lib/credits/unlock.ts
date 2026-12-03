@@ -2,7 +2,7 @@ import { buildVerdict } from "@/lib/data";
 import { isVerified } from "@/lib/data/score";
 import { getDb } from "@/lib/db";
 import { InsufficientCredits, balance, debit, refund } from "./ledger";
-import type { Verdict, VerdictResponse } from "@/lib/types";
+import type { Verdict, VerdictCheckResponse, VerdictResponse } from "@/lib/types";
 
 // Paywalled verdict (Track B, B2), shared by the web route and agent access (MCP). Order: already unlocked → free; else debit one credit →
 // build the verdict → refund if it isn't verified or anything fails → store the unlock.
@@ -50,6 +50,19 @@ async function refundUnlock(userId: string, callId: string, companyUrl: string, 
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   return Promise.race([p, new Promise<T>((_, rej) => setTimeout(() => rej(new Error(`Verdict took longer than ${ms / 1000} s`)), ms))]);
+}
+
+/** Read-only: the stored verdict if this user already paid for this call + company, else "locked". Never debits. */
+export async function paidVerdict(
+  userId: string,
+  callId: string,
+  rawCompanyUrl: string,
+): Promise<{ httpStatus: number; body: VerdictCheckResponse }> {
+  const companyUrl = typeof rawCompanyUrl === "string" ? rawCompanyUrl.trim() : "";
+  const stored = companyUrl ? storedVerdict(userId, callId, companyUrl) : null;
+  const bal = await safeBalance(userId);
+  if (stored) return { httpStatus: 200, body: { status: "unlocked", verdict: stored, balance: bal } };
+  return { httpStatus: 200, body: { status: "locked", balance: bal } };
 }
 
 /**

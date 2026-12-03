@@ -97,6 +97,8 @@ export type VerdictResponse =
   | { status: "insufficient_credits"; balance: number } // HTTP 402
   | { status: "refunded"; reason: string; balance: number } // HTTP 200
   | { status: "error"; reason: string; balance: number }; // HTTP 503
+// GET /api/calls/[id]/verdict?companyUrl=…: read-only, never takes a credit. Paid fields only if this user already paid.
+export type VerdictCheckResponse = { status: "unlocked"; verdict: Verdict; balance: number } | { status: "locked"; balance: number };
 
 export type Pack = "p1" | "p10" | "p50";
 export const PACKS: Record<Pack, { credits: number; priceEur: number }> = {
