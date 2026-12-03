@@ -274,7 +274,9 @@ Details in `research/nordic-national-winners.md`.
 - The Innovation Fund overall "has so far committed more than **EUR 18 billion to around 380 projects**".
 - Sample company is AI software, no plant, so the €2.5M capex floor **fails** → verdict **"Don't apply: this call funds capital projects (≥ €2.5M capex)"**. Good demo moment: the tool saves a consultant from chasing today's headline call.
 
-**The free list for the sample company now shows four different verdicts** (each from a real call with quoted rules):
+> **Correction (about 11:55): don't build the free list from this table.** The recommendation is a paid field (hard rule 4 in `FINAL_PLAN.md`). The free list shows only title, funder, deadline, amount, fit reason and open / not-open status. The four verdicts below appear **only on the paid cards**, one per unlocked call.
+
+**The four paid cards for the sample company give four different verdicts** (each from a real call with quoted rules):
 
 | Call | Verdict | Why |
 |---|---|---|
