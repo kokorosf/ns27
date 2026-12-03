@@ -1,6 +1,6 @@
 # Pitch: 1:30 pitch + demo, then 1:30 Q&A
 
-One person speaks, one drives the laptop. The speaker never waits for the screen: every line is said **while** the driver clicks. About 190 spoken words: a calm 138 words a minute, with about 5 seconds of slack. If a line runs long, drop the last sentence of the 0:37 row first.
+One person speaks, one drives the laptop. The speaker never waits for the screen: every line is said **while** the driver clicks. About 207 spoken words: a calm 138 words a minute fills the full 90 seconds, with no slack. If the rehearsal runs long, drop in this order: the last sentence of the 0:37 row (the € per hour stays on screen in the sidebar, so point at it), then "We're also built for CREEM's Agentic Marketplace…" at 1:15 (it's in the Q&A too).
 
 Every number below is what the app shows for Kaukovahti, replayed from the demo cache. First checked in a timed rehearsal on 3 December (Koko), then rechecked on the new UI (Swiss Evidence, `main` at `5b26c00`). If the cache is rebuilt, recheck the numbers in **bold**.
 
@@ -16,8 +16,8 @@ The new UI animates: counts tick up, the verdict band wipes in, the rules rise o
 | **0:37** | Point at the rules, then the sidebar (€ per hour, **17 Mar 2027** effective, **20 Jan 2027** struck through), then scroll to **Odds last round** (453 / 88 / 35) | "Every rule is quoted from the funder and checked against the page. Deadline **20 January**, but effectively **17 March**: a short proposal needs a GO first. Last round **453 applied, 35 funded**. About **€2,100 per hour of writing**." |
 | **0:54** | Under the rules, click **Yes, measured in the pilots** → **Yes, a letter of intent is in hand** → **No**. Scroll back up: the band is now teal, **"Eligible: every rule checked passes"** | "What the website can't settle becomes a question for the client's first call. Answer it, and the verdict updates." |
 | **1:03** | Scroll to **Winners like you**, then click **Show all 28** under **Past winners, from their own sites (28)**. The table starts collapsed | "Eligibility tells you if you can apply. Past winners tell you if you should. Backtested with Keenable Time Machine: no winner blocked, 9 of 13 ineligible companies stopped." |
-| **1:15** | Click the dark **Credits** pill in the header: packs, then the usage list from CREEM's ledger | "Every grant tool feeds its owner's consultancy. We sell only the check, so consultants can use us without feeding a competitor." |
-| **1:25** | Stop | Slack: about 5 seconds. |
+| **1:15** | Click the dark **CREEM credits** pill in the header: packs, then the usage list from CREEM's ledger | "That's CREEM's own ledger. We're also built for CREEM's Agentic Marketplace: an agent buys a pack and gets its own key; a refund switches it off. And we sell only the check, so consultants never feed a competitor." |
+| **1:30** | Stop | No slack left: see the timing note above. |
 
 Say the pitch line, "Eligibility tells you if you can apply. Past winners tell you if you should.", exactly once, at 1:03. It's the bridge from the card to the proof.
 
@@ -35,7 +35,7 @@ In the rehearsal, **Buy → CREEM checkout → back to an open card took about 6
 | Criterion | Where the script earns it |
 |---|---|
 | **Technical execution** | Instant scan with real counts, rules quoted and checked against the page, effective deadline worked out, the verdict recomputing live from the client's answers |
-| **CREEM + Keenable** | Keenable: reading the company's site and the funders' pages (0:15), Time Machine backtest (1:03), SELECT winners table (1:03). CREEM: balance, live debit, refund promise (0:27), its ledger on screen (1:15) |
+| **CREEM + Keenable** | Keenable: reading the company's site and the funders' pages (0:15), Time Machine backtest (1:03), SELECT winners table (1:03). CREEM: balance, live debit, refund promise (0:27), its ledger on screen and the Agentic Marketplace (1:15). The screens name both: "read with Keenable" on the scan and the card, "CREEM credits" in the header, "1 credit paid via CREEM" on the card |
 | **Business logic** | Who pays and why (0:00: €490–990 pre-study, unpaid screening), the price (0:27: €5, €4 a check in the 10-pack, €3 in the 50-pack), the neutrality wedge (1:15) |
 | **Creativity** | Effective deadline and € per hour (0:37), client questions that change the verdict (0:54), past winners as a "should you" signal (1:03) |
 | **Demo** | It runs, end to end, on screen, in under 90 seconds |
@@ -46,16 +46,16 @@ In the rehearsal, **Buy → CREEM checkout → back to an open card took about 6
 - [ ] Start the app with `./deploy/local-demo.sh --fresh`, **without `--offline`**, and `DATA_MODE=hybrid` in `.env.local`. That's a production build on port **3123** (no dev badge) with a fresh wallet. Hybrid replays Kaukovahti from the cache, and every credit goes through CREEM, so "live debit" is true. `--offline` switches to the offline demo ledger, and then it isn't. A production build matters: in dev mode each page compiles the first time it's opened, and the call page took **6 seconds** in rehearsal.
 - [ ] `APP_URL=http://localhost:3123` (the script warns if not), or CREEM's return goes nowhere.
 - [ ] After the pre-purchase, open `/credits` and check the usage list shows **Pack bought** from CREEM, with no amber "Offline demo ledger" note.
-- [ ] Buy 10 credits with the test card `4111 1111 1111 1111` (any future date, any CVC). The header pill should say **Credits 10**.
+- [ ] Buy 10 credits with the test card `4111 1111 1111 1111` (any future date, any CVC). The header pill should say **CREEM credits 10**.
 - [ ] Open every page once to warm it: front page, a scan, the EIC Smart Cities page, `/credits`. Then go back to the front page.
 - [ ] Browser zoom 125–150% for the projector. Close other tabs. Turn off notifications.
 
 **Right before**
-- [ ] Front page open, **Kaukovahti URL typed in the box**. Wait until the header pill shows "Credits 10" before typing. Text typed before the page has fully loaded is ignored, and **Check grants** stays grey (this happened in rehearsal).
+- [ ] Front page open, **Kaukovahti URL typed in the box**. Wait until the header pill shows "CREEM credits 10" before typing. Text typed before the page has fully loaded is ignored, and **Check grants** stays grey (this happened in rehearsal).
 - [ ] Don't unlock EIC Smart Cities before the pitch, or the "live debit" moment is gone. The other three calls can be unlocked in rehearsal.
 
 **If something breaks on stage**
-- Wifi down: nothing switches over by itself. Restart with `./deploy/local-demo.sh --offline` (about 10 seconds, reuses the last build). It serves the scan and the verdicts from the cache, with the offline demo ledger: 10 credits per wallet, buying paused (`ebc653a`). The Credits page then shows an amber "Offline demo ledger" note, so change two lines: at 0:27 say "that was a debit", not "a live debit", and at 1:15 say "the ledger", not "CREEM's ledger".
+- Wifi down: nothing switches over by itself. Restart with `./deploy/local-demo.sh --offline` (about 10 seconds, reuses the last build). It serves the scan and the verdicts from the cache, with the offline demo ledger: 10 credits per wallet, buying paused (`ebc653a`). The Credits page then shows an amber "Offline demo ledger" note, so change two lines: at 0:27 say "that was a debit", not "a live debit", and at 1:15 say "That's the ledger", not "That's CREEM's own ledger".
 - A page hangs: say "it reads the funder's page live", and go to the next line. The usage page (1:15) works on its own.
 - Never stage a fake failure, and never claim a number that isn't on the screen.
 
