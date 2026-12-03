@@ -28,15 +28,15 @@ export function ActingAs() {
   }
 
   return (
-    <div className="flex shrink-0 items-center gap-2 text-sm">
-      <label className="hidden text-zinc-500 sm:inline" htmlFor="acting-as">
+    <div className="flex min-w-0 flex-1 items-center gap-2.5 text-[15px] sm:flex-none">
+      <label className="hidden text-ink-3 sm:inline" htmlFor="acting-as">
         Acting as
       </label>
       <select
         id="acting-as"
         value={ws.actingAs}
         onChange={(e) => pick(e.target.value)}
-        className="max-w-40 rounded-full border border-zinc-200 bg-white px-2 py-1"
+        className="h-10 min-w-0 flex-1 rounded-lg border border-line-strong bg-white px-2.5 font-medium text-ink hover:border-ink sm:max-w-44 sm:flex-none"
         title={me ? `${me.usedThisMonth} used this month${me.monthlyLimit !== null ? ` of ${me.monthlyLimit}` : ""}` : undefined}
       >
         {ws.members.map((m) => (
@@ -45,7 +45,7 @@ export function ActingAs() {
           </option>
         ))}
       </select>
-      <Link href="/workspace" className="rounded-full border border-zinc-200 px-3 py-1 hover:border-zinc-900">
+      <Link href="/workspace" className="inline-flex h-10 shrink-0 items-center rounded-lg border border-line-strong px-3.5 text-ink hover:border-ink">
         Workspace
       </Link>
     </div>

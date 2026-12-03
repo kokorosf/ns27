@@ -1,7 +1,9 @@
 "use client";
 
+import { ArrowLeft, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { CountUp } from "@/components/motion/count-up";
 import { SiteHeader } from "@/components/site-header";
 import { CREEM_TEST_CARD, PACKS, type CreditEntry, type CreditsResponse, type Pack } from "@/lib/types";
 import { eur, fmtDateTime } from "@/lib/ui/format";
@@ -16,11 +18,11 @@ const PACK_COPY: Record<Pack, { name: string; perCheck: string | null }> = {
 };
 
 const KIND: Record<CreditEntry["kind"], { label: string; cls: string }> = {
-  grant: { label: "Pack bought", cls: "text-emerald-800" },
-  credit: { label: "Credit added", cls: "text-emerald-800" },
-  debit: { label: "Verdict unlocked", cls: "text-zinc-900" },
-  refund: { label: "Refunded", cls: "text-sky-800" },
-  clawback: { label: "Pack refunded", cls: "text-amber-800" },
+  grant: { label: "Pack bought", cls: "font-semibold text-pass" },
+  credit: { label: "Credit added", cls: "font-semibold text-pass" },
+  debit: { label: "Verdict unlocked", cls: "text-ink" },
+  refund: { label: "↺ Refunded", cls: "font-semibold text-brand" },
+  clawback: { label: "Pack refunded", cls: "font-semibold text-fail" },
 };
 
 /** "unlock:eic-challenge-smart-cities" → "eic-challenge-smart-cities"; leaves anything else as it is. */
@@ -80,100 +82,130 @@ export default function CreditsPage() {
   }
 
   return (
-    <div className="min-h-full bg-zinc-50 text-zinc-900">
+    <div className="min-h-full bg-ground text-ink">
       <SiteHeader />
-      <main className="mx-auto max-w-3xl space-y-6 px-4 py-6">
-        {lastCall && (
-          <Link href={lastCall} className="text-sm text-zinc-600 hover:text-zinc-900">
-            ← Back to your call
-          </Link>
-        )}
+      <main className="mx-auto flex max-w-[1040px] flex-col gap-9 px-5 pt-6 pb-20 sm:px-8">
+        <div className="animate-rise">
+          {lastCall && (
+            <Link href={lastCall} className="inline-flex min-h-11 items-center gap-1.5 text-base text-ink-2 hover:text-ink">
+              <ArrowLeft aria-hidden className="size-4" />
+              Back to your call
+            </Link>
+          )}
+          <h1 className="mt-2 font-display text-5xl leading-none font-extrabold tracking-[-0.03em]">Credits</h1>
+          <p className="mt-2 text-[19px] text-ink-2">One credit unlocks one verdict. No subscription.</p>
+          <p className="mt-1 text-[15px] text-ink-3">Credits belong to the whole workspace; only the workspace manager can buy them.</p>
+        </div>
+
+        <div className="flex animate-rise items-center gap-3.5 rounded-xl bg-ink px-6 py-5 text-white shadow-[0_24px_48px_-28px_rgb(0_0_0/0.5)] [animation-delay:90ms]">
+          <RotateCcw aria-hidden className="size-7 shrink-0 animate-spin-back text-verdict-apply" strokeWidth={2.4} />
+          <span className="font-display text-2xl font-bold tracking-tight sm:text-[26px]">Can&apos;t verify it? Your credit comes back.</span>
+        </div>
+
+        <div>
+          <section className="grid gap-4 sm:grid-cols-3">
+            {(Object.keys(PACKS) as Pack[]).map((p, i) => {
+              const featured = p === "p10";
+              return (
+                <div
+                  key={p}
+                  style={{ "--i": i, "--d": "180ms" } as React.CSSProperties}
+                  className={`stagger flex animate-rise flex-col gap-1 rounded-xl p-6 transition-[transform,box-shadow] duration-300 ease-[var(--ease-arrive)] hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgb(0_0_0/0.35)] ${
+                    featured ? "border-2 border-brand bg-brand-soft" : "border border-line-strong bg-white"
+                  }`}
+                >
+                  <span className={`label-caps ${featured ? "text-brand" : ""}`}>{PACK_COPY[p].name}</span>
+                  <span className="figure-num text-[52px] font-extrabold">{eur(PACKS[p].priceEur)}</span>
+                  <span className={PACK_COPY[p].perCheck ? "font-semibold text-pass" : "text-ink-3"}>{PACK_COPY[p].perCheck ?? "€5 per check"}</span>
+                  <button
+                    onClick={() => buy(p)}
+                    disabled={buying !== null}
+                    className={`mt-4 min-h-[52px] rounded-lg px-5 text-[17px] font-semibold disabled:cursor-wait disabled:opacity-50 ${
+                      featured ? "bg-brand text-white hover:bg-brand-dark" : "border-[1.5px] border-ink bg-white text-ink hover:bg-wash"
+                    }`}
+                  >
+                    {buying === p ? "Opening checkout…" : `Buy ${PACKS[p].credits} credit${PACKS[p].credits > 1 ? "s" : ""}`}
+                  </button>
+                </div>
+              );
+            })}
+          </section>
+          <p className="mt-3 text-sm text-ink-3">
+            Payments by CREEM, in test mode: pay with the test card <span className="font-mono font-semibold text-ink">{CREEM_TEST_CARD}</span>, any
+            future date and any CVC. Prices include VAT.
+          </p>
+          {buyError && (
+            <p role="alert" className="mt-3 rounded-xl border border-fail/30 bg-fail-soft px-5 py-4 text-base text-ink">
+              <b className="text-fail">Checkout failed:</b> {buyError}
+            </p>
+          )}
+        </div>
 
         <section>
-          <h1 className="text-2xl font-semibold">Credits</h1>
-          <p className="mt-1 text-sm text-zinc-600">
-            One credit unlocks one verdict. No subscription. <span className="font-medium text-zinc-900">Can&apos;t verify it? Your credit comes back.</span>
-          </p>
-          <p className="mt-1 text-xs text-zinc-500">Credits belong to the whole workspace; only the workspace manager can buy them.</p>
-        </section>
-
-        <section className="grid gap-3 sm:grid-cols-3">
-          {(Object.keys(PACKS) as Pack[]).map((p) => (
-            <div key={p} className={`flex flex-col rounded-xl border bg-white p-4 ${p === "p10" ? "border-zinc-900" : "border-zinc-200"}`}>
-              <div className="text-sm text-zinc-500">{PACK_COPY[p].name}</div>
-              <div className="mt-1 text-2xl font-semibold">{eur(PACKS[p].priceEur)}</div>
-              <div className="h-5 text-sm text-emerald-800">{PACK_COPY[p].perCheck ?? "€5 per check"}</div>
-              <button
-                onClick={() => buy(p)}
-                disabled={buying !== null}
-                className="mt-4 rounded-lg bg-zinc-900 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
-              >
-                {buying === p ? "Opening checkout…" : `Buy ${PACKS[p].credits} credit${PACKS[p].credits > 1 ? "s" : ""}`}
-              </button>
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
+            <div>
+              <h2 className="font-display text-[28px] font-bold tracking-tight">Usage</h2>
+              <p className="text-[15px] text-ink-3">
+                {data?.offline ? "Every unlock and refund, from the offline demo ledger." : "Read live from CREEM's credit ledger: every pack, unlock and refund."}
+                {data?.invoices && (
+                  <>
+                    {" "}
+                    <a href="/api/credits/invoices" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand underline hover:text-brand-dark">
+                      Invoices and receipts
+                    </a>{" "}
+                    (CREEM customer portal: add your company name and address to an invoice).
+                  </>
+                )}
+              </p>
             </div>
-          ))}
-        </section>
-        <p className="-mt-3 text-xs text-zinc-500">
-          Payments by CREEM, in test mode: pay with the test card <span className="font-mono">{CREEM_TEST_CARD}</span>, any future date and
-          any CVC. Prices include VAT.
-        </p>
-        {buyError && (
-          <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
-            {buyError}
-          </p>
-        )}
-
-        <section className="rounded-xl border border-zinc-200 bg-white p-4">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="text-base font-semibold">Usage</h2>
-            <div className="text-sm">
-              Balance: <span className="font-semibold">{data?.balance ?? "…"}</span>
-              <button onClick={load} className="ml-3 text-zinc-500 underline hover:text-zinc-900">
-                refresh
+            <div className="flex items-baseline gap-3.5">
+              <span className="label-caps">Balance</span>
+              <span className="figure-num text-[44px] font-extrabold">{data ? <CountUp value={data.balance} duration={700} /> : "…"}</span>
+              <button onClick={load} className="min-h-10 rounded-lg border border-line-strong px-3 text-[15px] font-medium hover:border-ink">
+                Refresh
               </button>
             </div>
           </div>
           {data?.offline && (
-            <p role="status" className="mt-2 rounded-lg border border-amber-200 bg-amber-50 p-2 text-xs text-amber-900">
+            <p role="status" className="mt-3 rounded-xl border-[1.5px] border-unclear bg-unclear-soft px-5 py-3 text-[15px] text-ink">
               Offline demo ledger: CREEM can&apos;t be reached from here, so these demo credits are kept on this server and buying is
               paused until the network is back.
             </p>
           )}
-          <p className="mt-1 text-xs text-zinc-500">
-            {data?.offline ? "Every unlock and refund, from the offline demo ledger." : "Read live from CREEM's credit ledger: every pack, unlock and refund."}
-            {data?.invoices && (
-              <>
-                {" "}
-                <a href="/api/credits/invoices" target="_blank" rel="noopener noreferrer" className="underline hover:text-zinc-900">
-                  Invoices and receipts
-                </a>{" "}
-                (CREEM customer portal: add your company name and address to an invoice).
-              </>
-            )}
-          </p>
 
-          {loadError && <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">Couldn&apos;t load your credits: {loadError}</p>}
-          {data && data.entries.length === 0 && <p className="mt-3 text-sm text-zinc-500">No activity yet.</p>}
+          {loadError && (
+            <p role="alert" className="mt-4 rounded-xl border border-fail/30 bg-fail-soft px-5 py-4 text-base text-ink">
+              Couldn&apos;t load your credits: {loadError}
+            </p>
+          )}
+          {data && data.entries.length === 0 && <p className="mt-4 text-[17px] text-ink-3">No activity yet.</p>}
           {data && data.entries.length > 0 && (
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead className="text-left text-xs uppercase tracking-wide text-zinc-500">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[520px] text-base">
+                <thead className="text-left">
                   <tr>
-                    <th className="py-2 pr-3 font-medium">When</th>
-                    <th className="py-2 pr-3 font-medium">What</th>
-                    <th className="py-2 pr-3 font-medium">For</th>
-                    <th className="py-2 text-right font-medium">Credits</th>
+                    <th className="label-caps py-2.5 pr-3">When</th>
+                    <th className="label-caps py-2.5 pr-3">What</th>
+                    <th className="label-caps py-2.5 pr-3">For</th>
+                    <th className="label-caps py-2.5 text-right">Credits</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {data.entries.map((e) => (
-                    <tr key={e.id} className="border-t border-zinc-100">
-                      <td className="py-2 pr-3 whitespace-nowrap text-zinc-600">{fmtDateTime(e.createdAt)}</td>
-                      <td className={`py-2 pr-3 ${KIND[e.kind]?.cls ?? ""}`}>{KIND[e.kind]?.label ?? e.kind}</td>
-                      <td className={e.label ? "py-2 pr-3 text-zinc-700" : "py-2 pr-3 font-mono text-xs text-zinc-600"} title={e.reference ?? undefined}>
+                  {data.entries.map((e, i) => (
+                    <tr
+                      key={e.id}
+                      style={{ "--i": Math.min(i, 12), "--d": "260ms" } as React.CSSProperties}
+                      className="stagger animate-rise border-t border-line transition-colors hover:bg-wash"
+                    >
+                      <td className="py-3.5 pr-3 font-mono whitespace-nowrap text-ink-2">{fmtDateTime(e.createdAt)}</td>
+                      <td className={`py-3.5 pr-3 ${KIND[e.kind]?.cls ?? ""}`}>{KIND[e.kind]?.label ?? e.kind}</td>
+                      <td
+                        className={e.label ? "py-3.5 pr-3 text-ink-2" : "py-3.5 pr-3 font-mono text-sm break-all text-ink-3"}
+                        title={e.reference ?? undefined}
+                      >
                         {e.label ?? what(e.reference)}
                       </td>
-                      <td className={`py-2 text-right font-medium tabular-nums ${e.side === "credit" ? "text-emerald-800" : "text-zinc-900"}`}>
+                      <td className={`py-3.5 text-right font-mono font-semibold tabular-nums ${e.side === "credit" ? "text-pass" : "text-ink"}`}>
                         {e.side === "credit" ? "+" : "−"}
                         {e.amount}
                       </td>

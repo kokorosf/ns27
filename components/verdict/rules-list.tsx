@@ -6,9 +6,9 @@ import { ClientQuestionInput, type TextCheck } from "./client-question";
 import { Block, Src } from "./parts";
 
 const MARK = {
-  pass: { sign: "✓", cls: "bg-emerald-100 text-emerald-800", label: "pass" },
-  fail: { sign: "✗", cls: "bg-red-100 text-red-800", label: "fail" },
-  unclear: { sign: "?", cls: "bg-amber-100 text-amber-800", label: "unclear" },
+  pass: { sign: "✓", cls: "bg-pass-soft text-pass", label: "pass" },
+  fail: { sign: "✗", cls: "bg-fail-soft text-fail", label: "fail" },
+  unclear: { sign: "?", cls: "bg-unclear-soft text-unclear", label: "unclear" },
 } as const;
 
 /**
@@ -33,34 +33,41 @@ export function RulesList({
   return (
     <Block
       title={`Rules, quoted from the funder (${rules.length})`}
-      note={`${n("pass")} pass · ${n("fail")} fail · ${n("unclear")} unclear${asked ? ` · ${asked} to ask the client` : ""}`}
+      note={
+        <span className="text-base text-ink">
+          <b className="text-pass">{n("pass")} pass</b> · <b className="text-fail">{n("fail")} fail</b> ·{" "}
+          <b className="text-unclear">{n("unclear")} unclear</b>
+          {asked ? ` · ${asked} to ask the client` : ""}
+        </span>
+      }
     >
-      <ul className="space-y-4">
+      <ul className="-mt-4">
         {rules.map((r, i) => {
           const m = MARK[r.status];
           const moved = r.answered && r.status !== r.originalStatus;
           return (
-            <li key={i} className="flex gap-3">
+            <li key={i} className="stagger flex animate-rise gap-4 border-b border-line py-5" style={{ "--i": i, "--d": "640ms" } as React.CSSProperties}>
               <span
+                key={r.status}
                 aria-label={m.label}
-                className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-sm font-bold ${m.cls}`}
+                className={`grid size-9 shrink-0 place-items-center rounded-lg text-lg font-extrabold ${moved ? "animate-pop" : ""} ${m.cls}`}
               >
                 {m.sign}
               </span>
-              <div className="min-w-0 flex-1 text-sm">
-                <div className="font-medium">
+              <div className="min-w-0 flex-1">
+                <div className="text-lg font-semibold leading-snug">
                   {r.text}
-                  {r.status === "unclear" && <span className="ml-2 text-xs font-normal text-amber-800">unclear</span>}
+                  {r.status !== "pass" && (
+                    <span className={`ml-2 text-sm font-bold uppercase tracking-wide ${r.status === "fail" ? "text-fail" : "text-unclear"}`}>{m.label}</span>
+                  )}
                   {moved && (
-                    <span className="ml-2 rounded bg-sky-100 px-1.5 py-0.5 text-xs font-normal text-sky-900">
+                    <span className="ml-2 rounded bg-brand-soft px-1.5 py-0.5 text-sm font-medium text-brand-dark">
                       was {MARK[r.originalStatus].label}, now {m.label} from the client&apos;s answer
                     </span>
                   )}
                 </div>
-                {r.source.quote && (
-                  <blockquote className="mt-1 border-l-2 border-zinc-200 pl-2 italic text-zinc-600">“{r.source.quote}”</blockquote>
-                )}
-                <div className="mt-1 text-zinc-600">
+                {r.source.quote && <blockquote className="my-2 rounded-md bg-wash px-3.5 py-2.5 text-[17px] leading-relaxed text-ink-2">“{r.source.quote}”</blockquote>}
+                <div className="text-base text-ink-2">
                   {r.why} <Src href={r.source.url} />
                 </div>
                 {r.ask && (

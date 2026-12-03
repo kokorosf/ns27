@@ -17,20 +17,20 @@ export function BackLinks({ paid, checkoutId }: { paid: boolean; checkoutId?: st
   return (
     <div className="flex flex-wrap items-center gap-3">
       {!paid && (
-        <button onClick={refresh} className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium hover:border-zinc-900">
+        <button onClick={refresh} className="min-h-12 rounded-lg border-[1.5px] border-ink px-5 text-[17px] font-semibold hover:bg-wash">
           Refresh
         </button>
       )}
       {lastCall ? (
-        <Link href={lastCall} className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white">
+        <Link href={lastCall} className="inline-flex min-h-12 items-center rounded-lg bg-brand px-5 text-[17px] font-semibold text-white hover:bg-brand-dark">
           Back to your call{paid ? " and unlock it" : ""}
         </Link>
       ) : (
-        <Link href="/" className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white">
+        <Link href="/" className="inline-flex min-h-12 items-center rounded-lg bg-ink px-5 text-[17px] font-semibold text-white hover:bg-ink-2">
           Back to your calls
         </Link>
       )}
-      <Link href="/credits" className="text-sm text-zinc-600 underline">
+      <Link href="/credits" className="min-h-11 content-center px-2 text-base font-semibold text-brand underline underline-offset-2">
         See your usage
       </Link>
     </div>

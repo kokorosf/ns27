@@ -6,12 +6,15 @@ export default async function CheckoutReturn({ searchParams }: { searchParams: P
   const { ok, checkout_id: checkoutId } = await searchParams;
   const paid = ok === "1";
   return (
-    <div className="min-h-full bg-zinc-50 text-zinc-900">
+    <div className="min-h-full bg-ground text-ink">
       <SiteHeader />
-      <main className="mx-auto max-w-xl px-4 py-10">
-        <div className="space-y-4 rounded-xl border border-zinc-200 bg-white p-6">
-          <h1 className="text-2xl font-semibold">{paid ? "Credits added" : "Payment still processing"}</h1>
-          <p className="text-zinc-600">
+      <main className="mx-auto max-w-2xl px-5 py-14 sm:px-8">
+        <div className="animate-rise space-y-5 rounded-xl border-2 border-ink bg-white px-7 py-8 shadow-[0_24px_48px_-32px_rgb(0_0_0/0.35)]">
+          <div className={`label-caps inline-block animate-pop [animation-delay:200ms] ${paid ? "text-pass" : "text-unclear"}`}>
+            {paid ? "✓ Payment complete" : "… Waiting for CREEM"}
+          </div>
+          <h1 className="font-display text-[40px] leading-none font-extrabold tracking-tight">{paid ? "Credits added" : "Payment still processing"}</h1>
+          <p className="text-lg text-ink-2">
             {paid
               ? "Your credits are on your account. Go back and unlock the verdict."
               : "We haven't seen the payment complete yet. If you paid, refresh in a few seconds."}
