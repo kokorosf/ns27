@@ -2,7 +2,7 @@
   "callId": "eic-challenge-smart-cities",
   "companyUrl": "https://kokorosf.github.io/kaukovahti/",
   "recommendation": "apply_with_fixes",
-  "headline": "Apply once this is in place: letter of intent from a Cities Mission city is strongly encouraged.",
+  "headline": "Eligible if 3 facts check out with the client, starting with: solution must fit a challenge priority: energy and buildings, mobility, or resource management.",
   "rules": [
     {
       "text": "Single SME established in a Member State or Associated Country may apply",
@@ -78,7 +78,7 @@
           ]
         }
       },
-      "unclearKind": "condition"
+      "unclearKind": "fact"
     },
     {
       "text": "Applicant must not apply twice concurrently to EIC Accelerator or STEP Scale Up",

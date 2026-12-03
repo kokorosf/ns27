@@ -26,7 +26,7 @@ const RulesSchema = z.object({
         .enum(["fact", "condition"])
         .nullable()
         .describe(
-          'unclear rules only: "fact" = a fact about the company that one question settles (size, country, legal form, TRL, revenue, age, earlier funding, other pending applications); "condition" = something the company must obtain or arrange with others (partners, a letter of intent, secured co-financing). Grant caps, project cost ranges and durations are neither: leave those rules out. null for pass or fail',
+          'unclear rules only: "fact" = a fact about the company that one question settles (size, country, legal form, TRL, revenue, age, earlier funding, other pending applications); "condition" = something the call requires the company to obtain or arrange with others (partners, a required letter of intent, secured co-financing); something the call only encourages or recommends is a "fact", never a "condition". Grant caps, project cost ranges and durations are neither: leave those rules out. null for pass or fail',
         ),
       why: z
         .string()
