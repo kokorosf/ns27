@@ -51,6 +51,10 @@ CLIENT'S ANSWER (between the markers; the client's own claim, not checked):
 ${answer.slice(0, MAX_ANSWER_CHARS)}
 >>>
 
+The RULE line is what the funder requires, written from the full page. The quote can be a single item from a list of
+requirements or from a list of obstacles ("funding can't be granted if…"), so read it in the direction the RULE states.
+If the answer doesn't address this rule, keep the status as it was.
+
 Decide the rule's status, taking the client's answer as true:
 - pass: the answer clearly meets the funder's words.
 - fail: the answer clearly shows the company doesn't or can't meet them.
