@@ -12,8 +12,10 @@ The owner or partner of a small success-fee funding consultancy. Finnish example
 
 - They offer a free initial assessment ("maksuton alkukartoitus") to every prospect.
 - CC Advisory publishes its prices: €120 an hour, €2,850 per application, 3–5% success fee.
-- A 30–60 minute assessment is therefore €60–120 of unbilled time. The time per assessment is our estimate, not a measured figure.
-- A wrong "yes" costs them weeks of work that is only paid if the grant is won.
+- The free first call is typically 30 minutes. Across about 40 consultancy websites in Finland, Germany, the Netherlands and the UK the stated length runs from 15 to 60 minutes. At €120 an hour that is about €60 of unbilled time per prospect, before any follow-up work.
+- Volumes are real: Momentum Helsinki says it goes through hundreds of companies a year, and Subsidiebureau Nederland says it runs several subsidy scans every day.
+- Most prospects are turned away: the UK firm Tatton Consulting says it partners with one or two of every ten businesses that approach it.
+- A wrong "yes" costs them weeks of work that is only paid if the grant is won. Business Finland handled 4,946 applications in 2024 and rejected about a third (35% of innovation funding, 34% of business funding applications).
 
 ## What the check returns
 
@@ -120,17 +122,30 @@ For the 2:30 final, add the EIC card and one sentence on the growth path. Keep a
 - **"Granter already does this."** Granter sells applicants a €100 monthly radar with eligibility checks. It shows no past-round numbers and sells no single check.
 - **"Criteri shows past winners."** For Horizon only, and it scores a proposal draft. We check the company, and we cover national calls.
 - **"Checks are free today. Why pay?"** Free for the client, not for the consultant. It costs them unbilled time on every prospect.
+- **"Consultancies already have eligibility quizzes on their sites."** Those are fixed questionnaires. Ours reads the actual company and the actual call and returns sources.
 - **"Isn't the market small?"** Consultants are the first customer. Growth comes from accountants and banks screening whole client books, from running the engine in reverse to find companies that fit a call, and from new countries without building a database.
 - **"How do you know the verdict is right?"** We don't predict. Rules are quoted and verified against the page, odds are published numbers with links, and gaps are shown as gaps.
 - **"Why Keenable and not a scraper?"** It reads JavaScript pages and PDFs, handles Finnish, returned 11 sites in 6 seconds, and SELECT returns quotes it has verified.
 
 ## Weak spots we know about
 
-- Nobody has measured how many enquiries a consultant screens or how long each takes.
+- The volume and time figures are consultancies' own website claims. No source gives the internal minutes spent per screening, so still ask a consultant.
+- Many consultancies already put a 30-second to 2-minute eligibility quiz on their website. That shows demand for automating the first assessment, and it is also what we will be compared with.
 - Most of a go/no-go is the consultant's own knowledge (capacity, strategy). Our card informs the decision; it does not make it.
 - Business Finland publishes applications per call but not how many were funded, and no per-call winners list.
 - Some supporting figures came from search snippets. Recheck any number before it goes on a slide.
 - CREEM does not allow marketplaces with third-party payouts or success-fee style charging. We charge per check only.
+
+## Sources for the customer figures
+
+Found with a Keenable SELECT query over 1,910 pages; the quotes were verified against the pages by the tool, not opened by hand.
+
+- Momentum Helsinki, "käydään läpi satoja eri yrityksiä vuosittain": https://momentumhelsinki.fi (the firm also arranges loans, so the figure is not grants only)
+- Subsidiebureau Nederland, "voert dagelijks meerdere subsidieonderzoeken uit": https://subsidiebureau-nederland.nl/vrijblijvend-subsidieonderzoek
+- Tatton Consulting, "For every 10 businesses that approach us for funding support, we'll go on to partner with just one or two": https://ukgrantfunding.co.uk/why-a-great-business-isnt-always-a-grant-fundable-business
+- GrantUp, "a meaningful share of enquiries are declined on the first call": https://grantup.co.uk/faq
+- Business Finland annual accounts 2024, applications and rejection rates: https://businessfinland.fi/globalassets/finnish-customers/about-us/tulosohjaus/bf_tilinpaatos_2024_saavutettava.pdf
+- CC Advisory prices: https://ccadvisory.fi/palvelut-ja-hinnat/
 
 ## To do right now
 
