@@ -2,66 +2,61 @@
   "callId": "cetp",
   "companyUrl": "https://kokorosf.github.io/kaukovahti/",
   "recommendation": "dont_apply",
-  "headline": "The 2026 call closed on 8 October 2026. Don't apply yet: consortium needs at least three funded partners from three different countries.",
+  "headline": "The 2026 call closed on 8 October 2026. Don't apply yet: consortium needs three funded partners from three different countries.",
   "rules": [
     {
-      "text": "Consortium needs at least three funded partners from three different countries",
+      "text": "Consortium needs three funded partners from three different countries",
       "status": "fail",
-      "why": "The website says \"We have no research or industrial consortium partners yet\" and names only Finnish pilot utilities. No partners in two other countries exist. Build a consortium before the next call, expected around June 2027.",
+      "why": "Website says Kaukovahti has \"no research or industrial consortium partners yet\" and works only with Finnish pilot utilities. No foreign partners are named. Build a consortium with funded partners from at least two other participating countries (e.g. Sweden, Denmark) before the next call, around June 2027.",
       "source": {
         "url": "https://cetpartnership.eu/wp-content/uploads/2026/06/CETP_Joint-Call-2026-CallText_v20260612_FINAL.pdf",
         "quote": "the Project Consortium shall include at least three Beneficiary Partners applying for funding from at least three different countries participating in the chosen Call Module."
       },
       "ask": {
         "id": "q1",
-        "question": "For the next CETP call, how many funded partners from other participating countries do you already have in talks?",
-        "input": {
-          "kind": "number",
-          "unit": "partners from other countries",
-          "min": 0,
-          "max": 6,
-          "op": ">=",
-          "threshold": 2
-        }
-      },
-      "unclearKind": null
-    },
-    {
-      "text": "Company must have secured total financing for the whole project",
-      "status": "unclear",
-      "why": "The website says the company is seed stage, funded by founders and angel investors, and plans a seed extension. It does not show financing for a 36-month project. No financials were given. Plan the own-funding share and the financing before applying.",
-      "source": {
-        "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
-        "title": "Clean Energy Transition Partnership funding call 2026",
-        "quote": "has secured total financing for the duration of the project"
-      },
-      "ask": {
-        "id": "q2",
-        "question": "Could you cover the full project budget, including your own share, for the whole project? How would you fund it?",
+        "question": "Do you already have contacts at companies or research organisations in at least two other CETP countries who could join a consortium?",
         "input": {
           "kind": "choice",
           "options": [
             {
-              "label": "Yes, financing is secured or committed",
+              "label": "Yes, partners in 2+ other countries",
               "status": "pass"
             },
             {
-              "label": "Partly, a seed extension or investors are in progress",
+              "label": "Partner in one other country only",
               "status": "unclear"
             },
             {
-              "label": "No, nothing is planned yet",
+              "label": "No partners yet",
               "status": "fail"
             }
           ]
         }
       },
+      "unclearKind": null
+    },
+    {
+      "text": "At least two of the funded partners from EU or Horizon Europe associated countries",
+      "status": "unclear",
+      "why": "Kaukovahti is Finnish (Finland is an EU member), so it counts as one. A second EU or associated-country funded partner is needed and the website names none. Find one during consortium building.",
+      "source": {
+        "url": "https://cetpartnership.eu/wp-content/uploads/2026/06/CETP_Joint-Call-2026-CallText_v20260612_FINAL.pdf",
+        "quote": "At least two of these Beneficiary Partners shall be from EU Member States or Horizon Europe (HE) Associated Countries8"
+      },
+      "ask": {
+        "id": "q2",
+        "question": "Is any prospective consortium partner from another EU or Horizon Europe associated country?",
+        "input": {
+          "kind": "yesno",
+          "passIf": true
+        }
+      },
       "unclearKind": "condition"
     },
     {
-      "text": "For SMEs the project budget must be at least EUR 100,000",
+      "text": "Finnish SME project budget of at least EUR 100,000",
       "status": "unclear",
-      "why": "The website gives no project budget. A team of 8 can plausibly plan an R&D project above EUR 100,000, but this is not stated. Define the budget when planning the next edition.",
+      "why": "Website gives no project budget. An 8-person seed-stage team may well plan an R&D project above EUR 100,000, but this is not stated.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
         "title": "Clean Energy Transition Partnership funding call 2026",
@@ -69,12 +64,12 @@
       },
       "ask": {
         "id": "q3",
-        "question": "What total project budget would your company's own R&D part have, in EUR?",
+        "question": "What would Kaukovahti's own project budget be in the joint project, in EUR?",
         "input": {
           "kind": "number",
           "unit": "EUR",
           "min": 0,
-          "max": 1000000,
+          "max": 800000,
           "op": ">=",
           "threshold": 100000
         }
@@ -82,28 +77,49 @@
       "unclearKind": "fact"
     },
     {
-      "text": "Applicant must be a Finnish company to get Business Finland funding",
-      "status": "pass",
-      "why": "The website says Kaukovahti is a Finnish limited company (Oy) headquartered in Espoo. The official register was not available.",
+      "text": "Company has secured total financing for the whole project duration",
+      "status": "unclear",
+      "why": "Website says the company is seed-stage, funded by founders and angels, and plans a seed extension. It does not say whether the project's total financing is secured. Grants are partial, so own funding or investment must cover the rest.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
         "title": "Clean Energy Transition Partnership funding call 2026",
-        "quote": "Finnish companies and research organisations can participate in joint projects with their own research and development projects and apply for funding for their project from Business Finland."
+        "quote": "has secured total financing for the duration of the project"
       },
-      "ask": null,
-      "unclearKind": null
+      "ask": {
+        "id": "q4",
+        "question": "Can you show secured funding (cash, investor commitments) covering the full project cost, including your own share beyond the grant?",
+        "input": {
+          "kind": "choice",
+          "options": [
+            {
+              "label": "Yes, fully secured",
+              "status": "pass"
+            },
+            {
+              "label": "Partly, seed extension pending",
+              "status": "unclear"
+            },
+            {
+              "label": "No",
+              "status": "fail"
+            }
+          ]
+        }
+      },
+      "unclearKind": "fact"
     },
     {
-      "text": "Project must fit one of the call modules, such as energy system or heating topics",
+      "text": "Company must be able to run an ambitious R&D project",
       "status": "unclear",
-      "why": "The website describes district-heating failure prediction and heat-loss reduction. This may fit CM2026-07 Heating and cooling or CM2026-08/09 integrated systems. Fit is not confirmed, so check the module scope and whether Finland funds that module.",
+      "why": "Website shows a team of 8 covering data science, energy engineering and software, with a TRL 6 prototype. This suggests capability, but the company was founded in 2025 and has no track record of large R&D projects.",
       "source": {
-        "url": "https://cetpartnership.eu/wp-content/uploads/2026/06/CETP_Joint-Call-2026-CallText_v20260612_FINAL.pdf",
-        "quote": "The Call consists of 11 Call Modules (Table 1.2), addressing a range of energy technology and system challenges"
+        "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
+        "title": "Clean Energy Transition Partnership funding call 2026",
+        "quote": "has the capabilities to implement an ambitious R&D project"
       },
       "ask": {
         "id": "q5",
-        "question": "Which call module would your project fit, and would it include new R&D beyond your current software?",
+        "question": "Have you run an R&D project of this size before, and how many people could you assign to the project?",
         "input": {
           "kind": "text",
           "placeholder": null
@@ -112,9 +128,9 @@
       "unclearKind": "fact"
     },
     {
-      "text": "Company needs capability for an ambitious R&D project and international business aims",
+      "text": "Company aims to develop significant international business through the project",
       "status": "pass",
-      "why": "The website says it plans to sell to district-heating utilities in Sweden and Denmark, and it has a team of 8 covering data science and energy engineering. This is based on the website only.",
+      "why": "Website says it plans to sell to district-heating utilities in Sweden and Denmark, which shows international business aims.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
         "title": "Clean Energy Transition Partnership funding call 2026",
@@ -122,6 +138,25 @@
       },
       "ask": null,
       "unclearKind": null
+    },
+    {
+      "text": "Company fulfils Business Finland's funding criteria for R&D projects",
+      "status": "unclear",
+      "why": "Website describes a Finnish Oy with real pilots and a development roadmap. It does not say whether it meets Business Finland's criteria (e.g. no prior funding issues). No official register data was available.",
+      "source": {
+        "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
+        "title": "Clean Energy Transition Partnership funding call 2026",
+        "quote": "fulfils Business Finland’s funding criteria for research and development projects"
+      },
+      "ask": {
+        "id": "q7",
+        "question": "Has Kaukovahti received any Business Finland or other public funding, or had any financial difficulties?",
+        "input": {
+          "kind": "yesno",
+          "passIf": false
+        }
+      },
+      "unclearKind": "fact"
     }
   ],
   "odds": {
@@ -152,7 +187,7 @@
   },
   "winners": [
     {
-      "company": "Thermal energy storing and digitalization in district heating to enable transition to renewable and resource efficient energy systems",
+      "company": "TRAINING",
       "country": "Norway",
       "year": 2022,
       "amountEur": null,
@@ -160,10 +195,10 @@
         "url": "https://cetpartnership.eu/projects/thermal-energy-storing-and-digitalization-in-district-heating-to-enable-transition-to-renewable-and-resource-efficient-energy-systems",
         "title": "Thermal energy storing and digitalization in district heating to enable transition to renewable and resource efficient energy systems - CETPartnership"
       },
-      "whySimilar": "District-heating digitalization with ML-based smart control (TRAINING); Sweden/Norway/Germany consortium"
+      "whySimilar": "District heating digitalisation with ML-based management and digital twin; includes a software firm (Utilifeed)"
     },
     {
-      "company": "Refurbishing buildings into systemic leverage points for clean energy transition",
+      "company": "REBUILT",
       "country": "Finland",
       "year": 2023,
       "amountEur": null,
@@ -171,10 +206,10 @@
         "url": "https://cetpartnership.eu/projects/refurbishing-buildings-into-systemic-leverage-points-for-clean-energy-transition",
         "title": "Refurbishing buildings into systemic leverage points for clean energy transition - CETPartnership"
       },
-      "whySimilar": "District heating, Finnish-coordinated (VTT), Call Module 6 heating and cooling"
+      "whySimilar": "Finnish-led district heating project aimed at utilities, Call Module 6"
     },
     {
-      "company": "Highly flexible and modular PCM based thermal energy storage system for efficient heating applications in the built environment",
+      "company": "NewHeatIntegrated",
       "country": "Germany",
       "year": 2022,
       "amountEur": null,
@@ -186,10 +221,10 @@
     }
   ],
   "lookalikes": {
-    "summary": "Three winners are on the pages: two (TRAINING and REBUILT) concern district heating, and two (REBUILT and NewHeatIntegrated) include Finnish partners, with REBUILT coordinated from Finland; only TRAINING is close on software/ML for district heating. All three were research-institute-led consortia of three countries (Norway/Sweden/Germany; Finland/Norway/Germany; Germany/Finland/Czech Republic), and TRAINING included a small ML software firm as a partner (our reading) — so Kaukovahti, which has no consortium partners yet, should aim to join a research-led transnational heating consortium (e.g. with VTT or a Nordic university) as the data/ML partner in Call Module 6, with Business Finland funding the Finnish share.",
+    "summary": "All 3 winners listed are district-heating or heating projects, 1 of them is led from Finland (REBUILT) and 1 more has a Finnish partner (NewHeatIntegrated). All 3 were led by research institutes (NTNU, VTT, Fraunhofer) in three-country consortia, and the closest match, TRAINING, had a software firm (Utilifeed) as a partner, while Kaukovahti has no consortium partners yet. (our reading) Kaukovahti would most plausibly get in as the software partner in a research-led, multi-country heating consortium, so the next step is to approach a research institute such as VTT, or a Nordic consortium, before the next call.",
     "closest": [
       {
-        "company": "Thermal energy storing and digitalization in district heating to enable transition to renewable and resource efficient energy systems",
+        "company": "TRAINING",
         "country": "Norway",
         "year": 2022,
         "amountEur": null,
@@ -197,10 +232,10 @@
           "url": "https://cetpartnership.eu/projects/thermal-energy-storing-and-digitalization-in-district-heating-to-enable-transition-to-renewable-and-resource-efficient-energy-systems",
           "title": "Thermal energy storing and digitalization in district heating to enable transition to renewable and resource efficient energy systems - CETPartnership"
         },
-        "whySimilar": "District-heating digitalization with ML-based smart control (TRAINING); Sweden/Norway/Germany consortium"
+        "whySimilar": "District heating digitalisation with ML-based management and digital twin; includes a software firm (Utilifeed)"
       },
       {
-        "company": "Refurbishing buildings into systemic leverage points for clean energy transition",
+        "company": "REBUILT",
         "country": "Finland",
         "year": 2023,
         "amountEur": null,
@@ -208,10 +243,10 @@
           "url": "https://cetpartnership.eu/projects/refurbishing-buildings-into-systemic-leverage-points-for-clean-energy-transition",
           "title": "Refurbishing buildings into systemic leverage points for clean energy transition - CETPartnership"
         },
-        "whySimilar": "District heating, Finnish-coordinated (VTT), Call Module 6 heating and cooling"
+        "whySimilar": "Finnish-led district heating project aimed at utilities, Call Module 6"
       },
       {
-        "company": "Highly flexible and modular PCM based thermal energy storage system for efficient heating applications in the built environment",
+        "company": "NewHeatIntegrated",
         "country": "Germany",
         "year": 2022,
         "amountEur": null,
@@ -224,16 +259,16 @@
     ]
   },
   "effort": {
-    "hours": 120,
+    "hours": 130,
     "drivers": [
-      "Consortium building and partner search in other countries (estimate): ~40 h",
-      "Stage 1 pre-proposal on the CETP platform plus Business Finland contact (estimate): ~30 h",
-      "Stage 2 full proposal, budget and financing plan (estimate): ~40 h",
-      "Letters, national annex checks and review (estimate): ~10 h"
+      "Consortium building and partner search in 2+ other countries (estimate): ~50 h",
+      "Stage 1 pre-proposal in the CETP platform (estimate): ~30 h",
+      "Stage 2 full proposal plus Business Finland application and budget (estimate): ~35 h",
+      "Business Finland contact, financing plan, national criteria check (estimate): ~15 h"
     ]
   },
   "eurPerHour": null,
-  "createdAt": "2026-12-03T12:56:31.476Z",
+  "createdAt": "2026-12-03T13:06:03.165Z",
   "companyFacts": null,
   "effectiveDeadline": null,
   "winnersTable": [
@@ -380,39 +415,39 @@
     "items": [
       {
         "kind": "new",
-        "text": "Public sector organisations may be at most 60% of Finnish sub-consortium total costs; companies' R&D at least 40%.",
+        "text": "Public sector organisations may not exceed 60% of Finnish sub-consortium total costs; at least 40% from company R&D.",
         "quoteNow": "The share of public sector organisations in the total costs of the Finnish sub-consortium may not exceed 60%.",
         "quoteBefore": null
       },
       {
-        "kind": "removed",
-        "text": "Consortium no longer requires at least three companies when Finnish research organisations take part; only two Finnish export-oriented companies with own R&D.",
+        "kind": "changed",
+        "text": "Research organisations now need two Finnish export companies with own R&D projects; the three-company minimum is no longer stated.",
         "quoteNow": "at least two Finnish export-oriented companies must also be included in the same international consortium with their own research and development project.",
         "quoteBefore": "the consortium must also include at least three companies, of which at least two must be Finnish export-oriented companies."
       },
       {
         "kind": "new",
-        "text": "Applying companies must have secured total project financing; SME project budget must be at least EUR 100,000.",
+        "text": "SMEs applying for funding need a project budget of at least EUR 100,000.",
+        "quoteNow": "for SMEs, at least EUR 100,000.",
+        "quoteBefore": null
+      },
+      {
+        "kind": "new",
+        "text": "Funding-seeking companies must have secured total financing for the whole project and meet Business Finland R&D criteria.",
         "quoteNow": "has secured total financing for the duration of the project",
         "quoteBefore": null
       },
       {
         "kind": "new",
-        "text": "Self-financed partners must have own R&D project and report participation and costs on the Submission Platform.",
-        "quoteNow": "A company participating as a Self-financed partner must demonstrably participate in the Joint Project with its own R&D project",
-        "quoteBefore": "Companies can also participate on a self-financed basis."
-      },
-      {
-        "kind": "new",
-        "text": "Companies can exceptionally receive grants for experimental development costs.",
-        "quoteNow": "companies can exceptionally also be granted a grant for the approved costs of an experimental development project",
+        "text": "Self-financed companies need their own R&D project and all participants must report costs on the CETP Submission Platform.",
+        "quoteNow": "All participants, including self-financed companies, must report their participation and project costs in the CETPartnership Submission Platform in accordance with the instructions.",
         "quoteBefore": null
       },
       {
         "kind": "changed",
-        "text": "Deadlines moved to 2026–2027: pre-proposals 8 Oct 2026; full applications 11 March 2027.",
-        "quoteNow": "Pre-proposals must be submitted to the CETP Submission Platform by October 8th, 2026 at 14:00 CEST",
-        "quoteBefore": "Pre-proposals must be submitted to the CETP application portal by 9 October 2025, 14:00 (CEST)."
+        "text": "Deadlines moved: pre-proposals due 8 Oct 2026; full applications due 11 March 2027 (previously 12 March 2026).",
+        "quoteNow": "by March 11th, 2027 at 14:00 CEST",
+        "quoteBefore": "by 12 March 2026, 14:00 (CET)"
       }
     ]
   }

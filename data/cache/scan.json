@@ -7,7 +7,7 @@
     "sector": "District heating / energy software",
     "teamSize": 8,
     "trl": 6,
-    "summary": "Kaukovahti is a fictional sample company (made up for a hackathon demo; no real company behind the page). It is presented as software for district-heating utilities, based in Espoo, Finland, founded in 2025 as an Oy. It reads existing sensor and meter data (temperatures, pressures, flow, substation readings) via SCADA and meter systems, without new sensors. A machine-learning model ranks pipe sections and substations by 90-day failure risk, detects small leaks, and produces a ranked renewal list with estimated heat-loss savings. The team of 8 covers data science, energy engineering and software. It is seed stage, funded by founders and angel investors, at TRL 6, with 2 pilots running since 2026 with Finnish municipal energy utilities. It sells yearly subscriptions priced by network length. Next steps: paid deployments with both pilot utilities in 2027, heat-loss and CO₂ reduction, expansion to Sweden and Denmark, a seed extension and public R&D/innovation funding. It has no research or industrial consortium partners yet."
+    "summary": "Kaukovahti is a fictional sample company (made up for a hackathon demo, per the page) based in Espoo, Finland, founded in 2025 as an Oy. Its software for district-heating utilities uses existing network sensor data (temperatures, pressures, flow, substation meter readings) to predict which pipe sections and substations are likely to fail within 90 days. Features include failure forecasts, leak detection, and renewal planning with estimated heat-loss savings. It connects to existing SCADA and meter systems without new sensors. The product is at TRL 6, with two pilots with Finnish municipal energy utilities started in 2026. The 8-person team is funded by founders and angel investors and sells yearly subscriptions priced by network length. Plans: paid deployments with both pilots in 2027, expansion to heat-loss and CO2 reduction, entry to Sweden and Denmark, a seed extension and public R&D/innovation funding. No research or industrial consortium partners yet."
   },
   "calls": [
     {
@@ -17,7 +17,7 @@
       "url": "https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding",
       "deadline": null,
       "amountEur": 100000,
-      "fitReason": "Continuous grant for small Finnish companies with R&D for international growth, matching Kaukovahti's Sweden/Denmark expansion plans.",
+      "fitReason": "Continuous Finnish grant for small companies' R&D toward international growth, matching Kaukovahti's Sweden/Denmark expansion plans.",
       "recurring": null
     },
     {
@@ -27,7 +27,17 @@
       "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator/eic-accelerator-challenges-2027/climate-neutral-and-smart-cities_en",
       "deadline": "2027-01-20",
       "amountEur": 2500000,
-      "fitReason": "Covers district energy and smart thermal networks, which is what Kaukovahti's district-heating software addresses.",
+      "fitReason": "Challenge covers district energy and smart thermal networks, which matches the district-heating analytics software.",
+      "recurring": null
+    },
+    {
+      "id": "eic-accelerator",
+      "title": "EIC Accelerator",
+      "funder": "European Innovation Council",
+      "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+      "deadline": "2027-01-20",
+      "amountEur": 2500000,
+      "fitReason": "Single-SME deep-tech scale-up funding; the AI-based predictive software for heat networks could qualify as an innovation.",
       "recurring": null
     },
     {
@@ -37,7 +47,7 @@
       "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
       "deadline": null,
       "amountEur": null,
-      "fitReason": "Funds clean energy technologies including heating and cooling; it recurs yearly, with the next call expected around June 2027.",
+      "fitReason": "Covers heating and cooling clean energy technologies and recurs yearly, with the next call expected around June 2027.",
       "recurring": {
         "pastOpenings": [
           "2022-09-14",
@@ -53,40 +63,8 @@
           "quote": "**Phase 1:** The first phase for pre-proposals opens on 11 June 2025. Pre-proposals must be submitted to the CETP application portal **by 9 October 2025, 14:00 (CEST)**. Please contact the contact persons at Business Finland well in advance of submitting your pre-proposal. **Phase 2:** Only parties "
         }
       }
-    },
-    {
-      "id": "eic-accelerator",
-      "title": "EIC Accelerator",
-      "funder": "European Innovation Council",
-      "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
-      "deadline": "2027-01-20",
-      "amountEur": 2500000,
-      "fitReason": "Single-SME grant plus equity for scaling innovation; Kaukovahti's ML software for district heating is a possible but less clearly deep-tech fit.",
-      "recurring": null
-    },
-    {
-      "id": "dut",
-      "title": "Driving Urban Transitions (DUT) partnership call",
-      "funder": "DUT Partnership, with Business Finland funding Finnish partners",
-      "url": "https://businessfinland.fi/en/services/funding/calls/2026/dut-funding-call-2026",
-      "deadline": null,
-      "amountEur": null,
-      "fitReason": "Covers urban energy projects, which could include municipal district-heating utilities; the next call is expected around September 2027.",
-      "recurring": {
-        "pastOpenings": [
-          "2024-09-02",
-          "2025-09-01",
-          "2026-09-01"
-        ],
-        "nextExpected": "2027-09",
-        "source": {
-          "url": "https://businessfinland.fi/en/services/funding/calls/2025/driving-urban-transitions-dut-partnership-funding-call-2025",
-          "title": "Keenable Time Machine: copy captured 2025-11-18",
-          "quote": "Driving Urban Transitions (DUT) partnership funding call 2025 Call 1.9.-17.11.2025 Call Updated 28.8.2025 Ended 17/11 The call seeks innovative projects that accelerate the transition to climate neutral and resilient cities. Attend the national information event for the call on 17 September 2025 fro"
-        }
-      }
     }
   ],
   "checked": 37,
-  "excluded": 32
+  "excluded": 33
 }
