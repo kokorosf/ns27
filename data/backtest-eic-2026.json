@@ -1,0 +1,2581 @@
+[
+  {
+    "case": {
+      "name": "Carbonaide (FI)",
+      "url": "https://carbonaide.com/",
+      "group": "winner",
+      "why": "selected 16 Nov 2026"
+    },
+    "verdict": {
+      "callId": "eic-accelerator",
+      "companyUrl": "https://carbonaide.com/",
+      "recommendation": "apply_with_fixes",
+      "headline": "Apply, but first confirm: applicant must be a start-up or SME (small mid-caps investment only).",
+      "rules": [
+        {
+          "text": "Applicant must be a start-up or SME (small mid-caps investment only)",
+          "status": "unclear",
+          "why": "Carbonaide's website describes a CO₂ curing system and service platform with customers and partners, but gives no headcount, turnover or company age. No register or financials were available. Check staff count (<250) and turnover/balance sheet limits against the SME definition.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Single start-ups and SMEs, individuals intending to launch a SME and small mid-caps (can apply for equity only)."
+          }
+        },
+        {
+          "text": "Applicant must be established in an EU Member State or Horizon Europe associated country",
+          "status": "unclear",
+          "why": "The website excerpt does not state where Carbonaide is registered. Official register data was unavailable. Confirm the legal seat is in the EU or an associated country (the company is likely Finnish, but the pages do not say so).",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from EU Member States and countries associated to the Horizon Europe programme: Single start-up or SME (including spin-outs)"
+          }
+        },
+        {
+          "text": "Project must be at TRL 6-8 innovation activities",
+          "status": "unclear",
+          "why": "The website shows a commercial CO₂ curing system, customers, and 71 tons of CO₂ stored, which suggests mature technology. It states no TRL. Define the TRL of the proposed project and show it is 6-8.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Develop and scaleup innovations with the potential to create or disrupt markets (TRL 6-8)."
+          }
+        },
+        {
+          "text": "Innovation must be game-changing and able to create or disrupt markets",
+          "status": "pass",
+          "why": "The website claims negative-emission, cost-effective concrete curing that is compatible with standards. That fits the market-creating ambition. Evaluators will still judge this on the proposal.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "have a innovative, game changing product, service or business model that could create new markets or disrupt existing ones in Europe and even worldwide,"
+          }
+        },
+        {
+          "text": "Grant component limited to below EUR 2.5 million, with investment of EUR 1-10 million",
+          "status": "unclear",
+          "why": "The website says nothing about the company's funding needs or budget. Plan a project of 24 months or less whose grant request stays under EUR 2.5 million.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Lump sum contribution below € 2.5 million, for innovation activities (TRL 6-8), to be completed within 24 months."
+          }
+        },
+        {
+          "text": "Only one application at a time; grant available once in Horizon Europe period",
+          "status": "unclear",
+          "why": "The website does not mention any prior or pending EIC Accelerator applications. Check that Carbonaide has no other EIC Accelerator application under evaluation, and has not received an Accelerator grant before.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants may submit only one application to the EIC Accelerator."
+          }
+        }
+      ],
+      "odds": {
+        "round": "October 2025 cut-off (results 17 February 2026)",
+        "stages": [
+          {
+            "label": "Applied",
+            "count": 923
+          },
+          {
+            "label": "Interviewed",
+            "count": 121
+          },
+          {
+            "label": "Funded",
+            "count": 61
+          }
+        ],
+        "successRate": 0.06608884073672806,
+        "source": {
+          "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+          "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+        }
+      },
+      "winners": [
+        {
+          "company": "Grapheal (project PFAST)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Environmental/cleantech sensing, deep-tech SME; different field from CO2 concrete curing"
+        },
+        {
+          "company": "Zaitra (project Skaisen)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech SME, but satellite data, not construction or carbon"
+        }
+      ],
+      "lookalikes": {
+        "summary": "None of the four named winners works in CO2 utilisation or construction materials. At most two (Grapheal, with PFAST environmental sensing, and Zaitra) are loosely adjacent as environment or climate-related deep tech, and the pages give no country for any of them. (our reading) The pages don't show how similar companies got in, so the next step is to check the full \"EIC Accelerator 2025 - selected companies\" list for carbon-removal or construction-materials winners before judging fit. Odds on the page were 61 funded of 121 interviewed and 923 applied.",
+        "closest": [
+          {
+            "company": "Grapheal (project PFAST)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Environmental/cleantech sensing, deep-tech SME; different field from CO2 concrete curing"
+          },
+          {
+            "company": "Zaitra (project Skaisen)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech SME, but satellite data, not construction or carbon"
+          }
+        ]
+      },
+      "effort": {
+        "hours": 160,
+        "drivers": [
+          "Short proposal (12 pages), 10-slide pitch deck and 3-min video (estimate): ~50 h",
+          "Full proposal (20 pages), implementation plan, financial information, Letters of Intent and FTO analysis (estimate): ~80 h",
+          "Technology expert interview and EIC Jury pitch preparation (estimate): ~30 h"
+        ]
+      },
+      "eurPerHour": 1033,
+      "createdAt": "2026-12-03T11:09:58.307Z",
+      "companyFacts": null,
+      "effectiveDeadline": null
+    },
+    "error": null,
+    "secs": 10.662
+  },
+  {
+    "case": {
+      "name": "Nordic Salt Cycle (DK)",
+      "url": "https://nordicsaltcycle.io/",
+      "group": "winner",
+      "why": "selected 16 Nov 2026"
+    },
+    "verdict": {
+      "callId": "eic-accelerator",
+      "companyUrl": "https://nordicsaltcycle.io/",
+      "recommendation": "apply_with_fixes",
+      "headline": "Apply, but first confirm: applicant must be a start-up or SME (or small mid-cap, equity only).",
+      "rules": [
+        {
+          "text": "Applicant must be a start-up or SME (or small mid-cap, equity only)",
+          "status": "unclear",
+          "why": "The website describes Nordic Salt Cycle as a Nordic molten salt technology company but gives no headcount, turnover or legal form. No register or financial data was available. Confirm SME status (under 250 staff, turnover up to €50M or balance sheet up to €43M) and that the company is independent.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Single start-ups and SMEs, individuals intending to launch a SME and small mid-caps (can apply for equity only)."
+          }
+        },
+        {
+          "text": "Applicant must be established in an EU Member State or Horizon Europe associated country",
+          "status": "unclear",
+          "why": "The website says its roots are in the Nordics but names no country of registration. The Finnish Trade Register check was unavailable. Confirm the registered seat is in an EU or associated country (Finland, Sweden, Norway and Denmark all qualify). If it is registered elsewhere, relocate before Step 2.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from EU Member States and countries associated to the Horizon Europe programme:"
+          }
+        },
+        {
+          "text": "Project must be at TRL 6-8, innovation activities completed within 24 months",
+          "status": "unclear",
+          "why": "The website says the process is 'low-cost, flexible & scalable' but gives no information on pilot or demonstration status. Check that the process is validated in a relevant environment (TRL 6 or higher) with a plan that fits 24 months. If it is still at lab scale, consider EIC Transition or Pathfinder.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Lump sum contribution below € 2.5 million, for innovation activities (TRL 6-8), to be completed within 24 months."
+          }
+        },
+        {
+          "text": "Innovation must have potential to create or disrupt markets and the ambition to scale up",
+          "status": "pass",
+          "why": "The website describes a new molten salt process for recovering critical and strategic minerals, aimed at European supply security and the green transition. This plausibly fits a market-creating or disruptive innovation, though the claim needs evidence in the proposal.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "have a innovative, game changing product, service or business model that could create new markets or disrupt existing ones in Europe and even worldwide,"
+          }
+        },
+        {
+          "text": "Funding gap: risk too high for private investors alone",
+          "status": "unclear",
+          "why": "The website says nothing about funding history or investor appetite. Be ready to show a financing gap that private investors will not fill alone.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "are looking for substantial funding, but the risks involved are too high for private investors alone to invest"
+          }
+        },
+        {
+          "text": "Only one Accelerator application at a time; grant available once under Horizon Europe",
+          "status": "unclear",
+          "why": "The website says nothing about earlier or concurrent EIC applications or EIC grants. Check the company's own records for earlier EIC Accelerator funding or pending applications.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants may submit only one application to the EIC Accelerator."
+          }
+        },
+        {
+          "text": "Applicants must pass the short proposal stage (12 pages, pitch deck, 3-minute video) before a full proposal",
+          "status": "unclear",
+          "why": "The website gives no sign that a short proposal has been submitted or has received a GO. This is a process step rather than an eligibility test, so start with the short proposal. Note that only the 2026 batching dates after 02/09/2026 remain open; 04/11/2026 has passed, so the next call round must be confirmed.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "If your short proposal receives a GO, you can submit your full proposal to any of the 2026 batching dates."
+          }
+        }
+      ],
+      "odds": {
+        "round": "October 2025 cut-off (results 17 February 2026)",
+        "stages": [
+          {
+            "label": "Applied",
+            "count": 923
+          },
+          {
+            "label": "Interviewed",
+            "count": 121
+          },
+          {
+            "label": "Funded",
+            "count": 61
+          }
+        ],
+        "successRate": 0.06608884073672806,
+        "source": {
+          "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+          "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+        }
+      },
+      "winners": [
+        {
+          "company": "Grapheal (project PFAST)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Cleantech/materials-based environmental tech, though sensing rather than mineral recovery"
+        },
+        {
+          "company": "QuantaMap (project NAUTILUS)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech hardware/materials, but quantum metrology"
+        },
+        {
+          "company": "Zaitra (project Skaisen)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech, but satellite data; different field"
+        },
+        {
+          "company": "Oxolife (project OXO-ART)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Biotech/pharma; unrelated field"
+        }
+      ],
+      "lookalikes": {
+        "summary": "None of the 4 example winners named on the page works on critical-mineral recovery or recycling, and the pages give no country for any of them, so I can't confirm a Nordic match. At most Grapheal (environmental/materials tech) is loosely related. Overall 61 of 121 interviewed companies were funded, and 85% of them received blended grant and equity support (our reading: the page gives little to compare against, so the consultant should check the full \"EIC Accelerator 2025 - selected companies\" list for raw-materials, recycling or cleantech winners, and Nordic ones, before judging fit, and should plan for a blended grant-plus-equity application).",
+        "closest": [
+          {
+            "company": "Grapheal (project PFAST)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Cleantech/materials-based environmental tech, though sensing rather than mineral recovery"
+          },
+          {
+            "company": "QuantaMap (project NAUTILUS)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech hardware/materials, but quantum metrology"
+          },
+          {
+            "company": "Zaitra (project Skaisen)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech, but satellite data; different field"
+          }
+        ]
+      },
+      "effort": {
+        "hours": 110,
+        "drivers": [
+          "Short proposal (12 pages), 10-slide pitch deck and 3-minute video (estimate): ~45 h",
+          "Full proposal (20 pages), implementation plan, financial information, FTO analysis and Letters of Intent (estimate): ~45 h",
+          "Preparing for the technology expert interview and EIC Jury pitch (estimate): ~20 h"
+        ]
+      },
+      "eurPerHour": 1502,
+      "createdAt": "2026-12-03T11:10:00.110Z",
+      "companyFacts": null,
+      "effectiveDeadline": null
+    },
+    "error": null,
+    "secs": 12.465
+  },
+  {
+    "case": {
+      "name": "Modvion (SE)",
+      "url": "https://www.modvion.com/",
+      "group": "winner",
+      "why": "selected 16 Nov 2026"
+    },
+    "verdict": {
+      "callId": "eic-accelerator",
+      "companyUrl": "https://www.modvion.com/",
+      "recommendation": "apply_with_fixes",
+      "headline": "Apply, but first confirm: applicant must be a start-up, SME or small mid-cap.",
+      "rules": [
+        {
+          "text": "Applicant must be a start-up, SME or small mid-cap",
+          "status": "unclear",
+          "why": "The website text given says only that Modvion makes wooden wind turbine towers; it gives no headcount or turnover, and no register or financials were available. SME status can't be confirmed. Check headcount (<250) and turnover/balance sheet against the SME definition.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Single start-ups and SMEs, individuals intending to launch a SME and small mid-caps (can apply for equity only)."
+          }
+        },
+        {
+          "text": "Applicant must be established in an EU or Horizon Europe associated country",
+          "status": "unclear",
+          "why": "The website excerpt does not state where Modvion is registered. The Finnish Trade Register check found nothing. Confirm the legal seat of the applicant entity (e.g. Sweden, which is an EU member) and which entity would apply.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from EU Member States and countries associated to the Horizon Europe programme: Single start-up or SME (including spin-outs)"
+          }
+        },
+        {
+          "text": "Project must be at TRL 6-8 innovation stage",
+          "status": "unclear",
+          "why": "The website excerpt mentions wooden towers as a solution but gives no TRL or validation evidence. Gather documentation of prototype or demonstration validation in a relevant environment to show TRL 6-8.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Develop and scaleup innovations Develop and scaleup innovations with the potential to create or disrupt markets (TRL 6-8)."
+          }
+        },
+        {
+          "text": "Innovation must have market-creating or disrupting potential and ambition to scale up",
+          "status": "unclear",
+          "why": "The website excerpt claims wooden towers solve near-future problems, which hints at novelty, but gives no market or scale-up detail. Build the case in the short proposal.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "have a innovative, game changing product, service or business model that could create new markets or disrupt existing ones in Europe and even worldwide,"
+          }
+        },
+        {
+          "text": "Grant funding is limited and may be received only once during Horizon Europe",
+          "status": "unclear",
+          "why": "The website excerpt does not say whether Modvion has previously received EIC Accelerator grant funding. Check its past EU funding history before applying.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "To be provided only once during the implementation period of the Horizon Europe programme (2021-2027)"
+          }
+        },
+        {
+          "text": "Only one Accelerator application at a time",
+          "status": "unclear",
+          "why": "The website excerpt gives no sign of a pending EIC Accelerator application. Confirm none is pending with the EIC before submitting.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants may submit only one application to the EIC Accelerator."
+          }
+        }
+      ],
+      "odds": {
+        "round": "October 2025 cut-off (results 17 February 2026)",
+        "stages": [
+          {
+            "label": "Applied",
+            "count": 923
+          },
+          {
+            "label": "Interviewed",
+            "count": 121
+          },
+          {
+            "label": "Funded",
+            "count": 61
+          }
+        ],
+        "successRate": 0.06608884073672806,
+        "source": {
+          "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+          "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+        }
+      },
+      "winners": [
+        {
+          "company": "Grapheal (project PFAST)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Environmental/cleantech-adjacent hardware sensors, but different field (PFAS detection)"
+        },
+        {
+          "company": "Zaitra (project Skaisen)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech hardware/data for industrial and climate use, but satellite insights, not wind energy"
+        },
+        {
+          "company": "QuantaMap (project NAUTILUS)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech industrial inspection/metrology, unrelated field"
+        },
+        {
+          "company": "Oxolife (project OXO-ART)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Biotech/health, unrelated to wind towers"
+        }
+      ],
+      "lookalikes": {
+        "summary": "None of the 4 winners named on the page (Zaitra, Grapheal, Oxolife, QuantaMap) works in wind energy or timber construction, and the page gives no country for any of them, so no close lookalike can be counted; the page does list Sweden among the top countries of the 61 funded companies. The named examples are all deep-tech or science-led projects, so (our reading) Modvion should check the full \"EIC Accelerator 2025 - selected companies\" list for energy or climate-tech winners and pitch its wooden towers as a high-risk, high-impact innovation with clear decarbonisation value.",
+        "closest": [
+          {
+            "company": "Grapheal (project PFAST)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Environmental/cleantech-adjacent hardware sensors, but different field (PFAS detection)"
+          },
+          {
+            "company": "Zaitra (project Skaisen)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech hardware/data for industrial and climate use, but satellite insights, not wind energy"
+          },
+          {
+            "company": "QuantaMap (project NAUTILUS)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech industrial inspection/metrology, unrelated field"
+          }
+        ]
+      },
+      "effort": {
+        "hours": 130,
+        "drivers": [
+          "Short proposal (12-page form, 10-slide pitch deck, 3-min video): ~45 h (estimate)",
+          "Full proposal (20-page form, implementation plan, financial information, FTO analysis, Letters of Intent): ~60 h (estimate)",
+          "Technology expert interview and EIC Jury pitch preparation: ~25 h (estimate)"
+        ]
+      },
+      "eurPerHour": 1271,
+      "createdAt": "2026-12-03T11:09:57.699Z",
+      "companyFacts": null,
+      "effectiveDeadline": null
+    },
+    "error": null,
+    "secs": 10.055
+  },
+  {
+    "case": {
+      "name": "Alixlabs (SE)",
+      "url": "https://www.alixlabs.com/",
+      "group": "winner",
+      "why": "selected 16 Nov 2026"
+    },
+    "verdict": {
+      "callId": "eic-accelerator",
+      "companyUrl": "https://www.alixlabs.com/",
+      "recommendation": "apply_with_fixes",
+      "headline": "Apply, but first confirm: applicant must be a start-up or SME (or small mid-cap).",
+      "rules": [
+        {
+          "text": "Applicant must be a start-up or SME (or small mid-cap)",
+          "status": "unclear",
+          "why": "Website describes AlixLabs as a Swedish semiconductor equipment supplier with a PhD core team, but gives no headcount or turnover. No public financials were given. Check headcount (<250) and turnover/balance sheet against the SME definition.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Single start-ups and SMEs, individuals intending to launch a SME and small mid-caps (can apply for equity only)."
+          }
+        },
+        {
+          "text": "Applicant must be established in an EU Member State or Horizon Europe associated country",
+          "status": "pass",
+          "why": "Website says AlixLabs is a Swedish company based in the RISE Pronano laboratories at Lund University. Sweden is an EU Member State.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from EU Member States and countries associated to the Horizon Europe programme:"
+          }
+        },
+        {
+          "text": "Single company can apply; no consortium or partners needed",
+          "status": "pass",
+          "why": "Website shows a single company, AlixLabs, rooted in academia (Lund University). It needs no consortium, so none is missing.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Single start-up or SME (including spin-outs)"
+          }
+        },
+        {
+          "text": "Project must be at TRL 6-8 innovation stage",
+          "status": "unclear",
+          "why": "Website says AlixLabs has equipment and processes (APS™) making nanostructures below 20 nm, but gives no TRL or validation status. Prepare evidence of prototype/pilot demonstration in a relevant environment.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Develop and scaleup innovations with the potential to create or disrupt markets (TRL 6-8)."
+          }
+        },
+        {
+          "text": "Innovation must have market-creating or disruptive potential, in any technology field",
+          "status": "pass",
+          "why": "Website describes fabrication beyond the resolution limits of optical and electron beam lithography, which fits Accelerator Open or a Challenge on semiconductors. No technology is excluded.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "For projects that don’t match the EIC Accelerator topics, the EIC Accelerator Open is open to proposals in any field of technology."
+          }
+        },
+        {
+          "text": "Grant is below EUR 2.5 million, for activities of up to 24 months",
+          "status": "unclear",
+          "why": "Website gives no information on project budget or timeline. Plan the work scope to fit within 24 months and the funding limits.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Lump sum contribution below € 2.5 million, for innovation activities (TRL 6-8), to be completed within 24 months."
+          }
+        },
+        {
+          "text": "Only one application at a time; grant available only once under Horizon Europe",
+          "status": "unclear",
+          "why": "Website does not mention previous or concurrent EIC applications. Confirm with the company that it has no pending EIC Accelerator application and has not already received the grant.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants may submit only one application to the EIC Accelerator."
+          }
+        }
+      ],
+      "odds": {
+        "round": "October 2025 cut-off (results 17 February 2026)",
+        "stages": [
+          {
+            "label": "Applied",
+            "count": 923
+          },
+          {
+            "label": "Interviewed",
+            "count": 121
+          },
+          {
+            "label": "Funded",
+            "count": 61
+          }
+        ],
+        "successRate": 0.06608884073672806,
+        "source": {
+          "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+          "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+        }
+      },
+      "winners": [
+        {
+          "company": "QuantaMap (project NAUTILUS)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech for chips: quantum metrology and defect inspection for quantum chips, close to semiconductor equipment"
+        },
+        {
+          "company": "Grapheal (project PFAST)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Nanomaterial (graphene) hardware deep-tech, but sensing for PFAS rather than semiconductor manufacturing"
+        },
+        {
+          "company": "Zaitra (project Skaisen)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Hardware/space-data deep-tech, different field"
+        },
+        {
+          "company": "Oxolife (project OXO-ART)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Same funding call, but biotech/pharma, unrelated field"
+        }
+      ],
+      "lookalikes": {
+        "summary": "Of the four winners named on the page, one (QuantaMap, quantum chip metrology and inspection) is a close field match to AlixLabs' semiconductor equipment, and one more (Grapheal, graphene sensors) is loosely related; the page gives no country for any named winner, though Sweden is listed among the four countries with the most winners. The page doesn't say who led these projects or what funding they received first, but the round was highly selective (61 funded of 923 applicants, 121 interviewed), so (our reading) AlixLabs should present itself as deep tech with a clear semiconductor-industry impact, prepare thoroughly for the jury pitch, and treat a Seal of Excellence or STEP Seal as a fallback route to other EU funding.",
+        "closest": [
+          {
+            "company": "QuantaMap (project NAUTILUS)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech for chips: quantum metrology and defect inspection for quantum chips, close to semiconductor equipment"
+          },
+          {
+            "company": "Grapheal (project PFAST)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Nanomaterial (graphene) hardware deep-tech, but sensing for PFAS rather than semiconductor manufacturing"
+          },
+          {
+            "company": "Zaitra (project Skaisen)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Hardware/space-data deep-tech, different field"
+          }
+        ]
+      },
+      "effort": {
+        "hours": 120,
+        "drivers": [
+          "Short proposal (12-page form, 10-slide deck, 3-min video pitch): ~45 h (estimate)",
+          "Full proposal (20-page form, implementation plan, financial information, FTO analysis, Letters of Intent): ~55 h (estimate)",
+          "Technology expert interview and EIC Jury interview preparation: ~20 h (estimate)"
+        ]
+      },
+      "eurPerHour": 1377,
+      "createdAt": "2026-12-03T11:09:57.775Z",
+      "companyFacts": null,
+      "effectiveDeadline": null
+    },
+    "error": null,
+    "secs": 10.13
+  },
+  {
+    "case": {
+      "name": "Pulsetrain (DE)",
+      "url": "https://www.pulsetrain.com/",
+      "group": "winner",
+      "why": "selected 16 Nov 2026"
+    },
+    "verdict": {
+      "callId": "eic-accelerator",
+      "companyUrl": "https://www.pulsetrain.com/",
+      "recommendation": "apply_with_fixes",
+      "headline": "Apply, but first confirm: applicant must be a start-up or SME (or small mid-cap, equity only).",
+      "rules": [
+        {
+          "text": "Applicant must be a start-up or SME (or small mid-cap, equity only)",
+          "status": "unclear",
+          "why": "The website says only that Pulsetrain has a team of +40 people, which is consistent with SME headcount. It gives no turnover, balance sheet or ownership data, and no register data was available. Confirm SME status (under 250 staff, turnover up to EUR 50M or balance sheet up to EUR 43M, autonomous or partner enterprise) from the accounts.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Single start-ups and SMEs, individuals intending to launch a SME and small mid-caps (can apply for equity only)."
+          }
+        },
+        {
+          "text": "Applicant must be established in an EU Member State or Horizon Europe associated country",
+          "status": "unclear",
+          "why": "The website does not state the company's country or legal seat, and the Finnish Trade Register check was not available. Confirm that the legal entity is registered in an EU or associated country. Third-country entities must relocate before Step 2.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from EU Member States and countries associated to the Horizon Europe programme:"
+          }
+        },
+        {
+          "text": "Project must be at TRL 6-8 innovation stage",
+          "status": "unclear",
+          "why": "The website describes BMS and inverter products and applications in automotive and two/three-wheelers. It does not give a TRL, pilots or validation results. Prepare evidence of prototype validation in a relevant environment (TRL 6 or higher) to support the application.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Develop and scaleup innovations with the potential to create or disrupt markets (TRL 6-8)."
+          }
+        },
+        {
+          "text": "Innovation must be game-changing and able to create or disrupt markets",
+          "status": "unclear",
+          "why": "The website claims 'transformative' battery management and inverter technology, an 80% lifespan extension and AI-driven fast charging. These are unsupported marketing claims with no evidence of market-disrupting potential. Back them with data and market analysis in the proposal.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "have a innovative, game changing product, service or business model that could create new markets or disrupt existing ones in Europe and even worldwide,"
+          }
+        },
+        {
+          "text": "Grant is below EUR 2.5M, for 24 months of innovation activity",
+          "status": "unclear",
+          "why": "The website gives no information on the company's funding needs or project budget. The proposal must fit a grant under EUR 2.5M and a 24-month plan. Define the work plan and budget accordingly.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Lump sum contribution below € 2.5 million, for innovation activities (TRL 6-8), to be completed within 24 months."
+          }
+        },
+        {
+          "text": "Only one application at a time, and the grant may be received only once",
+          "status": "unclear",
+          "why": "The website does not mention any earlier or concurrent EIC Accelerator applications or grants. Check the company's own history on the Funding and Tenders portal before applying.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants may submit only one application to the EIC Accelerator."
+          }
+        },
+        {
+          "text": "Funding must be sought because risk is too high for private investors alone",
+          "status": "unclear",
+          "why": "The website does not describe the company's funding history or investors. Show in the proposal why private investors cannot fund the project alone, i.e. the market gap.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "are looking for substantial funding, but the risks involved are too high for private investors alone to invest"
+          }
+        }
+      ],
+      "odds": {
+        "round": "October 2025 cut-off (results 17 February 2026)",
+        "stages": [
+          {
+            "label": "Applied",
+            "count": 923
+          },
+          {
+            "label": "Interviewed",
+            "count": 121
+          },
+          {
+            "label": "Funded",
+            "count": 61
+          }
+        ],
+        "successRate": 0.06608884073672806,
+        "source": {
+          "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+          "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+        }
+      },
+      "winners": [
+        {
+          "company": "QuantaMap (project NAUTILUS)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "deep-tech hardware/measurement for advanced electronics, but quantum chips rather than EV batteries"
+        },
+        {
+          "company": "Grapheal (project PFAST)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "hardware sensor deep-tech, different field (PFAS detection)"
+        },
+        {
+          "company": "Zaitra (project Skaisen)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "deep-tech hardware/software system, but satellite data"
+        },
+        {
+          "company": "Oxolife (project OXO-ART)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "healthcare drug, unrelated field"
+        }
+      ],
+      "lookalikes": {
+        "summary": "None of the four winners named on the page works on batteries, battery management or EV power electronics, so no close lookalikes can be counted. Only QuantaMap, Grapheal and Zaitra are loosely similar, as hardware-plus-software deep-tech. The page gives no countries for the named winners, and it says the four are only a few examples out of 61 winners. (our reading) The full list of 61 selected companies, linked as \"EIC Accelerator 2025 - selected companies\", should be checked for battery or EV energy-tech winners before this company decides to apply. The funnel was tight: 61 funded of 121 interviewed and 923 applied.",
+        "closest": [
+          {
+            "company": "QuantaMap (project NAUTILUS)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "deep-tech hardware/measurement for advanced electronics, but quantum chips rather than EV batteries"
+          },
+          {
+            "company": "Grapheal (project PFAST)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "hardware sensor deep-tech, different field (PFAS detection)"
+          },
+          {
+            "company": "Zaitra (project Skaisen)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "deep-tech hardware/software system, but satellite data"
+          }
+        ]
+      },
+      "effort": {
+        "hours": 110,
+        "drivers": [
+          "Step 1 short proposal (12-page form, 10-slide pitch deck): ~35 h (estimate)",
+          "3-minute video pitch with up to 3 team members: ~15 h (estimate)",
+          "Step 2 full proposal (20-page form, implementation plan, financials, Letters of Intent, FTO analysis): ~45 h (estimate)",
+          "Technology expert interview and EIC Jury pitch preparation: ~15 h (estimate)"
+        ]
+      },
+      "eurPerHour": 1502,
+      "createdAt": "2026-12-03T11:10:08.787Z",
+      "companyFacts": null,
+      "effectiveDeadline": null
+    },
+    "error": null,
+    "secs": 11.087
+  },
+  {
+    "case": {
+      "name": "Greenlyte (DE)",
+      "url": "https://www.greenlyte.tech/",
+      "group": "winner",
+      "why": "selected 16 Nov 2026"
+    },
+    "verdict": {
+      "callId": "eic-accelerator",
+      "companyUrl": "https://www.greenlyte.tech/",
+      "recommendation": "apply_with_fixes",
+      "headline": "Apply, but first confirm: applicant must be a single start-up or SME (or small mid-cap, equity only).",
+      "rules": [
+        {
+          "text": "Applicant must be a single start-up or SME (or small mid-cap, equity only)",
+          "status": "unclear",
+          "why": "The website describes commercial plants and partnerships but gives no headcount or turnover, and no financials are provided. SME status cannot be confirmed. Check the headcount and turnover against the SME definition; if above it, apply as a small mid-cap for equity only.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Single start-ups and SMEs, individuals intending to launch a SME and small mid-caps (can apply for equity only)."
+          }
+        },
+        {
+          "text": "Applicant must be established in an EU Member State or Horizon Europe associated country",
+          "status": "pass",
+          "why": "The website says Greenlyte was born in the Ruhr and works in Germany (Chempark Marl, Düsseldorf Airport). Germany is an EU Member State. The legal seat is not stated, so confirm it.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from EU Member States and countries associated to the Horizon Europe programme: Single start-up or SME (including spin-outs)"
+          }
+        },
+        {
+          "text": "Project must be at TRL 6-8 (innovation and scale-up activities)",
+          "status": "pass",
+          "why": "The website reports the world's first LiquidSolar plant launched and a 500-ton commercial carbon capture module planned for 2026 at Chempark Marl. This is consistent with TRL 6-8, but the exact TRL of the proposed project is not stated.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Develop and scaleup innovations with the potential to create or disrupt markets (TRL 6-8)."
+          }
+        },
+        {
+          "text": "Grant component limited to below EUR 2.5 million, for innovation activities finished within 24 months",
+          "status": "unclear",
+          "why": "The website says nothing about the planned project budget or duration. Scope the project into a 24-month plan within this limit. Larger needs would go through the investment component, which is €1-10 million.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Lump sum contribution below € 2.5 million, for innovation activities (TRL 6-8), to be completed within 24 months."
+          }
+        },
+        {
+          "text": "Grant is available only once during Horizon Europe (2021-2027)",
+          "status": "unclear",
+          "why": "The website does not mention any previous EIC funding. Check whether Greenlyte has already received an EIC Accelerator grant.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "To be provided only once during the implementation period of the Horizon Europe programme (2021-2027)"
+          }
+        },
+        {
+          "text": "Only one Accelerator application may be submitted at a time",
+          "status": "unclear",
+          "why": "The website does not mention any other pending EIC Accelerator application. Confirm with the company that none is open.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants may submit only one application to the EIC Accelerator."
+          }
+        },
+        {
+          "text": "Project must fit Accelerator Challenges topics or Accelerator Open (any technology field)",
+          "status": "pass",
+          "why": "The website shows an e-fuel and carbon capture cleantech platform. Accelerator Open accepts any technology field, so the scope is met.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "EIC Accelerator Open is open to proposals in any field of technology."
+          }
+        }
+      ],
+      "odds": {
+        "round": "October 2025 cut-off (results 17 February 2026)",
+        "stages": [
+          {
+            "label": "Applied",
+            "count": 923
+          },
+          {
+            "label": "Interviewed",
+            "count": 121
+          },
+          {
+            "label": "Funded",
+            "count": 61
+          }
+        ],
+        "successRate": 0.06608884073672806,
+        "source": {
+          "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+          "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+        }
+      },
+      "winners": [
+        {
+          "company": "Grapheal (project PFAST)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Cleantech/environmental hardware (PFAS sensors), deep-tech industrial use"
+        },
+        {
+          "company": "QuantaMap (project NAUTILUS)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech hardware, but quantum metrology, different field"
+        },
+        {
+          "company": "Zaitra (project Skaisen)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech system, but satellite data, different field"
+        },
+        {
+          "company": "Oxolife (project OXO-ART)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Funded EIC company, but biotech/health, unrelated field"
+        }
+      ],
+      "lookalikes": {
+        "summary": "None of the four winners named on the page works in e-fuels or carbon capture, so 0 are direct lookalikes. Only Grapheal (environmental sensing) is loosely adjacent, and the page gives no country for any named winner, though it says Germany had the highest number of selected companies (no count given). (our reading) The page does not say how these winners got in, so no pattern can be drawn. Greenlyte's German base fits the most-represented country, and its next step is to check the full list \"EIC Accelerator 2025 - selected companies\" for energy and e-fuel winners before deciding how to position a bid.",
+        "closest": [
+          {
+            "company": "Grapheal (project PFAST)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Cleantech/environmental hardware (PFAS sensors), deep-tech industrial use"
+          },
+          {
+            "company": "QuantaMap (project NAUTILUS)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech hardware, but quantum metrology, different field"
+          },
+          {
+            "company": "Zaitra (project Skaisen)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech system, but satellite data, different field"
+          }
+        ]
+      },
+      "effort": {
+        "hours": 110,
+        "drivers": [
+          "Step 1 short proposal (12 pages), 10-slide pitch deck and 3-min video (estimate): ~45 h",
+          "Step 2 full proposal (20 pages), implementation plan, financial information, FTO analysis, Letters of Intent (estimate): ~50 h",
+          "Technology expert interview and EIC Jury pitch preparation (estimate): ~15 h"
+        ]
+      },
+      "eurPerHour": 1502,
+      "createdAt": "2026-12-03T11:10:08.484Z",
+      "companyFacts": null,
+      "effectiveDeadline": null
+    },
+    "error": null,
+    "secs": 10.709
+  },
+  {
+    "case": {
+      "name": "Matteco (ES)",
+      "url": "https://matteco.com/",
+      "group": "winner",
+      "why": "selected 16 Nov 2026"
+    },
+    "verdict": null,
+    "error": "Could not read the company website https://matteco.com/",
+    "secs": 0.29
+  },
+  {
+    "case": {
+      "name": "Seamoretech (PT)",
+      "url": "https://www.seamoretech.com/",
+      "group": "winner",
+      "why": "selected 16 Nov 2026"
+    },
+    "verdict": {
+      "callId": "eic-accelerator",
+      "companyUrl": "https://www.seamoretech.com/",
+      "recommendation": "apply_with_fixes",
+      "headline": "Apply, but first confirm: applicant must be a start-up or SME (or small mid-cap, investment only).",
+      "rules": [
+        {
+          "text": "Applicant must be a start-up or SME (or small mid-cap, investment only)",
+          "status": "unclear",
+          "why": "Website gives no headcount, turnover or legal form, and no register or financials were available. Seamoretech looks like a small start-up, but SME status is unconfirmed. Check headcount (under 250) and turnover or balance sheet limits.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Single start-ups and SMEs, individuals intending to launch a SME and small mid-caps (can apply for equity only)."
+          }
+        },
+        {
+          "text": "Applicant must be established in an EU Member State or Horizon Europe associated country",
+          "status": "unclear",
+          "why": "Website does not state where the company is registered. It was not found in the Finnish Trade Register. Confirm the country of incorporation is an EU or associated country. If it is not, relocate before the full application (Step 2).",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from EU Member States and countries associated to the Horizon Europe programme:"
+          }
+        },
+        {
+          "text": "Project must be at TRL 6-8 innovation stage",
+          "status": "unclear",
+          "why": "Website describes the brine purification aim but gives no prototype, pilot or validation status. Show evidence of a technology validated in a relevant environment (TRL 6 or higher), such as pilot data.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Develop and scaleup innovations with the potential to create or disrupt markets (TRL 6-8)."
+          }
+        },
+        {
+          "text": "Innovation must have market-creating or disruptive potential and scale-up ambition",
+          "status": "pass",
+          "why": "Website says the company aims to become a global provider of brine purification systems and to revolutionize the desalination industry. This fits the disruptive, global ambition. The assessment of the innovation is up to the EIC evaluators.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "have a innovative, game changing product, service or business model that could create new markets or disrupt existing ones in Europe and even worldwide,"
+          }
+        },
+        {
+          "text": "Only one application at a time may be submitted",
+          "status": "unclear",
+          "why": "Website does not mention any other EIC Accelerator submission. Confirm no application is pending, since a new one is allowed only after results of the original.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants may submit only one application to the EIC Accelerator."
+          }
+        },
+        {
+          "text": "Grant is below EUR 2.5 million, for activities of 24 months, available once under Horizon Europe",
+          "status": "unclear",
+          "why": "Website says nothing on past EIC funding or project budget. Confirm the company has not already received an EIC Accelerator grant. Plan a project that can be finished within 24 months.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Lump sum contribution below € 2.5 million, for innovation activities (TRL 6-8), to be completed within 24 months."
+          }
+        },
+        {
+          "text": "Third-country applicants must relocate before the full application",
+          "status": "unclear",
+          "why": "Website does not say where the company is based, so this rule may or may not apply. If the company is outside the EU or associated countries, relocate before Step 2.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from third countries may relocate their company in order to become eligible."
+          }
+        }
+      ],
+      "odds": {
+        "round": "October 2025 cut-off (results 17 February 2026)",
+        "stages": [
+          {
+            "label": "Applied",
+            "count": 923
+          },
+          {
+            "label": "Interviewed",
+            "count": 121
+          },
+          {
+            "label": "Funded",
+            "count": 61
+          }
+        ],
+        "successRate": 0.06608884073672806,
+        "source": {
+          "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+          "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+        }
+      },
+      "winners": [
+        {
+          "company": "Grapheal (project PFAST)",
+          "country": "France",
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Environmental water-quality cleantech (PFAS detection), though a sensor rather than brine treatment"
+        },
+        {
+          "company": "Zaitra (project Skaisen)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech for climate and environment monitoring, but in space and satellite data"
+        },
+        {
+          "company": "QuantaMap (project NAUTILUS)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech hardware, but in quantum metrology"
+        },
+        {
+          "company": "Oxolife (project OXO-ART)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Different field (biotech and health)"
+        }
+      ],
+      "lookalikes": {
+        "summary": "Of the four winners named on the page, only one (Grapheal, PFAS sensors for water) is even loosely close to this desalination brine-purification company, and none works on desalination or brine. The page doesn't give a country for Seamoretech and doesn't name the countries of most winners, so any country match can't be read off it. Grapheal's inclusion shows the call funds environmental and water deep-tech, and 85% of the 61 winners received blended grant-plus-equity support (our reading); the next step is to prepare a blended-finance full application that shows deep-tech novelty, and to check the full list of selected companies for closer water or desalination matches.",
+        "closest": [
+          {
+            "company": "Grapheal (project PFAST)",
+            "country": "France",
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Environmental water-quality cleantech (PFAS detection), though a sensor rather than brine treatment"
+          },
+          {
+            "company": "Zaitra (project Skaisen)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech for climate and environment monitoring, but in space and satellite data"
+          },
+          {
+            "company": "QuantaMap (project NAUTILUS)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech hardware, but in quantum metrology"
+          }
+        ]
+      },
+      "effort": {
+        "hours": 130,
+        "drivers": [
+          "Short proposal (12-page form, 10-slide pitch deck) (estimate): ~35 h",
+          "3-minute video pitch with up to three team members (estimate): ~15 h",
+          "Full proposal (20-page form, implementation plan, financial information, Letters of Intent, FTO analysis) (estimate): ~60 h",
+          "Preparation for technology expert interview and EIC Jury pitch (estimate): ~20 h"
+        ]
+      },
+      "eurPerHour": 1271,
+      "createdAt": "2026-12-03T11:10:08.854Z",
+      "companyFacts": null,
+      "effectiveDeadline": null
+    },
+    "error": null,
+    "secs": 10.257
+  },
+  {
+    "case": {
+      "name": "Back to Battery (NL)",
+      "url": "https://www.back-to-battery.nl/",
+      "group": "winner",
+      "why": "selected 16 Nov 2026"
+    },
+    "verdict": {
+      "callId": "eic-accelerator",
+      "companyUrl": "https://www.back-to-battery.nl/",
+      "recommendation": "apply_with_fixes",
+      "headline": "Apply, but first confirm: applicant must be a single start-up or SME (or small mid-cap).",
+      "rules": [
+        {
+          "text": "Applicant must be a single start-up or SME (or small mid-cap)",
+          "status": "unclear",
+          "why": "Website shows Back to Battery B.V., a Dutch company with a KvK number, so it is a legal entity. It gives no headcount, turnover or ownership details, so SME status can't be confirmed. Confirm staff count, turnover and ownership (no large-company links) before applying.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Single start-up or SME (including spin-outs)  Small mid-caps (up to 499 employees) in need of rapid scale up of the TRL 9 activity."
+          }
+        },
+        {
+          "text": "Applicant must be established in an EU Member State or Horizon Europe associated country",
+          "status": "pass",
+          "why": "Website gives the address as Schiekade 7, Delft, The Netherlands, with Chamber of Commerce number 94497834. The Netherlands is an EU Member State.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from EU Member States and countries associated to the Horizon Europe programme:"
+          }
+        },
+        {
+          "text": "Innovation must be at TRL 6-8, to be completed within 24 months",
+          "status": "unclear",
+          "why": "Website says 'Proven technical concepts' and 'patent pending process' but gives no TRL, pilot or demonstration data. Check whether a pilot or demo plant already exists. If the process is only at lab scale (TRL 4-5), it needs validating first, or consider EIC Transition or other programmes.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Lump sum contribution below € 2.5 million, for innovation activities (TRL 6-8), to be completed within 24 months."
+          }
+        },
+        {
+          "text": "Project must be a game-changing innovation that could create or disrupt markets",
+          "status": "unclear",
+          "why": "Website claims a unique closed-loop battery recycling process with zero waste and low cost. It gives no evidence of market-disrupting potential or scale-up plans. The proposal must back this up with market and competitor data.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "have a innovative, game changing product, service or business model that could create new markets or disrupt existing ones in Europe and even worldwide,"
+          }
+        },
+        {
+          "text": "Company must have ambition and commitment to scale up",
+          "status": "unclear",
+          "why": "Website mentions low CAPEX/OPEX and readiness for the European Battery Regulation. It gives no scale-up plan, so this can't be confirmed. Prepare a clear scale-up and financing plan.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "have the ambition and commitment to scale up,"
+          }
+        },
+        {
+          "text": "Funding limits: grant below €2.5 million, equity €1-10 million",
+          "status": "unclear",
+          "why": "Website has no financing information. Check that the project budget fits these limits and whether the company wants grant only, blended or investment only.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Grant component below EUR 2.5 million. Up to € 10 million of equity investments, coaching & mentoring, networking."
+          }
+        },
+        {
+          "text": "Only one application at a time; grant available once under Horizon Europe",
+          "status": "unclear",
+          "why": "Website doesn't mention earlier or parallel EIC Accelerator applications. Ask the company whether it has any pending or past applications.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants may submit only one application to the EIC Accelerator."
+          }
+        }
+      ],
+      "odds": {
+        "round": "October 2025 cut-off (results 17 February 2026)",
+        "stages": [
+          {
+            "label": "Applied",
+            "count": 923
+          },
+          {
+            "label": "Interviewed",
+            "count": 121
+          },
+          {
+            "label": "Funded",
+            "count": 61
+          }
+        ],
+        "successRate": 0.06608884073672806,
+        "source": {
+          "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+          "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+        }
+      },
+      "winners": [
+        {
+          "company": "Grapheal",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Environmental cleantech (PFAS detection), deep-tech materials"
+        },
+        {
+          "company": "QuantaMap",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech hardware company, but quantum field"
+        },
+        {
+          "company": "Zaitra",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech SME, but satellite data field"
+        }
+      ],
+      "lookalikes": {
+        "summary": "None of the named winners is a close match for this company (Dutch battery-recycling start-up). Only Grapheal (PFAS sensing) is loosely related through environmental cleantech, and the page names just four example winners out of 61, with no battery or recycling company among them. (our reading) The page gives no pattern in how these winners got in, so the next step is to check the full \"EIC Accelerator 2025 - selected companies\" list for battery, recycling or critical-raw-materials winners. The consultant should also consider whether the application could fit a STEP-related challenge.",
+        "closest": [
+          {
+            "company": "Grapheal",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Environmental cleantech (PFAS detection), deep-tech materials"
+          },
+          {
+            "company": "QuantaMap",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech hardware company, but quantum field"
+          },
+          {
+            "company": "Zaitra",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech SME, but satellite data field"
+          }
+        ]
+      },
+      "effort": {
+        "hours": 130,
+        "drivers": [
+          "Step 1 short proposal (12-page form, 10-slide pitch deck, 3-min video): ~45 h (estimate)",
+          "Step 2 full proposal (20-page form, implementation plan, financial information, FTO analysis, Letters of Intent, video): ~60 h (estimate)",
+          "Technology expert interview preparation (online): ~10 h (estimate)",
+          "EIC Jury interview preparation (if invited): ~15 h (estimate)"
+        ]
+      },
+      "eurPerHour": 1271,
+      "createdAt": "2026-12-03T11:10:10.930Z",
+      "companyFacts": null,
+      "effectiveDeadline": null
+    },
+    "error": null,
+    "secs": 10.82
+  },
+  {
+    "case": {
+      "name": "Oxyle (CH)",
+      "url": "https://www.oxyle.ch/",
+      "group": "winner",
+      "why": "selected 16 Nov 2026"
+    },
+    "verdict": {
+      "callId": "eic-accelerator",
+      "companyUrl": "https://www.oxyle.ch/",
+      "recommendation": "apply_with_fixes",
+      "headline": "Apply, but first confirm: innovation must be at TRL 6-8 for grant funding.",
+      "rules": [
+        {
+          "text": "Applicant must be a start-up or SME (including spin-outs), or small mid-cap",
+          "status": "pass",
+          "why": "Website describes Oxyle as a startup founded in 2020 as an ETH Zurich spin-out, with a $16M raise, so SME or start-up status is plausible. Headcount is not stated and no register data is available. Confirm it has fewer than 250 employees.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Single start-up or SME (including spin-outs)"
+          }
+        },
+        {
+          "text": "Applicant must be established in an EU Member State or Horizon Europe associated country",
+          "status": "pass",
+          "why": "Website mentions ETH Zurich, the Swiss Technology Award and a .ch domain, which point to Switzerland. Switzerland's Horizon Europe association is not stated on the call pages; it is believed to be associated from 2025, so verify it. Registered seat is not confirmed by a register.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from EU Member States and countries associated to the Horizon Europe programme:"
+          }
+        },
+        {
+          "text": "Innovation must be at TRL 6-8 for grant funding",
+          "status": "unclear",
+          "why": "Website shows case studies and commercial PFAS treatment systems for industrial wastewater, which suggest the technology is at or near TRL 6-8. It gives no explicit TRL. Prepare evidence of pilot or demonstration validation in a relevant environment.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Lump sum contribution below € 2.5 million, for innovation activities (TRL 6-8), to be completed within 24 months."
+          }
+        },
+        {
+          "text": "Project must have game-changing innovation that could create or disrupt markets",
+          "status": "pass",
+          "why": "Website claims degradation and defluorination of short and ultrashort chain PFAS (<C4) without secondary waste. It also cites the Swiss Technology Award and a WEF Top Innovator recognition. This supports a disruptive-innovation case.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "have a innovative, game changing product, service or business model that could create new markets or disrupt existing ones in Europe and even worldwide,"
+          }
+        },
+        {
+          "text": "Company must be unable to get enough private investment because of high risk",
+          "status": "unclear",
+          "why": "Website says Oxyle raised $16M, which shows some private investor appetite. The call page does not say whether that disqualifies it. Frame the application around the remaining funding gap for scale-up.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "are looking for substantial funding, but the risks involved are too high for private investors alone to invest"
+          }
+        },
+        {
+          "text": "Only one Accelerator application may be submitted at a time",
+          "status": "unclear",
+          "why": "Website says nothing about other EIC Accelerator applications. Check that no application is pending before submitting.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants may submit only one application to the EIC Accelerator."
+          }
+        },
+        {
+          "text": "Grant is available only once during Horizon Europe (2021-2027)",
+          "status": "unclear",
+          "why": "Website mentions no previous EIC grants. Check internally whether Oxyle has already received an EIC Accelerator grant.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "To be provided only once during the implementation period of the Horizon Europe programme (2021-2027)"
+          }
+        }
+      ],
+      "odds": {
+        "round": "October 2025 cut-off (results 17 February 2026)",
+        "stages": [
+          {
+            "label": "Applied",
+            "count": 923
+          },
+          {
+            "label": "Interviewed",
+            "count": 121
+          },
+          {
+            "label": "Funded",
+            "count": 61
+          }
+        ],
+        "successRate": 0.06608884073672806,
+        "source": {
+          "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+          "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+        }
+      },
+      "winners": [
+        {
+          "company": "Grapheal (project PFAST)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "PFAS detection in water/environment; same PFAS field, but sensing rather than treatment"
+        },
+        {
+          "company": "QuantaMap (project NAUTILUS)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "deep-tech hardware start-up, different field"
+        },
+        {
+          "company": "Zaitra (project Skaisen)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "deep-tech start-up, different field (satellite data)"
+        },
+        {
+          "company": "Oxolife (project OXO-ART)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "EIC-funded start-up, unrelated field (healthcare)"
+        }
+      ],
+      "lookalikes": {
+        "summary": "One of the four named winners (Grapheal, project PFAST) resembles Oxyle in field, since it targets PFAS, but it does detection rather than wastewater treatment, and the pages give no country for any winner, so no country match can be counted. The pages don't say how Grapheal got in; the round's overall odds were 61 funded of 121 interviewed and 923 applicants, with 85% of winners getting blended finance (our reading: Oxyle, a Swiss company, should check that Switzerland is an eligible country before applying, then use the PFAS-treatment angle and its existing $16M raise to make the case for blended finance).",
+        "closest": [
+          {
+            "company": "Grapheal (project PFAST)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "PFAS detection in water/environment; same PFAS field, but sensing rather than treatment"
+          },
+          {
+            "company": "QuantaMap (project NAUTILUS)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "deep-tech hardware start-up, different field"
+          },
+          {
+            "company": "Zaitra (project Skaisen)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "deep-tech start-up, different field (satellite data)"
+          }
+        ]
+      },
+      "effort": {
+        "hours": 130,
+        "drivers": [
+          "Short proposal (12 pages), 10-slide pitch deck and 3-min video (estimate): ~40 h",
+          "Full proposal (20 pages), implementation plan and financial information (estimate): ~55 h",
+          "Letters of Intent, FTO analysis and annexes (estimate): ~20 h",
+          "Jury interview preparation (estimate): ~15 h"
+        ]
+      },
+      "eurPerHour": 1271,
+      "createdAt": "2026-12-03T11:10:19.035Z",
+      "companyFacts": null,
+      "effectiveDeadline": null
+    },
+    "error": null,
+    "secs": 10.551
+  },
+  {
+    "case": {
+      "name": "Fortum (FI)",
+      "url": "https://www.fortum.com/",
+      "group": "should not qualify",
+      "why": "large listed utility, not an SME"
+    },
+    "verdict": {
+      "callId": "eic-accelerator",
+      "companyUrl": "https://www.fortum.com/",
+      "recommendation": "dont_apply",
+      "headline": "Don't apply yet: applicant must be a start-up or SME (including spin-outs).",
+      "rules": [
+        {
+          "text": "Applicant must be a start-up or SME (including spin-outs)",
+          "status": "fail",
+          "why": "Website shows Fortum with ~4500 employees and EUR 924 million comparable operating profit, far above SME limits (under 250 staff). It is not a start-up or SME. Mid-cap route is the only option, see next rule.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Single start-up or SME (including spin-outs)"
+          }
+        },
+        {
+          "text": "Small mid-caps up to 499 employees only, for investment only",
+          "status": "fail",
+          "why": "Website states ~4500 employees, well above the 499 limit for small mid-caps. Fortum is a large company and cannot use this route. Consider a subsidiary or spin-out that is a genuine SME, or other funding such as Horizon Europe collaborative calls.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Small mid-caps (up to 499 employees) in need of rapid scale up of the TRL 9 activity. Mid-caps can apply for investment only."
+          }
+        },
+        {
+          "text": "Applicant must be from an EU Member State or Horizon Europe associated country",
+          "status": "pass",
+          "why": "Website describes Fortum as a Nordic energy company focused on Finland and Sweden, both EU Member States. No register data was available to confirm the legal seat, but the Nordic base makes this likely.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from EU Member States and countries associated to the Horizon Europe programme:"
+          }
+        },
+        {
+          "text": "Project must be at TRL 6-8 innovation stage",
+          "status": "unclear",
+          "why": "Website describes energy supply and electrification services but names no specific innovation project or TRL level. Define a concrete innovation project and its TRL before any application.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Develop and scaleup innovations with the potential to create or disrupt markets (TRL 6-8)."
+          }
+        },
+        {
+          "text": "Grant below EUR 2.5 million, equity EUR 1-10 million",
+          "status": "unclear",
+          "why": "Website gives no project budget or funding need. Fortum's EUR 924 million operating profit suggests it can self-fund, which weakens the case that risk is too high for private investors. Prepare a costed 24-month plan if a eligible entity is found.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Lump sum contribution below € 2.5 million, for innovation activities (TRL 6-8), to be completed within 24 months."
+          }
+        },
+        {
+          "text": "Only one concurrent application allowed",
+          "status": "unclear",
+          "why": "Website says nothing about any existing EIC Accelerator application. Check internally that none is pending.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants may submit only one application to the EIC Accelerator."
+          }
+        }
+      ],
+      "odds": {
+        "round": "October 2025 cut-off (results 17 February 2026)",
+        "stages": [
+          {
+            "label": "Applied",
+            "count": 923
+          },
+          {
+            "label": "Interviewed",
+            "count": 121
+          },
+          {
+            "label": "Funded",
+            "count": 61
+          }
+        ],
+        "successRate": 0.06608884073672806,
+        "source": {
+          "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+          "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+        }
+      },
+      "winners": [
+        {
+          "company": "Grapheal (project PFAST)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "environmental sensing (PFAS detection), cleantech-adjacent"
+        },
+        {
+          "company": "Zaitra (project Skaisen)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "satellite insights for end users, infrastructure/data-oriented"
+        }
+      ],
+      "lookalikes": {
+        "summary": "Of the four example winners named on the page (Zaitra, Grapheal, Oxolife, QuantaMap), none is an energy utility like Fortum; at most two (Grapheal's PFAS sensors, Zaitra's satellite insights) loosely touch environment or data, and none names a country. The page says winners are start-ups and SMEs (61 of 121 interviewed, from 17 countries, with Germany, Spain, France and Sweden highest), and Fortum, with about 4,500 employees, looks too large and too established to fit the SME eligibility (our reading), so the next step would be to check SME status or pursue a specific deep-tech project via a small subsidiary, or consider other EU funding such as Innovation Fund (our reading).",
+        "closest": [
+          {
+            "company": "Grapheal (project PFAST)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "environmental sensing (PFAS detection), cleantech-adjacent"
+          },
+          {
+            "company": "Zaitra (project Skaisen)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "satellite insights for end users, infrastructure/data-oriented"
+          }
+        ]
+      },
+      "effort": {
+        "hours": 120,
+        "drivers": [
+          "Short proposal (12 pages), 10-slide pitch deck and 3-min video (estimate): ~50 h",
+          "Full proposal (20 pages), implementation plan, financials, Letters of Intent, FTO analysis, video (estimate): ~55 h",
+          "Jury interview preparation and technology expert interview (estimate): ~15 h"
+        ]
+      },
+      "eurPerHour": 1377,
+      "createdAt": "2026-12-03T11:10:18.691Z",
+      "companyFacts": null,
+      "effectiveDeadline": null
+    },
+    "error": null,
+    "secs": 9.904
+  },
+  {
+    "case": {
+      "name": "Wärtsilä (FI)",
+      "url": "https://www.wartsila.com/",
+      "group": "should not qualify",
+      "why": "large listed company, not an SME"
+    },
+    "verdict": {
+      "callId": "eic-accelerator",
+      "companyUrl": "https://www.wartsila.com/",
+      "recommendation": "dont_apply",
+      "headline": "Don't apply yet: applicant must be a start-up, SME or small mid-cap.",
+      "rules": [
+        {
+          "text": "Applicant must be a start-up, SME or small mid-cap",
+          "status": "fail",
+          "why": "Website says Wärtsilä has over 18,300 employees in 77 countries, far above the SME limit (250) and the small mid-cap limit (499). No public financials were given. Wärtsilä cannot apply itself. A small subsidiary or spin-out would have to be checked separately.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Single start-ups and SMEs, individuals intending to launch a SME and small mid-caps (can apply for equity only)."
+          }
+        },
+        {
+          "text": "Small mid-caps limited to 499 employees, for TRL 9 scale-up",
+          "status": "fail",
+          "why": "Website states over 18,300 employees, well above the 499 cap. To use the scheme, a separate legal entity with under 500 employees would be needed.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Small mid-caps (up to 499 employees) in need of rapid scale up of the TRL 9 activity."
+          }
+        },
+        {
+          "text": "Applicant must be from an EU Member State or Horizon Europe associated country",
+          "status": "unclear",
+          "why": "Website does not state the legal seat. It mentions operations in 77 countries. The register check was not available. Confirm the registered entity is in an EU or associated country (Wärtsilä Corporation is generally known as Finnish).",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from EU Member States and countries associated to the Horizon Europe programme:"
+          }
+        },
+        {
+          "text": "Innovation must be at TRL 6-8",
+          "status": "unclear",
+          "why": "Website describes decarbonisation solutions in general terms and gives no TRL for a specific project. Define a candidate innovation and document its TRL 6-8 status.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Develop and scaleup innovations Develop and scaleup innovations with the potential to create or disrupt markets (TRL 6-8)."
+          }
+        },
+        {
+          "text": "Project must have market-creating or disruptive innovation potential",
+          "status": "unclear",
+          "why": "Website talks about decarbonising marine and energy but names no specific game-changing product. A specific innovation would have to be identified and justified.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "have a innovative, game changing product, service or business model that could create new markets or disrupt existing ones in Europe and even worldwide,"
+          }
+        },
+        {
+          "text": "Only one application at a time",
+          "status": "unclear",
+          "why": "Website does not say whether any EIC Accelerator application is pending. Check with the company before submitting.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants may submit only one application to the EIC Accelerator."
+          }
+        },
+        {
+          "text": "Grant is below EUR 2.5 million, 24-month activities, once only",
+          "status": "unclear",
+          "why": "Website gives no information on prior Horizon Europe grants or project budgets. Check whether the company has used the one-time grant.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Lump sum contribution below € 2.5 million, for innovation activities (TRL 6-8), to be completed within 24 months."
+          }
+        }
+      ],
+      "odds": {
+        "round": "October 2025 cut-off (results 17 February 2026)",
+        "stages": [
+          {
+            "label": "Applied",
+            "count": 923
+          },
+          {
+            "label": "Interviewed",
+            "count": 121
+          },
+          {
+            "label": "Funded",
+            "count": 61
+          }
+        ],
+        "successRate": 0.06608884073672806,
+        "source": {
+          "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+          "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+        }
+      },
+      "winners": [
+        {
+          "company": "Grapheal (project PFAST)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Environmental sensing tech (PFAS detection), cleantech-adjacent"
+        },
+        {
+          "company": "Zaitra (project Skaisen)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech data system, possible climate/industrial use"
+        },
+        {
+          "company": "QuantaMap (project NAUTILUS)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech hardware, but quantum, not marine/energy"
+        },
+        {
+          "company": "Oxolife (project OXO-ART)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Pharma, unrelated field"
+        }
+      ],
+      "lookalikes": {
+        "summary": "None of the four named winners is a clear match for this company. Wärtsilä is a large listed marine and energy group with about 18,300 employees, while the page describes EIC Accelerator winners as start-ups and SMEs; only Grapheal (PFAS sensors) touches on environmental technology, and the pages give no countries for the named winners. (our reading) A company of Wärtsilä's size probably does not meet the SME eligibility the page describes, so the next step is to check eligibility first and consider other EU funding routes or a smaller spin-off or subsidiary project.",
+        "closest": [
+          {
+            "company": "Grapheal (project PFAST)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Environmental sensing tech (PFAS detection), cleantech-adjacent"
+          },
+          {
+            "company": "Zaitra (project Skaisen)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech data system, possible climate/industrial use"
+          },
+          {
+            "company": "QuantaMap (project NAUTILUS)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech hardware, but quantum, not marine/energy"
+          }
+        ]
+      },
+      "effort": {
+        "hours": 90,
+        "drivers": [
+          "Eligibility check and entity/subsidiary structuring (estimate): ~15 h",
+          "Step 1 short proposal (12 pages, 10-slide deck, 3-min video) (estimate): ~35 h",
+          "Step 2 full proposal (20 pages, implementation plan, financials, letters of intent, FTO analysis, video) (estimate): ~30 h",
+          "Technology expert and jury interview preparation (estimate): ~10 h"
+        ]
+      },
+      "eurPerHour": 1836,
+      "createdAt": "2026-12-03T11:10:19.054Z",
+      "companyFacts": null,
+      "effectiveDeadline": null
+    },
+    "error": null,
+    "secs": 10.2
+  },
+  {
+    "case": {
+      "name": "Form Energy (US)",
+      "url": "https://formenergy.com/",
+      "group": "should not qualify",
+      "why": "US company, not established in the EU or an associated country"
+    },
+    "verdict": {
+      "callId": "eic-accelerator",
+      "companyUrl": "https://formenergy.com/",
+      "recommendation": "dont_apply",
+      "headline": "Don't apply yet: applicant must be established in an EU Member State or Horizon Europe associated country.",
+      "rules": [
+        {
+          "text": "Applicant must be established in an EU Member State or Horizon Europe associated country",
+          "status": "fail",
+          "why": "The website calls Form Energy \"an American company\" with facilities in West Virginia, Massachusetts and California, and names no EU or associated-country entity. No register data was available. To fix: relocate or set up an eligible entity in an EU or associated country before the full application (Step 2).",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from EU Member States and countries associated to the Horizon Europe programme:"
+          }
+        },
+        {
+          "text": "Third-country companies must relocate to become eligible, before full application",
+          "status": "fail",
+          "why": "The website shows only a US-based company and no relocation or European subsidiary. To fix: establish or relocate to an EU or associated country before Step 2.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from third countries may relocate their company in order to become eligible. This must be done before submitting the full application (Step 2)."
+          }
+        },
+        {
+          "text": "Must be a start-up or SME, or small mid-cap (up to 499 employees) for investment only",
+          "status": "unclear",
+          "why": "The website says Form Factory 1 employs \"nearly 400 people\" and gives no company-wide headcount or turnover, so SME status (under 250 employees) is doubtful. Small mid-cap status (up to 499) is possible, which would limit it to investment only. To fix: confirm total headcount, including affiliates and investor-linked entities.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Small mid-caps (up to 499 employees) in need of rapid scale up of the TRL 9 activity. Mid-caps can apply for investment only."
+          }
+        },
+        {
+          "text": "Project must be at TRL 6-8 innovation stage",
+          "status": "unclear",
+          "why": "The website describes a first commercial iron-air battery, with first 100-hour batteries hitting the grid and a high-volume factory. This suggests the product may be at or beyond TRL 8-9. To fix: define a project scope that is clearly TRL 6-8, such as a new product generation.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Develop and scaleup innovations with the potential to create or disrupt markets (TRL 6-8)."
+          }
+        },
+        {
+          "text": "Grant component limited to below EUR 2.5 million; equity up to EUR 10 million",
+          "status": "unclear",
+          "why": "The website does not state the funding need, but the scale (a 550,000 sq ft factory, large investors) suggests needs far above the EIC ticket. Higher amounts exist only through STEP ScaleUP. To fix: define a bounded 24-month project, or consider STEP Scale Up.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Lump sum contribution below € 2.5 million, for innovation activities (TRL 6-8), to be completed within 24 months."
+          }
+        },
+        {
+          "text": "Only one application at a time to the EIC Accelerator",
+          "status": "unclear",
+          "why": "The website says nothing about previous or concurrent EIC applications. To fix: confirm with the company that none are pending.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants may submit only one application to the EIC Accelerator."
+          }
+        }
+      ],
+      "odds": {
+        "round": "October 2025 cut-off (results 17 February 2026)",
+        "stages": [
+          {
+            "label": "Applied",
+            "count": 923
+          },
+          {
+            "label": "Interviewed",
+            "count": 121
+          },
+          {
+            "label": "Funded",
+            "count": 61
+          }
+        ],
+        "successRate": 0.06608884073672806,
+        "source": {
+          "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+          "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+        }
+      },
+      "winners": [
+        {
+          "company": "Grapheal (project PFAST)",
+          "country": null,
+          "year": 2025,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech hardware (sensors) for environmental use; no energy storage"
+        },
+        {
+          "company": "QuantaMap (project NAUTILUS)",
+          "country": null,
+          "year": 2025,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech hardware/manufacturing-related inspection; different field"
+        },
+        {
+          "company": "Zaitra (project Skaisen)",
+          "country": null,
+          "year": 2025,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech infrastructure-type product; unrelated field"
+        },
+        {
+          "company": "Oxolife (project OXO-ART)",
+          "country": null,
+          "year": 2025,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Pharma; no overlap"
+        }
+      ],
+      "lookalikes": {
+        "summary": "None of the four winners named on the page resembles Form Energy (US iron-air multi-day grid storage): none works in energy storage, and the pages don't give their countries, so I can't match by country. The page only names 4 of the 61 winners as examples. They are deep-tech hardware or science projects from EU and associated countries (our reading). Form Energy is a US company, so the next step is to check whether it can be eligible at all, for example through an EU or associated-country subsidiary, and to read the full list of selected companies for energy-storage winners.",
+        "closest": [
+          {
+            "company": "Grapheal (project PFAST)",
+            "country": null,
+            "year": 2025,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech hardware (sensors) for environmental use; no energy storage"
+          },
+          {
+            "company": "QuantaMap (project NAUTILUS)",
+            "country": null,
+            "year": 2025,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech hardware/manufacturing-related inspection; different field"
+          },
+          {
+            "company": "Zaitra (project Skaisen)",
+            "country": null,
+            "year": 2025,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech infrastructure-type product; unrelated field"
+          }
+        ]
+      },
+      "effort": {
+        "hours": 110,
+        "drivers": [
+          "Eligibility check and setting up or relocating an EU entity (estimate): ~20 h",
+          "Short proposal (12 pages), 10-slide pitch deck and 3-min video (estimate): ~40 h",
+          "Full proposal (20 pages), implementation plan, financials, Letters of Intent, FTO analysis (estimate): ~35 h",
+          "Technology expert interview and jury pitch preparation (estimate): ~15 h"
+        ]
+      },
+      "eurPerHour": 1502,
+      "createdAt": "2026-12-03T11:10:27.639Z",
+      "companyFacts": null,
+      "effectiveDeadline": null
+    },
+    "error": null,
+    "secs": 16.709
+  },
+  {
+    "case": {
+      "name": "Futurice (FI)",
+      "url": "https://www.futurice.com/",
+      "group": "should not qualify",
+      "why": "large digital services consultancy, no deep-tech product"
+    },
+    "verdict": {
+      "callId": "eic-accelerator",
+      "companyUrl": "https://www.futurice.com/",
+      "recommendation": "apply_with_fixes",
+      "headline": "Apply, but first confirm: applicant must be a single start-up or SME (including spin-outs).",
+      "rules": [
+        {
+          "text": "Applicant must be a single start-up or SME (including spin-outs)",
+          "status": "unclear",
+          "why": "The website describes a digital consultancy with 3000+ projects and a 'Futurice family' of companies. It gives no headcount, turnover or group structure, and no register data or financials were provided. SME status (under 250 staff, and independence from larger groups) cannot be confirmed. Check headcount, turnover and ownership before applying.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Single start-up or SME (including spin-outs)"
+          }
+        },
+        {
+          "text": "Small mid-caps (up to 499 employees) may apply, for investment only",
+          "status": "unclear",
+          "why": "The website does not state employee numbers, so the company's size category is unknown. If it has 250-499 staff it could only apply for equity. Confirm headcount from company records.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Small mid-caps (up to 499 employees) in need of rapid scale up of the TRL 9 activity. Mid-caps can apply for investment only."
+          }
+        },
+        {
+          "text": "Applicant must be from an EU Member State or Horizon Europe associated country",
+          "status": "unclear",
+          "why": "The website does not state the registered seat. Futurice is generally known as a Finnish company, but the page text doesn't confirm this and no register data was available. Finland would qualify. Confirm the registered office.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants from EU Member States and countries associated to the Horizon Europe programme:"
+          }
+        },
+        {
+          "text": "Project must be at TRL 6-8 innovation development and scale-up",
+          "status": "unclear",
+          "why": "The website only shows client consulting and software delivery. It names no own product, technology or prototype with a TRL. A project to commercialise an own innovation at TRL 6-8 would need to be defined.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Develop and scaleup innovations with the potential to create or disrupt markets (TRL 6-8)."
+          }
+        },
+        {
+          "text": "Innovation must be game-changing, able to create or disrupt markets, and too risky for private investors alone",
+          "status": "unclear",
+          "why": "The website describes services for clients (digital transformation, AI, data platforms) rather than a proprietary market-creating product. It shows no evidence of high-risk deep-tech innovation. A distinct own product would have to be identified and justified.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "have a innovative, game changing product, service or business model that could create new markets or disrupt existing ones in Europe and even worldwide,"
+          }
+        },
+        {
+          "text": "Only one application at a time to the EIC Accelerator",
+          "status": "unclear",
+          "why": "The website says nothing about other EIC applications. Check that none is pending.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Applicants may submit only one application to the EIC Accelerator."
+          }
+        },
+        {
+          "text": "Grant is a one-time award during Horizon Europe, below EUR 2.5 million, for 24 months",
+          "status": "unclear",
+          "why": "The website does not say whether the company has received an EIC grant before. Confirm no previous EIC Accelerator grant under Horizon Europe.",
+          "source": {
+            "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+            "title": "EIC Accelerator",
+            "quote": "Lump sum contribution below € 2.5 million, for innovation activities (TRL 6-8), to be completed within 24 months."
+          }
+        }
+      ],
+      "odds": {
+        "round": "October 2025 cut-off (results 17 February 2026)",
+        "stages": [
+          {
+            "label": "Applied",
+            "count": 923
+          },
+          {
+            "label": "Interviewed",
+            "count": 121
+          },
+          {
+            "label": "Funded",
+            "count": 61
+          }
+        ],
+        "successRate": 0.06608884073672806,
+        "source": {
+          "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+          "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+        }
+      },
+      "winners": [
+        {
+          "company": "Zaitra (project Skaisen)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Software/data-driven service delivering satellite insights to end users"
+        },
+        {
+          "company": "QuantaMap (project NAUTILUS)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Software-adjacent metrology and inspection tech, but deep-tech hardware"
+        },
+        {
+          "company": "Grapheal (project PFAST)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Deep-tech sensors, different field"
+        },
+        {
+          "company": "Oxolife (project OXO-ART)",
+          "country": null,
+          "year": 2026,
+          "amountEur": null,
+          "source": {
+            "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+            "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+          },
+          "whySimilar": "Biotech drug, unrelated field"
+        }
+      ],
+      "lookalikes": {
+        "summary": "None of the four named winners is a close match for Futurice, a digital transformation consultancy. At most one or two (Zaitra, QuantaMap) are loosely software or data related, and the pages give no country for any of them. The pages show winners as deep-tech, high-risk innovators (satellite, quantum, graphene, biotech), so (our reading) a services consultancy like Futurice is a weak fit for the EIC Accelerator. A better next step would be to look at a product-based, deep-tech AI project, or at other funding instruments.",
+        "closest": [
+          {
+            "company": "Zaitra (project Skaisen)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Software/data-driven service delivering satellite insights to end users"
+          },
+          {
+            "company": "QuantaMap (project NAUTILUS)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Software-adjacent metrology and inspection tech, but deep-tech hardware"
+          },
+          {
+            "company": "Grapheal (project PFAST)",
+            "country": null,
+            "year": 2026,
+            "amountEur": null,
+            "source": {
+              "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+              "title": "61 start-ups and SMEs secure EIC support in latest round of the EIC Accelerator"
+            },
+            "whySimilar": "Deep-tech sensors, different field"
+          }
+        ]
+      },
+      "effort": {
+        "hours": 110,
+        "drivers": [
+          "Short proposal (12 pages), 10-slide pitch deck and 3-min video (estimate): ~45 h",
+          "Defining an own TRL 6-8 innovation, market and impact case (estimate): ~20 h",
+          "Full proposal (20 pages), implementation plan, financials, FTO analysis and Letters of Intent if GO (estimate): ~35 h",
+          "Jury interview preparation (estimate): ~10 h"
+        ]
+      },
+      "eurPerHour": 1502,
+      "createdAt": "2026-12-03T11:10:30.309Z",
+      "companyFacts": null,
+      "effectiveDeadline": null
+    },
+    "error": null,
+    "secs": 11.618
+  }
+]

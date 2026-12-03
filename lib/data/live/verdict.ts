@@ -1,6 +1,6 @@
 import * as z from "zod/v4";
 import { getDb } from "@/lib/db";
-import { fetchPages, search, type FetchedPage } from "@/lib/keenable";
+import { fetchPages, search, timeMachineFetch, type FetchedPage } from "@/lib/keenable";
 import { extractJson } from "@/lib/llm";
 import { findPublicFinancials, lookupFinnishCompany, type PublicFinancials, type RegistryFacts } from "@/lib/registry";
 import type { CompanyFacts, Effort, Lookalikes, Odds, Rule, Verdict, Winner } from "@/lib/types";
@@ -71,12 +71,31 @@ const PastRoundSchema = z.object({
     ),
 });
 
-export async function buildVerdictLive(callId: string, companyUrl: string): Promise<Verdict> {
+export interface VerdictSources {
+  rulesUrls: string[];
+  resultsUrls: string[];
+  winnersUrls: string[];
+  roundLabel: string | null;
+  roundYear: number | null;
+}
+
+export interface VerdictOptions {
+  /**
+   * Backtest: build the verdict as it would have looked at this moment (RFC 3339). Every page is read with
+   * Keenable Time Machine as captured then, so nothing published later (like the results) can leak in.
+   * Register lookups, financials, the effective deadline and saving are skipped.
+   */
+  asOf?: string;
+  /** Replace the call's sources (e.g. the previous round's pages for a backtest). */
+  sources?: Partial<VerdictSources>;
+}
+
+export async function buildVerdictLive(callId: string, companyUrl: string, opts: VerdictOptions = {}): Promise<Verdict> {
   const call = loadCall(callId);
-  const sources = await sourcesFor(call);
+  const sources = { ...(await sourcesFor(call)), ...opts.sources };
 
   const urls = unique([companyUrl, ...sources.rulesUrls, ...sources.resultsUrls, ...sources.winnersUrls]);
-  const fetched = await fetchPages(urls.slice(0, 20), { maxChars: 32_000 });
+  const fetched = opts.asOf ? await fetchAsOf(urls.slice(0, 20), opts.asOf) : await fetchPages(urls.slice(0, 20), { maxChars: 32_000 });
   const page = (u: string) => fetched[urls.indexOf(u)];
   const company = page(companyUrl);
   if (!company?.content) throw new Error(`Could not read the company website ${companyUrl}`);
@@ -86,11 +105,11 @@ export async function buildVerdictLive(callId: string, companyUrl: string): Prom
   const winnersPages = sources.winnersUrls.map(page).filter(ok);
   if (rulesPages.length === 0) throw new Error(`Could not read the call page ${call.url}`);
 
-  const registry = await lookupFinnishCompany(companyUrl, company.title).catch(() => null);
+  const registry = opts.asOf ? null : await lookupFinnishCompany(companyUrl, company.title).catch(() => null);
   const financials = registry ? await findPublicFinancials(registry).catch(() => null) : null;
 
   const companyBlock = `COMPANY WEBSITE ${company.finalUrl}\n"""\n${company.content}\n"""\n\n${registerBlock(registry, financials)}`;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = (opts.asOf ?? new Date().toISOString()).slice(0, 10);
 
   const [rulesOut, pastOut] = await Promise.all([
     extractJson(
@@ -157,9 +176,13 @@ ${companyBlock}
   let odds: Odds | null = null;
   const o = pastOut?.odds;
   if (o && o.stages.length >= 2) {
-    const home = resultsPages[o.page - 1];
-    const stages = home ? o.stages.filter((s) => s.count > 0 && numberAppears(s.count, home.content)) : [];
-    if (home && stages.length >= 2 && stages[0].count >= stages[stages.length - 1].count) {
+    // A round's numbers are often split across pages (applications announced at the cut-off, selections later),
+    // so each count may be written on any of the call's results pages. If the first stage (all applications)
+    // can't be confirmed, show no odds: a funnel that starts at interviews would overstate the chances.
+    const home = resultsPages[o.page - 1] ?? resultsPages[0];
+    const onSomePage = (n: number) => resultsPages.some((p) => numberAppears(n, p.content));
+    const stages = o.stages.filter((s) => s.count > 0 && onSomePage(s.count));
+    if (home && stages.length >= 2 && stages[0] === o.stages[0] && stages[0].count >= stages[stages.length - 1].count) {
       odds = {
         round: sources.roundLabel ?? "Previous round",
         stages,
@@ -206,9 +229,9 @@ ${companyBlock}
     eurPerHour: eurPerHour(call.amountEur, odds?.successRate ?? null, effort.hours),
     createdAt: new Date().toISOString(),
     companyFacts,
-    effectiveDeadline: effectiveDeadlineFor(callId),
+    effectiveDeadline: opts.asOf ? null : effectiveDeadlineFor(callId),
   };
-  saveVerdict(verdict);
+  if (!opts.asOf) saveVerdict(verdict);
   return verdict;
 }
 
@@ -234,7 +257,7 @@ function loadCall(callId: string): CallInfo {
   return { id: row.id, title: row.title, funder: row.funder, url: row.url, amountEur: row.amount_eur };
 }
 
-async function sourcesFor(call: CallInfo) {
+async function sourcesFor(call: CallInfo): Promise<VerdictSources> {
   if (call.known) {
     return {
       rulesUrls: call.known.rulesUrls,
@@ -253,7 +276,7 @@ async function sourcesFor(call: CallInfo) {
 }
 
 function registerBlock(r: RegistryFacts | null, f: PublicFinancials | null): string {
-  if (!r) return "OFFICIAL REGISTER: company not found in the Finnish Trade Register (it may be registered elsewhere).";
+  if (!r) return "OFFICIAL REGISTER: not available for this check (company not found in the Finnish Trade Register, or a historical check).";
   const lines = [
     `OFFICIAL REGISTER (Finnish Trade Register, ${r.sourceUrl})`,
     `name: ${r.name}; business ID: ${r.businessId}; legal form: ${r.legalForm ?? "?"}; registered: ${r.registered ?? "?"};`,
@@ -297,6 +320,25 @@ function factsFrom(
     source: { url: r.sourceUrl, title: "Finnish Trade Register (YTJ)" },
     financialsSource: anyFigure && snippet ? { url: snippet.url, title: snippet.title || undefined } : null,
   };
+}
+
+/** Reads pages as Keenable captured them at `asOf`, 10 per Time Machine call, in the shape fetchPages returns. */
+async function fetchAsOf(urls: string[], asOf: string): Promise<FetchedPage[]> {
+  const chunks: string[][] = [];
+  for (let i = 0; i < urls.length; i += 10) chunks.push(urls.slice(i, i + 10));
+  const got = (await Promise.all(chunks.map((c) => timeMachineFetch(c, asOf, 32_000)))).flat();
+  return urls.map((u, i) => {
+    const r = got[i];
+    return {
+      url: u,
+      finalUrl: r?.url ?? u,
+      title: r?.title ?? null,
+      content: r?.content ?? "",
+      publishedAt: r?.acquiredAt ?? null,
+      truncated: false,
+      error: r?.content ? null : "not captured by then",
+    };
+  });
 }
 
 function numbered(label: string, pages: FetchedPage[]): string {
