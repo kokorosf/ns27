@@ -7,7 +7,7 @@ import { Progress } from "@/components/progress";
 import { WatchCall } from "@/components/watch-call";
 import { Src } from "@/components/verdict/parts";
 import { VerdictCard } from "@/components/verdict/verdict-card";
-import { PACKS, type Pack, type Verdict, type VerdictCheckResponse, type VerdictResponse } from "@/lib/types";
+import { CREEM_TEST_CARD, PACKS, type Pack, type Verdict, type VerdictCheckResponse, type VerdictResponse } from "@/lib/types";
 import { announceBalance, callHref, saveLastCall, useStoredCall, useStoredScan } from "@/lib/ui/session";
 
 const VERDICT_STEPS = [
@@ -101,6 +101,9 @@ function BuyAndUnlock({ callId, companyUrl }: { callId: string; companyUrl: stri
           All packs
         </Link>
       </div>
+      <p className="mt-2 text-xs text-amber-800">
+        CREEM test mode: card <span className="font-mono">{CREEM_TEST_CARD}</span>, any future date, any CVC.
+      </p>
       {err && <p className="mt-2 text-red-800">{err}</p>}
     </div>
   );

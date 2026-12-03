@@ -102,6 +102,8 @@ export type VerdictResponse =
 export type VerdictCheckResponse = { status: "unlocked"; verdict: Verdict; balance: number } | { status: "locked"; balance: number };
 
 export type Pack = "p1" | "p10" | "p50";
+// CREEM test mode's card for a successful payment, with any future date and any CVC (docs.creem.io/getting-started/test-mode.md, checked 3 Dec).
+export const CREEM_TEST_CARD = "4111 1111 1111 1111";
 export const PACKS: Record<Pack, { credits: number; priceEur: number }> = {
   p1: { credits: 1, priceEur: 5 },
   p10: { credits: 10, priceEur: 40 },
