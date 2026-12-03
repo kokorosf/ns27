@@ -18,7 +18,7 @@ If a verdict can't be verified against the funder's pages, the credit is refunde
 
 Built at the Arctic Express Ground Hack on 3 December 2026 by Alex ([@AleksandrPolitov](https://github.com/AleksandrPolitov)), Koko ([@kokorosf](https://github.com/kokorosf)) and Oliver ([@oliraff](https://github.com/oliraff)).
 
-- **Live demo:** https://95-216-229-241.sslip.io. CREEM runs in test mode: pay with test card `4111 1111 1111 1111`, any future expiry date and any CVC.
+- **Live demo:** https://95-216-229-241.sslip.io. The sample company opens at once from a cache; any other startup's website is read live, up to 30 scans and 15 verdicts an hour. CREEM runs in test mode: pay with test card `4111 1111 1111 1111`, any future expiry date and any CVC.
 - **Sample company:** [Kaukovahti](https://kokorosf.github.io/kaukovahti/). It's fictional, made for this demo.
 
 ## How it works
@@ -46,6 +46,7 @@ npm test                        # vitest: credit ledger, paywall, webhook, refun
 
 - `DATA_MODE=mock` (the default) runs on built-in mock data, with no keys.
 - `DEMO_OFFLINE=1` replays the cached results for the sample company from `data/cache/`, with no network.
+- `DATA_MODE=hybrid` (the live demo) replays the sample company from the cache and reads any other website live, capped per hour by `LIVE_SCANS_PER_HOUR` and `LIVE_VERDICTS_PER_HOUR`.
 - `DATA_MODE=live` reads the web live. It needs `KEENABLE_API_KEY` and either `ANTHROPIC_API_KEY` or a local Claude CLI.
 - Payments need the CREEM test-mode keys and product ids listed in `.env.example`. To receive webhooks on localhost, run `creem listen --forward-to http://localhost:3000/api/webhooks/creem`.
 
@@ -56,9 +57,11 @@ npm test                        # vitest: credit ledger, paywall, webhook, refun
 - [CREEM](https://creem.io): checkouts, webhooks and the Customer Credits API, in test mode.
 - [Verda](https://verda.com): CPU instance hosting.
 
-**Model:** [Claude](https://www.anthropic.com/claude) by Anthropic, through the Anthropic API (`@anthropic-ai/sdk`) or the Claude Code CLI. The default model is `claude-sonnet-5-5` (`ANTHROPIC_MODEL`); the cached verdicts the hosted demo serves were made with it through the Claude Code CLI.
+**Model:** [Claude](https://www.anthropic.com/claude) by Anthropic, through the Anthropic API (`@anthropic-ai/sdk`) or the Claude Code CLI. The default model is `claude-sonnet-5-5` (`ANTHROPIC_MODEL`); the cached verdicts the hosted demo serves were made with it through the Claude Code CLI, and the hosted demo reads other websites live with `claude-opus-5-5`.
 
 **Open-source libraries:** [Next.js](https://nextjs.org), [React](https://react.dev), [Tailwind CSS](https://tailwindcss.com), [shadcn/ui](https://ui.shadcn.com), [Base UI](https://base-ui.com), [Lucide](https://lucide.dev), [class-variance-authority](https://github.com/joe-bell/cva), [tw-animate-css](https://github.com/Wombosvideo/tw-animate-css), [cn](https://github.com/shadcn-ui/cn), [better-sqlite3](https://github.com/WiseLibs/better-sqlite3), [Zod](https://zod.dev), [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk), [tsx](https://tsx.is), [Vitest](https://vitest.dev), [TypeScript](https://www.typescriptlang.org) and [ESLint](https://eslint.org).
+
+**Fonts:** [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/), both under the SIL Open Font License, loaded through `next/font`.
 
 **On the server:** [Caddy](https://caddyserver.com), [pm2](https://pm2.keymetrics.io) and [sslip.io](https://sslip.io).
 
