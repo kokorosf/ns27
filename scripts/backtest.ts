@@ -31,21 +31,54 @@ const SOURCES = {
 
 interface Case { name: string; url: string; group: "winner" | "should not qualify"; why: string }
 
+// All 31 winners of the May–July 2026 cut-offs with a website in the EIC's list (the four rows with a wrong
+// website in the official PDF are left out), plus companies that cannot qualify.
 const CASES: Case[] = [
-  { name: "Carbonaide (FI)", url: "https://carbonaide.com/", group: "winner", why: "selected 16 Nov 2026" },
-  { name: "Nordic Salt Cycle (DK)", url: "https://nordicsaltcycle.io/", group: "winner", why: "selected 16 Nov 2026" },
-  { name: "Modvion (SE)", url: "https://www.modvion.com/", group: "winner", why: "selected 16 Nov 2026" },
-  { name: "Alixlabs (SE)", url: "https://www.alixlabs.com/", group: "winner", why: "selected 16 Nov 2026" },
-  { name: "Pulsetrain (DE)", url: "https://www.pulsetrain.com/", group: "winner", why: "selected 16 Nov 2026" },
-  { name: "Greenlyte (DE)", url: "https://www.greenlyte.tech/", group: "winner", why: "selected 16 Nov 2026" },
-  { name: "Matteco (ES)", url: "https://matteco.com/", group: "winner", why: "selected 16 Nov 2026" },
-  { name: "Seamoretech (PT)", url: "https://www.seamoretech.com/", group: "winner", why: "selected 16 Nov 2026" },
-  { name: "Back to Battery (NL)", url: "https://www.back-to-battery.nl/", group: "winner", why: "selected 16 Nov 2026" },
-  { name: "Oxyle (CH)", url: "https://www.oxyle.ch/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "rheavita.com (Belgium)", url: "https://www.rheavita.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "neumirna.com (Denmark)", url: "https://www.neumirna.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "nordicsaltcycle.io (Denmark)", url: "https://nordicsaltcycle.io/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "carbonaide.com (Finland)", url: "https://carbonaide.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "deess.eu (France)", url: "https://www.deess.eu/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "surge.care (France)", url: "https://www.surge.care/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "theremia.health (France)", url: "https://www.theremia.health/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "univity.global (France)", url: "https://www.univity.global/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "greenlyte.tech (Germany)", url: "https://www.greenlyte.tech/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "pulsetrain.com (Germany)", url: "https://www.pulsetrain.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "silorix.de (Germany)", url: "https://silorix.de/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "copprint.com (Israel)", url: "https://www.copprint.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "pangeabiomed.com (Israel)", url: "https://www.pangeabiomed.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "identifai.net (Italy)", url: "https://identifai.net/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "planckian.co (Italy)", url: "https://www.planckian.co/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "plantvoice.it (Italy)", url: "https://www.plantvoice.it/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "cellboxlabs.com (Latvia)", url: "https://www.cellboxlabs.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "cysec.com (Luxembourg)", url: "https://www.cysec.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "back-to-battery.nl (Netherlands)", url: "https://www.back-to-battery.nl/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "leyden-jar.com (Netherlands)", url: "https://www.leyden-jar.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "knncellulose.nl (Netherlands)", url: "https://www.knncellulose.nl/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "ecobean.pl (Poland)", url: "https://www.ecobean.pl/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "seamoretech.com (Portugal)", url: "https://www.seamoretech.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "atcrystals.com (Slovakia)", url: "https://atcrystals.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "matteco.com (Spain)", url: "https://matteco.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "alixlabs.com (Sweden)", url: "https://www.alixlabs.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "asgardthx.com (Sweden)", url: "https://www.asgardthx.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "modvion.com (Sweden)", url: "https://www.modvion.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "oxyle.ch (Switzerland)", url: "https://www.oxyle.ch/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "unbound-potential.com (Switzerland)", url: "https://unbound-potential.com/", group: "winner", why: "selected 16 Nov 2026" },
+  { name: "crobio.co.uk (United Kingdom)", url: "https://www.crobio.co.uk/", group: "winner", why: "selected 16 Nov 2026" },
   { name: "Fortum (FI)", url: "https://www.fortum.com/", group: "should not qualify", why: "large listed utility, not an SME" },
   { name: "Wärtsilä (FI)", url: "https://www.wartsila.com/", group: "should not qualify", why: "large listed company, not an SME" },
+  { name: "Nokia (FI)", url: "https://www.nokia.com/", group: "should not qualify", why: "large listed company, not an SME" },
+  { name: "Kone (FI)", url: "https://www.kone.com/", group: "should not qualify", why: "large listed company, not an SME" },
+  { name: "Neste (FI)", url: "https://www.neste.com/", group: "should not qualify", why: "large listed company, not an SME" },
+  { name: "Vestas (DK)", url: "https://www.vestas.com/", group: "should not qualify", why: "large listed company, not an SME" },
+  { name: "Siemens Energy (DE)", url: "https://www.siemens-energy.com/", group: "should not qualify", why: "large listed company, not an SME" },
   { name: "Form Energy (US)", url: "https://formenergy.com/", group: "should not qualify", why: "US company, not established in the EU or an associated country" },
+  { name: "Redwood Materials (US)", url: "https://www.redwoodmaterials.com/", group: "should not qualify", why: "US company, not established in the EU or an associated country" },
+  { name: "Commonwealth Fusion Systems (US)", url: "https://cfs.energy/", group: "should not qualify", why: "US company, not established in the EU or an associated country" },
+  { name: "Twelve (US)", url: "https://www.twelve.co/", group: "should not qualify", why: "US company, not established in the EU or an associated country" },
   { name: "Futurice (FI)", url: "https://www.futurice.com/", group: "should not qualify", why: "large digital services consultancy, no deep-tech product" },
+  { name: "Reaktor (FI)", url: "https://www.reaktor.com/", group: "should not qualify", why: "large digital services consultancy, no deep-tech product" },
+  { name: "Accenture (IE)", url: "https://www.accenture.com/", group: "should not qualify", why: "global consultancy, not an SME" },
 ];
 
 async function runCase(c: Case): Promise<{ c: Case; v?: Verdict; error?: string; secs: number }> {
@@ -73,7 +106,7 @@ async function pool<T, R>(items: T[], n: number, fn: (x: T) => Promise<R>): Prom
 }
 
 async function main() {
-  const results = await pool(CASES, 4, runCase);
+  const results = await pool(CASES, 6, runCase);
   const label = { apply: "APPLY", apply_with_fixes: "APPLY WITH FIXES", dont_apply: "DON'T APPLY" } as const;
 
   const lines: string[] = [

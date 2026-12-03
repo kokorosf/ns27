@@ -49,7 +49,7 @@ const PastRoundSchema = z.object({
       page: z.number().int().describe("number of the RESULTS PAGE the numbers are from"),
       stages: z
         .array(z.object({ label: z.string().describe("Applied, Invited, Interviewed, Eligible or Funded"), count: z.number().int() }))
-        .describe("the selection funnel in order, first stage = all applications, last = funded"),
+        .describe('the selection funnel in order: the first stage must be all applications received (label "Applied"), the last = funded'),
     })
     .nullable()
     .describe("null unless the pages state how many applied and how many were funded"),
@@ -99,6 +99,12 @@ export async function buildVerdictLive(callId: string, companyUrl: string, opts:
   const page = (u: string) => fetched[urls.indexOf(u)];
   const company = page(companyUrl);
   if (!company?.content) throw new Error(`Could not read the company website ${companyUrl}`);
+  // Homepages rarely state size, location or maturity; About / Team pages often do. Read up to two of them
+  // (as they were at asOf in a backtest).
+  const extraUrls = aboutLinks(company.content, company.finalUrl);
+  const extra = extraUrls.length
+    ? (opts.asOf ? await fetchAsOf(extraUrls, opts.asOf) : await fetchPages(extraUrls, { maxChars: 8_000 })).filter(ok)
+    : [];
 
   const rulesPages = sources.rulesUrls.map(page).filter(ok);
   const resultsPages = sources.resultsUrls.map(page).filter(ok);
@@ -108,7 +114,10 @@ export async function buildVerdictLive(callId: string, companyUrl: string, opts:
   const registry = opts.asOf ? null : await lookupFinnishCompany(companyUrl, company.title).catch(() => null);
   const financials = registry ? await findPublicFinancials(registry).catch(() => null) : null;
 
-  const companyBlock = `COMPANY WEBSITE ${company.finalUrl}\n"""\n${company.content}\n"""\n\n${registerBlock(registry, financials)}`;
+  const companyBlock =
+    `COMPANY WEBSITE ${company.finalUrl}\n"""\n${company.content}\n"""\n\n` +
+    extra.map((p) => `COMPANY PAGE ${p.finalUrl}\n"""\n${p.content.slice(0, 8_000)}\n"""\n\n`).join("") +
+    registerBlock(registry, financials);
   const today = (opts.asOf ?? new Date().toISOString()).slice(0, 10);
 
   const [rulesOut, pastOut] = await Promise.all([
@@ -182,7 +191,14 @@ ${companyBlock}
     const home = resultsPages[o.page - 1] ?? resultsPages[0];
     const onSomePage = (n: number) => resultsPages.some((p) => numberAppears(n, p.content));
     const stages = o.stages.filter((s) => s.count > 0 && onSomePage(s.count));
-    if (home && stages.length >= 2 && stages[0] === o.stages[0] && stages[0].count >= stages[stages.length - 1].count) {
+    const startsWithApplications = /appl|submi|propos|receiv|entr/i.test(o.stages[0]?.label ?? "");
+    if (
+      home &&
+      startsWithApplications &&
+      stages.length >= 2 &&
+      stages[0] === o.stages[0] &&
+      stages[0].count >= stages[stages.length - 1].count
+    ) {
       odds = {
         round: sources.roundLabel ?? "Previous round",
         stages,
@@ -339,6 +355,33 @@ async function fetchAsOf(urls: string[], asOf: string): Promise<FetchedPage[]> {
       error: r?.content ? null : "not captured by then",
     };
   });
+}
+
+/** Up to two same-site links that look like About / Team / Company pages, in any of a few languages. */
+function aboutLinks(markdown: string, base: string): string[] {
+  let host: string;
+  try {
+    host = new URL(base).hostname.replace(/^www\./, "");
+  } catch {
+    return [];
+  }
+  const pattern =
+    /(about|team|company|who-?we-?are|our-?story|people|leadership|meista|yritys|om-?oss|ueber-?uns|uber-?uns|chi-?siamo|quienes-?somos|a-?propos|over-?ons)/i;
+  const found: string[] = [];
+  for (const m of markdown.matchAll(/\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g)) {
+    try {
+      const u = new URL(m[1], base);
+      u.hash = "";
+      if (u.hostname.replace(/^www\./, "") !== host || !pattern.test(u.pathname)) continue;
+      if (/\.(pdf|jpg|png|svg)$/i.test(u.pathname) || /blog|news|career|jobs/i.test(u.pathname)) continue;
+      const s = u.toString();
+      if (!found.includes(s) && s !== base) found.push(s);
+    } catch {
+      // not a URL
+    }
+    if (found.length >= 2) break;
+  }
+  return found;
 }
 
 function numbered(label: string, pages: FetchedPage[]): string {
