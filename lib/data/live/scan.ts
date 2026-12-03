@@ -2,7 +2,7 @@ import * as z from "zod/v4";
 import { getDb } from "@/lib/db";
 import { asOfInstant, withAsOf } from "@/lib/as-of";
 import { PublicError } from "@/lib/errors";
-import { fetchPages, search, timeMachineFetch, timeMachineSearch, type SearchResult } from "@/lib/keenable";
+import { fetchPages, search, timeMachineFetch, timeMachineSearch, timeMachineVersions, type SearchResult } from "@/lib/keenable";
 import { extractJson } from "@/lib/llm";
 import { lookupFinnishCompany } from "@/lib/registry";
 import type { CallSummary, CompanyProfile, ScanResponse } from "@/lib/types";
@@ -100,9 +100,19 @@ export async function scanCompanyLive(url: string, opts: { asOf?: string } = {})
           error: p.content ? null : "no copy captured by then",
         }))
       : await fetchPages(urls, { maxChars });
-  const [site] = await read([url], 12_000);
+  let [site] = await read([url], 12_000);
+  let asOfNote: string | null = null;
+  if (at && !site?.content) {
+    // No copy of this address then: the company may have used another one (lovable.app was lovable.dev until 2026).
+    const alt = await earlierAddress(url, at);
+    if (alt) {
+      asOfNote = `${hostOf(url)} has no copy from before ${opts.asOf}, so this was read from ${hostOf(alt.finalUrl)}, the same name's website as Keenable captured it then.`;
+      url = alt.finalUrl;
+      site = alt;
+    }
+  }
   if (!site?.content) {
-    if (at) throw new PublicError(`Keenable's Time Machine has no copy of ${url} from before ${opts.asOf}. Try a later date.`);
+    if (at) throw new PublicError(await noCopyMessage(url, opts.asOf!));
     throw new Error(`Could not read ${url}: ${site?.error ?? "empty page"}`);
   }
   // The About page usually says where the company is based, and the country decides which registries to search.
@@ -283,7 +293,49 @@ Rules:
     summary: profile.summary,
   };
   const checked = knownCalls.length + Math.min(results.length, MAX_RESULTS);
-  return { company, calls, checked, excluded: Math.max(0, checked - calls.length), ...(opts.asOf ? { asOf: opts.asOf } : {}) };
+  return {
+    company,
+    calls,
+    checked,
+    excluded: Math.max(0, checked - calls.length),
+    ...(opts.asOf ? { asOf: opts.asOf } : {}),
+    ...(asOfNote ? { asOfNote } : {}),
+  };
+}
+
+function hostOf(u: string): string {
+  try {
+    return new URL(u).hostname.replace(/^www\./, "");
+  } catch {
+    return u;
+  }
+}
+
+/**
+ * Time Machine: the same name under another ending, captured before the day (lovable.app -> lovable.dev). Only for a
+ * plain name.tld: a subdomain's parent (harbor.aaltoes.com -> aaltoes.com) is usually another organisation. The page
+ * must mention the name, and the company page says which site was read, so the user can tell if it's the wrong one.
+ */
+async function earlierAddress(url: string, at: string): Promise<Page | null> {
+  const parts = hostOf(url).split(".");
+  if (parts.length !== 2) return null;
+  const [name, tld] = parts;
+  if (name.length < 4) return null;
+  const tlds = ["com", "dev", "io", "ai", "co", "app", "eu", "net", "org", "fi", "de", "se", "tech"].filter((t) => t !== tld);
+  const candidates = tlds.map((t) => `https://${name}.${t}/`);
+  const batches = await Promise.all([candidates.slice(0, 10), candidates.slice(10)].map((b) => (b.length ? timeMachineFetch(b, at, 12_000).catch(() => []) : [])));
+  const hit = batches.flat().find((p) => p.content && p.content.toLowerCase().includes(name.toLowerCase()));
+  return hit ? { content: hit.content, finalUrl: hit.url, title: hit.title, error: null } : null;
+}
+
+/** Why a Time Machine run can't start: when Keenable first captured the site, so the user can pick a later day. */
+async function noCopyMessage(url: string, asOf: string): Promise<string> {
+  const first = await timeMachineVersions(url, "month")
+    .then((vs) => vs.map((v) => v.acquiredAt).filter(Boolean).sort()[0] ?? null)
+    .catch(() => null);
+  return first
+    ? `Keenable's Time Machine first captured ${hostOf(url)} on ${first.slice(0, 10)}, so it has no copy from before ${asOf}. Pick a later date, or paste the website the company used then.`
+    : `Keenable's Time Machine has no copy of ${hostOf(url)} from before ${asOf}. Pick a later date, or paste the website the company used then.`;
 }
 
 /** A short title that doesn't name its funder ("Project grants") gets the funder in front, so it stands on its own. */

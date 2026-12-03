@@ -24,6 +24,7 @@ export interface ScanResponse {
   stale?: boolean; // a stored scan older than a day
   sinceLastCheck?: ScanChanges | null; // what changed since the previous check of the same website
   asOf?: string; // Time Machine run: YYYY-MM-DD; everything was read from copies captured before this day
+  asOfNote?: string; // Time Machine run that read the company's earlier website (e.g. lovable.dev for lovable.app)
 }
 
 /** Calls that appeared or went away since the previous check (titles). Removed = closed or no longer found. */

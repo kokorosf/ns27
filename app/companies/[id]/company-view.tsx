@@ -61,7 +61,7 @@ export function CompanyView({ id }: { id: string }) {
       {state.kind === "missing" && (
         <p className="rounded-xl border border-dashed border-line-strong p-8 text-center text-[17px] text-ink-3">{state.message}</p>
       )}
-      {scan?.asOf && <TimeMachineBanner asOf={scan.asOf} />}
+      {scan?.asOf && <TimeMachineBanner asOf={scan.asOf} note={scan.asOfNote} />}
       {scan && <CompanyProfileSection scan={scan} />}
       {checking && (
         <>

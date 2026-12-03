@@ -51,6 +51,7 @@ export function recordScan(workspaceId: string, scan: ScanResponse): ScanRespons
     checked: scan.checked,
     excluded: scan.excluded,
     ...(scan.asOf ? { asOf: scan.asOf } : {}),
+    ...(scan.asOfNote ? { asOfNote: scan.asOfNote } : {}),
   };
   db.prepare("INSERT OR REPLACE INTO projects(workspace_id, id, json, scanned_at) VALUES (?, ?, ?, ?)").run(
     workspaceId,

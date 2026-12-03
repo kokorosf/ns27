@@ -20,12 +20,13 @@ export const SCAN_STEPS = [
 ];
 
 /** Shown on every page of a Time Machine run: what the date means and that nothing after it was read. */
-export function TimeMachineBanner({ asOf }: { asOf: string }) {
+export function TimeMachineBanner({ asOf, note }: { asOf: string; note?: string | null }) {
   return (
     <p className="animate-rise rounded-xl border-[1.5px] border-brand bg-wash px-5 py-4 text-[17px] text-ink-2">
       <b className="text-ink">Time Machine · as of {fmtDate(asOf)}.</b> Everything here was read from Keenable&apos;s copies of the web
       captured before this day: the company&apos;s website, the grant registries and the funders&apos; pages. Nothing published later
       was used.
+      {note && <span className="mt-1.5 block text-ink">{note}</span>}
     </p>
   );
 }
