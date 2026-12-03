@@ -39,7 +39,7 @@ Shared instructions for every coding agent working on this repo (Claude Code, Ki
 - Dev server: `npm run dev`, then open http://localhost:3000.
 - Tests: `npm test` (vitest; uses mock data and an in-memory database).
 - Type check: `npx next typegen && npx tsc --noEmit`.
-- Data source: `DATA_MODE=mock` (default), `DATA_MODE=live` (Keenable + Claude), or `DEMO_OFFLINE=1` (reads `data/cache/`).
+- Data source: `DATA_MODE=mock` (default), `DATA_MODE=live` (Keenable + Claude), `DEMO_OFFLINE=1` (reads `data/cache/`), or `DATA_MODE=hybrid` (the hosted demo: the sample company from `data/cache/`, other websites live, capped per hour by `LIVE_SCANS_PER_HOUR` (default 30) and `LIVE_VERDICTS_PER_HOUR` (default 15)).
 - Agent access (MCP): with the dev server running, `claude mcp add --transport http grant-verdict http://localhost:3000/api/mcp` (add `--header "x-api-key: $AGENT_API_KEY"` if `AGENT_API_KEY` is set). Tools: `find_calls`, `get_verdict` (1 credit), `buy_credits`, `watch_call`, `get_balance`.
 - Claude backend: `LLM_BACKEND=cli` uses the local Claude Code login (development), `LLM_BACKEND=api` uses `ANTHROPIC_API_KEY` (hosting). Empty = api when the key is set, else cli.
 - Offline cache for the demo company: `npm run cache:demo -- https://kokorosf.github.io/kaukovahti/` (writes `data/cache/`).
