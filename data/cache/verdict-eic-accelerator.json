@@ -2,76 +2,141 @@
   "callId": "eic-accelerator",
   "companyUrl": "https://kokorosf.github.io/kaukovahti/",
   "recommendation": "apply_with_fixes",
-  "headline": "Apply, but first confirm: innovation must be game-changing, able to create or disrupt markets.",
+  "headline": "Apply, but first confirm: innovation must be game-changing and able to create or disrupt markets.",
   "rules": [
     {
       "text": "Applicant must be a single SME established in an EU Member State or Associated Country",
       "status": "pass",
-      "why": "Website: Finnish limited company (Oy) in Espoo, 8 people, so very likely an SME in a Member State. No register or financials were available to confirm SME status formally.",
+      "why": "Website says Kaukovahti is a Finnish limited company (Oy) in Espoo with 8 people, so it is almost certainly an SME in a Member State. Finland is an EU Member State. The page is a fictional sample and no register was available, so confirm SME status.",
       "source": {
         "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIC-2027-ACCELERATOR-01",
         "title": "EU Funding & Tenders Portal",
         "quote": "a single company classified as a SME, and established within a Member State or an Associated Country (see Annex 2); or"
-      }
+      },
+      "ask": null
     },
     {
-      "text": "Single company applies; no consortium or partners needed",
+      "text": "Technology must be at TRL 6 to 8 for innovation activities",
       "status": "pass",
-      "why": "Website: Kaukovahti is a single company with no consortium partners. The call needs none, so this is no obstacle.",
+      "why": "Website states TRL 6, with the prototype demonstrated in the operating networks of two pilot utilities. This fits the TRL 6-8 range.",
       "source": {
         "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
         "title": "EIC Accelerator",
-        "quote": "Single start-ups and SMEs, individuals intending to launch a SME and small mid-caps (can apply for equity only)."
-      }
+        "quote": "Develop and scaleup innovations with the potential to create or disrupt markets (TRL 6-8). Patient capital principle."
+      },
+      "ask": null
     },
     {
-      "text": "Innovation must be at TRL 6 to 8 for grant activities",
-      "status": "pass",
-      "why": "Website states TRL 6, with the prototype demonstrated in the operating networks of two pilot utilities. This is at the lower end of the range.",
-      "source": {
-        "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
-        "title": "EIC Accelerator",
-        "quote": "Grant component up to **EUR 2.5M** for innovation activities (TRL 6 to 8)"
-      }
-    },
-    {
-      "text": "Innovation must be game-changing, able to create or disrupt markets",
+      "text": "Innovation must be game-changing and able to create or disrupt markets",
       "status": "unclear",
-      "why": "Website describes predictive maintenance for district heating, with plans for Sweden and Denmark. It does not show market-creating or disruptive potential. Make this case clearly in the short proposal, with evidence of market size and differentiation.",
+      "why": "Website describes ML failure forecasting and leak detection for district heating. It does not show how this disrupts markets or gives a clear edge over existing tools. Prepare evidence on novelty, IP and market size.",
       "source": {
         "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
         "title": "EIC Accelerator",
         "quote": "have a **innovative, game changing product**, service or business model that could **create new markets** or **disrupt existing ones** in Europe and even worldwide,"
+      },
+      "ask": {
+        "id": "q3",
+        "question": "What makes your technology different from existing district-heating analytics, and do you have IP protection?",
+        "input": {
+          "kind": "choice",
+          "options": [
+            {
+              "label": "Patent filed or granted, clear technical edge",
+              "status": "pass"
+            },
+            {
+              "label": "Trade secrets or know-how only",
+              "status": "unclear"
+            },
+            {
+              "label": "No protection or clear differentiator yet",
+              "status": "fail"
+            }
+          ]
+        }
       }
     },
     {
-      "text": "Project must be too risky for private investors alone",
-      "status": "unclear",
-      "why": "Website says the company is funded by founders and angels and plans a seed extension. It gives no evidence on investor risk or funding gaps. Document why private investors alone will not fund the next phase.",
-      "source": {
-        "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
-        "title": "EIC Accelerator",
-        "quote": "are looking for **substantial funding**, but the risks involved are too high for private investors alone to invest"
-      }
-    },
-    {
-      "text": "Company must have ambition and commitment to scale up",
+      "text": "Applicant must have the ambition and commitment to scale up",
       "status": "pass",
-      "why": "Website lists moving from pilots to paid deployments in 2027, expansion to Sweden and Denmark, and a seed extension. This shows scale-up ambition.",
+      "why": "Website's 'What's next' lists moving from pilots to paid deployments, selling in Sweden and Denmark, and raising a seed extension. This shows scale-up ambition.",
       "source": {
         "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
         "title": "EIC Accelerator",
         "quote": "have the ambition and commitment to **scale up**,"
-      }
+      },
+      "ask": null
     },
     {
-      "text": "Investment component is EUR 1M to EUR 10M; grant up to EUR 2.5M",
+      "text": "Project must be too risky for private investors alone to fund",
       "status": "unclear",
-      "why": "Website gives no budget or funding need. A seed-stage company with 8 people may struggle to justify EUR 1M or more. Prepare a costed plan showing absorption capacity.",
+      "why": "Website says the company is funded by founders and angels and plans a seed extension. It does not say whether investors have declined, or how much funding is needed. Ask about the funding need and investor feedback.",
       "source": {
         "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
         "title": "EIC Accelerator",
-        "quote": "Investment component of **EUR 1M up to EUR 10M** for scaling up and other activities (TRL 6 to 9)"
+        "quote": "are looking for **substantial funding**, but the risks involved are too high for private investors alone to invest"
+      },
+      "ask": {
+        "id": "q5",
+        "question": "How much funding do you need, in EUR, and have private investors declined to fund it alone?",
+        "input": {
+          "kind": "number",
+          "unit": "EUR",
+          "min": 500000,
+          "max": 15000000,
+          "op": "<=",
+          "threshold": 10000000
+        }
+      }
+    },
+    {
+      "text": "Funding limits: grant up to EUR 2.5M, investment EUR 1M to 10M",
+      "status": "unclear",
+      "why": "Website gives no budget or funding request. The project budget must fit the grant cap of EUR 2.5M, with investment of EUR 1M to 10M. Ask the client for the planned request.",
+      "source": {
+        "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+        "title": "EIC Accelerator",
+        "quote": "Grant component up to **EUR 2.5M** for innovation activities (TRL 6 to 8)"
+      },
+      "ask": {
+        "id": "q6",
+        "question": "What funding do you plan to request: grant only, blended finance, or equity only?",
+        "input": {
+          "kind": "choice",
+          "options": [
+            {
+              "label": "Blended finance (grant up to 2.5M plus equity)",
+              "status": "pass"
+            },
+            {
+              "label": "Equity only",
+              "status": "pass"
+            },
+            {
+              "label": "Grant only above EUR 2.5M",
+              "status": "fail"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "text": "Concurrent submissions to Accelerator and STEP Scale Up calls are not permitted",
+      "status": "unclear",
+      "why": "Website does not mention any other EIC applications. A pending Accelerator or STEP Scale Up submission would block this one.",
+      "source": {
+        "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIC-2027-ACCELERATOR-01",
+        "title": "EU Funding & Tenders Portal",
+        "quote": "Concurrent submissions to the EIC Accelerator, the EIC STEP Scale Up call and the EIC STEP Defence Scale Up call-before the evaluation feedback has been provided for the earlier submission - are not permitted;"
+      },
+      "ask": {
+        "id": "q7",
+        "question": "Do you have any EIC Accelerator or STEP Scale Up proposal still awaiting evaluation feedback?",
+        "input": {
+          "kind": "yesno",
+          "passIf": false
+        }
       }
     }
   ],
@@ -99,17 +164,6 @@
   },
   "winners": [
     {
-      "company": "SKYFORA OY",
-      "country": "Finland",
-      "year": 2026,
-      "amountEur": null,
-      "source": {
-        "url": "https://eiceu.com/countries/finland",
-        "title": "EIC Accelerator Winners in Finland: 63 Companies"
-      },
-      "whySimilar": "Finnish data/forecasting software for decision-making; won Oct 2022 and March 2026"
-    },
-    {
       "company": "CeLLife Technologies Oy",
       "country": "Finland",
       "year": 2025,
@@ -118,7 +172,18 @@
         "url": "https://eiceu.com/countries/finland",
         "title": "EIC Accelerator Winners in Finland: 63 Companies"
       },
-      "whySimilar": "Finnish energy-sector diagnostics via signal processing and data analysis"
+      "whySimilar": "Finnish signal-processing diagnostics software for battery/energy assets"
+    },
+    {
+      "company": "SKYFORA OY",
+      "country": "Finland",
+      "year": 2026,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish data/AI forecasting for decision making, also funded March 2022 cut-off"
     },
     {
       "company": "Carbonaide Oy",
@@ -129,78 +194,56 @@
         "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
         "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
       },
-      "whySimilar": "Finnish climate/construction company in the latest round (July 2026), blended finance"
+      "whySimilar": "Finnish climate/energy-adjacent company in the latest round, Blended Finance"
     },
     {
-      "company": "Delta Cygni Labs Oy",
-      "country": "Finland",
-      "year": 2024,
-      "amountEur": null,
-      "source": {
-        "url": "https://eiceu.com/countries/finland",
-        "title": "EIC Accelerator Winners in Finland: 63 Companies"
-      },
-      "whySimilar": "Finnish industrial software company, blended finance"
-    },
-    {
-      "company": "Hypermine Global Oy",
-      "country": "Finland",
-      "year": 2025,
-      "amountEur": null,
-      "source": {
-        "url": "https://eiceu.com/countries/finland",
-        "title": "EIC Accelerator Winners in Finland: 63 Companies"
-      },
-      "whySimilar": "Finnish real-time sensor-data analytics for industry"
-    },
-    {
-      "company": "Sensmet Oy",
-      "country": "Finland",
-      "year": 2025,
-      "amountEur": null,
-      "source": {
-        "url": "https://eiceu.com/countries/finland",
-        "title": "EIC Accelerator Winners in Finland: 63 Companies"
-      },
-      "whySimilar": "Finnish industrial measurement and data for critical decisions"
-    },
-    {
-      "company": "Unbound Potential AG",
-      "country": "Switzerland",
+      "company": "Pulsetrain GmbH",
+      "country": "Germany",
       "year": 2026,
       "amountEur": null,
       "source": {
         "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
         "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
       },
-      "whySimilar": "Energy infrastructure for grids, 2026 round"
+      "whySimilar": "software-defined energy/battery electronics"
     },
     {
-      "company": "INSOLIGHT SA",
-      "country": "Switzerland",
+      "company": "Elmery Oy",
+      "country": "Finland",
+      "year": 2026,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish energy/resource-efficiency company, March 2026 cut-off"
+    },
+    {
+      "company": "MODVION AB",
+      "country": "Sweden",
       "year": 2026,
       "amountEur": null,
       "source": {
         "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
         "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
       },
-      "whySimilar": "Microclimate data intelligence for energy (agrivoltaics), grant only"
+      "whySimilar": "Nordic energy infrastructure company"
+    },
+    {
+      "company": "Nordic Salt Cycle ApS",
+      "country": "Denmark",
+      "year": 2026,
+      "amountEur": null,
+      "source": {
+        "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
+        "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
+      },
+      "whySimilar": "Nordic energy-transition company"
     }
   ],
   "lookalikes": {
-    "summary": "Of the 63 Finnish winners listed (page 2), I can read off about 6 recent (2024–2026) ones in energy, industrial data or software that resemble this company, and only 1 Finnish company (Carbonaide Oy) is among the 35 winners in the latest round. They got in mostly with blended finance (grant plus equity), at later stages than an 8-person seed company, and none of the listed winners is a district-heating predictive-maintenance firm (our reading); a next step would be to firm up paid utility deployments and look for a research or industrial partner, and perhaps use a grant-only or smaller national or Horizon route first (our reading).",
+    "summary": "Among the 35 winners of the May–July 2026 round, one is Finnish (Carbonaide Oy), and the Finland page lists 63 Finnish companies overall, several in energy and data/AI such as CeLLife Technologies Oy and SKYFORA OY; Sweden has 3 and Denmark 2 winners in the round, but none is district-heating software. Most of the close lookalikes got in with Blended Finance (grant plus equity), and SKYFORA OY won in more than one round (October 2022 and March 2026), so (our reading) Kaukovahti, a Finnish seed-stage company with TRL 6 and 2 pilots, should convert the pilots into paid deployments and gather utility evidence before applying, and consider a short proposal for a later cut-off.",
     "closest": [
-      {
-        "company": "SKYFORA OY",
-        "country": "Finland",
-        "year": 2026,
-        "amountEur": null,
-        "source": {
-          "url": "https://eiceu.com/countries/finland",
-          "title": "EIC Accelerator Winners in Finland: 63 Companies"
-        },
-        "whySimilar": "Finnish data/forecasting software for decision-making; won Oct 2022 and March 2026"
-      },
       {
         "company": "CeLLife Technologies Oy",
         "country": "Finland",
@@ -210,7 +253,18 @@
           "url": "https://eiceu.com/countries/finland",
           "title": "EIC Accelerator Winners in Finland: 63 Companies"
         },
-        "whySimilar": "Finnish energy-sector diagnostics via signal processing and data analysis"
+        "whySimilar": "Finnish signal-processing diagnostics software for battery/energy assets"
+      },
+      {
+        "company": "SKYFORA OY",
+        "country": "Finland",
+        "year": 2026,
+        "amountEur": null,
+        "source": {
+          "url": "https://eiceu.com/countries/finland",
+          "title": "EIC Accelerator Winners in Finland: 63 Companies"
+        },
+        "whySimilar": "Finnish data/AI forecasting for decision making, also funded March 2022 cut-off"
       },
       {
         "company": "Carbonaide Oy",
@@ -221,22 +275,21 @@
           "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
           "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
         },
-        "whySimilar": "Finnish climate/construction company in the latest round (July 2026), blended finance"
+        "whySimilar": "Finnish climate/energy-adjacent company in the latest round, Blended Finance"
       }
     ]
   },
   "effort": {
-    "hours": 95,
+    "hours": 110,
     "drivers": [
-      "Short proposal: 12-page form, estimated ~40 h",
-      "Pitch deck of up to 10 slides, estimated ~15 h",
-      "Video pitch of up to 3 minutes, estimated ~15 h",
-      "Market, financial and investor-risk evidence (cap table, funding need), estimated ~15 h",
-      "Review, portal registration and submission, estimated ~10 h"
+      "Short proposal (12-page form) and pitch deck of up to 10 slides: ~45 h (estimate)",
+      "Video pitch of up to 3 minutes, script and recording: ~15 h (estimate)",
+      "Full proposal (20 pages) plus annexes (financials, cap table, IP, implementation plan, lump sum budget): ~35 h (estimate)",
+      "Jury interview preparation: ~15 h (estimate)"
     ]
   },
-  "eurPerHour": 2033,
-  "createdAt": "2026-12-03T11:22:49.196Z",
+  "eurPerHour": 1756,
+  "createdAt": "2026-12-03T11:38:14.393Z",
   "companyFacts": null,
   "effectiveDeadline": {
     "date": "2027-03-17",
@@ -245,5 +298,809 @@
       "url": "https://eic.ec.europa.eu/news/european-innovation-council-selects-35-deep-tech-companies-its-accelerator-support-2026-11-16_en",
       "title": "EIC announcement, 16 November 2026 (short-proposal batches and timing)"
     }
+  },
+  "winnersTable": [
+    {
+      "company": "RheaVita",
+      "country": "Belgium",
+      "website": "https://www.rheavita.com/",
+      "product": "RheaLyo™ freeze-drying technology (controlled, continuous GMP-ready freeze-drying solutions for biologics)",
+      "customers": "developers of drugs and vaccines (pharma and biopharma companies)",
+      "stage": "commercially available",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "Accelerate the development of your drug or vaccine with the RheaLyo™ freeze-drying technology."
+        },
+        {
+          "field": "product",
+          "quote": "The only commercially available controlled, continuous GMP-ready freeze-drying solution for precious biologics."
+        },
+        {
+          "field": "customers",
+          "quote": "Accelerate the development of your drug or vaccine with the RheaLyo™ freeze-drying technology."
+        },
+        {
+          "field": "stage",
+          "quote": "The only commercially available controlled, continuous GMP-ready freeze-drying solution for precious biologics."
+        }
+      ],
+      "sourceUrl": "https://www.rheavita.com/"
+    },
+    {
+      "company": "Neumirna",
+      "country": "Denmark",
+      "website": "https://www.neumirna.com/",
+      "product": "miRNA-based therapies for neurological diseases",
+      "customers": "patients with neurological diseases such as Epilepsy and Parkinson’s",
+      "stage": null,
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "miRNA-based therapies for neurological diseases.*"
+        },
+        {
+          "field": "product",
+          "quote": "We are committed to unlocking the full potential of miRNA therapy as a new frontier in the treatment of neurological diseases."
+        },
+        {
+          "field": "customers",
+          "quote": "Working towards a future *where all patients with neurological diseases* *are effectively treated*"
+        },
+        {
+          "field": "customers",
+          "quote": "With diligence and creativity, we advance promising therapies that harness the power of miRNA biology to effectively treat diseases such as Epilepsy and Parkinson’s."
+        }
+      ],
+      "sourceUrl": "https://www.neumirna.com/"
+    },
+    {
+      "company": "Nordic Salt Cycle",
+      "country": "Denmark",
+      "website": "https://nordicsaltcycle.io/",
+      "product": "molten salt processing of black mass into high-grade Ni-Co and lithium mineral products",
+      "customers": null,
+      "stage": null,
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "We make critical minerals available by industrialising molten salt processing at a cost and scale that secures Europe’s mineral independence."
+        },
+        {
+          "field": "product",
+          "quote": "Battery Recycling\n\nWe take all types of black mass, and our process is highly tolerant to complex feeds."
+        }
+      ],
+      "sourceUrl": "https://nordicsaltcycle.io/"
+    },
+    {
+      "company": "Carbonaide",
+      "country": "Finland",
+      "website": "https://carbonaide.com/",
+      "product": "CO2 curing solution for concrete",
+      "customers": "concrete manufacturers",
+      "stage": "operating in industrial production",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "With the Carbonaide CO2 curing solution, concrete manufacturers can utilise carbon dioxide to improve their production and store carbon at the same time."
+        },
+        {
+          "field": "product",
+          "quote": "Carbonaide CO2 curing system"
+        },
+        {
+          "field": "customers",
+          "quote": "With the Carbonaide CO2 curing solution, concrete manufacturers can utilise carbon dioxide to improve their production and store carbon at the same time."
+        },
+        {
+          "field": "customers",
+          "quote": "Explore our virtual factory tour and see how concrete manufacturers can reduce emissions, lower cement use and permanently store carbon dioxide."
+        },
+        {
+          "field": "stage",
+          "quote": "Carbonaide technology is already operating in industrial production."
+        },
+        {
+          "field": "stage",
+          "quote": "Experience a CO₂ Concrete Factory"
+        }
+      ],
+      "sourceUrl": "https://carbonaide.com/"
+    },
+    {
+      "company": "Cosma",
+      "country": null,
+      "website": null,
+      "product": "seabed survey services and seabed intelligence data using autonomous underwater drones and AI",
+      "customers": "subsea projects in infrastructures, security, and biodiversity — science, industry, and policy",
+      "stage": null,
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "Cosma designs and operates swarm of autonomous underwater drones, the world’s lightest and most affordable detailed seabed survey solution."
+        },
+        {
+          "field": "product",
+          "quote": "Once raw data reaches the shore, our scalable workflow creates a living map of the seabed.Through AI-driven reconstruction and interpretation, Cosma provides transparent and actionnable seabed intelligence."
+        },
+        {
+          "field": "customers",
+          "quote": "We make the ocean transparent —\n**for infrastructures, security, and biodiversity**."
+        },
+        {
+          "field": "customers",
+          "quote": "The ultimate ocean insights for subsea projects"
+        }
+      ],
+      "sourceUrl": "https://cosma.tech/"
+    },
+    {
+      "company": "Surge",
+      "country": "France",
+      "website": "https://www.surge.care/",
+      "product": "PreCyte, a blood test that scores surgical site infection risk within 24 hours of surgery",
+      "customers": "surgical teams and clinicians",
+      "stage": "in development (pre-market)",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "PreCyte, our flagship product, is designed to measure a patient's immune response from a single blood draw to give surgical teams an objective infection risk score on day one after surgery."
+        },
+        {
+          "field": "product",
+          "quote": "With PreCyte, we are developing the first blood test to score surgical site infection risk within 24 hours of surgery."
+        },
+        {
+          "field": "customers",
+          "quote": "PreCyte, our flagship product, is designed to measure a patient's immune response from a single blood draw to give surgical teams an objective infection risk score on day one after surgery."
+        },
+        {
+          "field": "customers",
+          "quote": "With PreCyte, we aim to help surgical teams personalize postoperative care for each patient."
+        },
+        {
+          "field": "stage",
+          "quote": "With PreCyte, we are developing the first blood test to score surgical site infection risk within 24 hours of surgery."
+        }
+      ],
+      "sourceUrl": "https://www.surge.care/"
+    },
+    {
+      "company": "Theremia",
+      "country": "France",
+      "website": "https://www.theremia.health/",
+      "product": "AI models that adjust treatment dosage, frequency and formulation to each patient's pharmacological profile",
+      "customers": "drug developers and biotech companies",
+      "stage": null,
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "We integrate patient and drug pharmacological characteristics to transform how treatments are developed and prescribed"
+        },
+        {
+          "field": "product",
+          "quote": "Our AI models adjust dosage, frequency and formulation to match each patient's unique pharmacological profile."
+        },
+        {
+          "field": "customers",
+          "quote": "We help drug developers demonstrate the value of their treatments on specific patient populations, supporting regulatory approval and expanding therapeutic applications in Parkinson's, depression, Alzheimer's and multiple sclerosis."
+        },
+        {
+          "field": "customers",
+          "quote": "Theremia works closely with biotech pioneers to bring precision medicine into every stage of treatment development."
+        }
+      ],
+      "sourceUrl": "https://www.theremia.health/"
+    },
+    {
+      "company": "Univity",
+      "country": "France",
+      "website": "https://www.univity.global/",
+      "product": "shared, neutral satellite space infrastructure for 5G networks (broadband via terminals and Direct-to-Device)",
+      "customers": "telecom operators (mobile network operators), serving their end users in remote communities, enterprise sites, backhaul and land mobility",
+      "stage": "planned — constellation planned in very low Earth orbit, not yet in service",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "Univity is building shared, neutral space infrastructure designed to work inside your 5G network You reach further and add resilience, while your brand, your services and your customers stay yours."
+        },
+        {
+          "field": "product",
+          "quote": "Two services, one shared infrastructure: Broadband through terminals, and Direct-to-Device straight to compatible phones. For remote communities, enterprise sites, backhaul and land mobility."
+        },
+        {
+          "field": "customers",
+          "quote": "One shared space layer. Multiple operators. Each in control of their own customers."
+        },
+        {
+          "field": "customers",
+          "quote": "Two services, one shared infrastructure: Broadband through terminals, and Direct-to-Device straight to compatible phones. For remote communities, enterprise sites, backhaul and land mobility."
+        },
+        {
+          "field": "stage",
+          "quote": "Built on 5G NTN that lets satellites work as part of a 5G network. Designed to use operator spectrum where applicable. Planned in very low Earth orbit (VLEO), closer to users and designed to deorbit faster at end of life."
+        },
+        {
+          "field": "stage",
+          "quote": "A space layer that speaks 5G"
+        }
+      ],
+      "sourceUrl": "https://www.univity.global/"
+    },
+    {
+      "company": "Greenlyte",
+      "country": "Germany",
+      "website": "https://www.greenlyte.tech/",
+      "product": "LiquidSolar™, a fully electrified, modular platform producing carbon and hydrogen feedstocks for synthetic fuels",
+      "customers": null,
+      "stage": "scaling to commercial stage: first commercial carbon capture facility deploying in 2026, ahead of schedule",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "LiquidSolar™ is Greenlyte’s fully electrified, modular platform producing the carbon and hydrogen that synthetic fuels depend on."
+        },
+        {
+          "field": "product",
+          "quote": "By liquefying air, sun, and water into 99% pure fuel feedstocks, we enable synthetic fuels that reach cost parity with fossil fuels, unlocking a future of energy independence, resilience, and scalable decarbonization."
+        },
+        {
+          "field": "stage",
+          "quote": "Latest news from the field"
+        },
+        {
+          "field": "stage",
+          "quote": "Greenlyte Accelerates to Commercial Scale: 2026 Deployment Ahead of Schedule"
+        }
+      ],
+      "sourceUrl": "https://www.greenlyte.tech/"
+    },
+    {
+      "company": "Pulsetrain",
+      "country": "Germany",
+      "website": "https://www.pulsetrain.com/",
+      "product": "software-defined in-battery power electronics combining BMS, inverter and charger for electric powertrains",
+      "customers": null,
+      "stage": null,
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "At Pulsetrain we are reinventing electric powertrains for next generation mobility."
+        },
+        {
+          "field": "product",
+          "quote": "We consolidate the Battery Management System (BMS), inverter, and charger into a single software-defined unit."
+        }
+      ],
+      "sourceUrl": "https://www.pulsetrain.com/"
+    },
+    {
+      "company": "SilOriX",
+      "country": "Germany",
+      "website": null,
+      "product": "electro-optic modulators based on silicon-organic hybrid photonics for high-speed data transmission",
+      "customers": null,
+      "stage": "start-up",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "Enhancing silicon photonics with advanced organic materials."
+        },
+        {
+          "field": "product",
+          "quote": "High-speed electro-optical interconnects for a digital tomorrow"
+        },
+        {
+          "field": "stage",
+          "quote": "SilOriX is a high-tech start-up with the focus to scale-up and commercialize efficient solutions for high speed data transmission."
+        }
+      ],
+      "sourceUrl": "https://www.silorix.com/"
+    },
+    {
+      "company": "Copprint",
+      "country": "Israel",
+      "website": "https://www.copprint.com/",
+      "product": "Nano Copper Inks for printed electronics",
+      "customers": null,
+      "stage": null,
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "Nano Copper Inks that outperform silver. Anything you can print with silver, copper can do better."
+        },
+        {
+          "field": "product",
+          "quote": "Copper vs. Silver for Printed Electronics"
+        }
+      ],
+      "sourceUrl": "https://www.copprint.com/"
+    },
+    {
+      "company": "Pangea",
+      "country": "Israel",
+      "website": "https://www.pangeabiomed.com/",
+      "product": "ENLIGHT, a tumor intelligence platform for precision oncology",
+      "customers": "medical institutions and research labs",
+      "stage": null,
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "ENLIGHT is Pangea’s proprietary tumor intelligence platform"
+        },
+        {
+          "field": "product",
+          "quote": "Enabling deeper understanding of how a tumor would respond to therapy. ENLIGHT looks beyond actionable genomic abnormalities by examining the molecular context in which targeted therapies operate."
+        },
+        {
+          "field": "customers",
+          "quote": "Pangea is trusted by and engages with some of the most advanced and innovative medical institutions and research labs."
+        }
+      ],
+      "sourceUrl": "https://www.pangeabiomed.com/"
+    },
+    {
+      "company": "identifAI",
+      "country": "Italy",
+      "website": "https://identifai.net/",
+      "product": "real-time deepfake detection of AI-generated images, video and synthetic voice",
+      "customers": "enterprises and security-conscious organisations, including developers, finance, government and KYC/fraud-prevention use cases",
+      "stage": null,
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "The Enterprise Standard for Deepfake Detection"
+        },
+        {
+          "field": "product",
+          "quote": "Real-time detection of AI-generated images, video and synthetic voice. Deepfake detection is a foundational infrastructure tool for the web."
+        },
+        {
+          "field": "customers",
+          "quote": "Why the world's most security-conscious organisations choose identifAI"
+        },
+        {
+          "field": "customers",
+          "quote": "API\n\nAll Verticals - Developers"
+        }
+      ],
+      "sourceUrl": "https://identifai.net/"
+    },
+    {
+      "company": "Planckian",
+      "country": "Italy",
+      "website": "https://www.planckian.co/",
+      "product": "quantum processors for large-scale quantum computers",
+      "customers": null,
+      "stage": null,
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "Planckian is building the foundational technology for large-scale quantum computers."
+        },
+        {
+          "field": "product",
+          "quote": "Our quantum processor integrates the established reliability of superconducting circuits with a groundbreaking approach to qubit control, enabling the development of highly scalable quantum computers."
+        }
+      ],
+      "sourceUrl": "https://www.planckian.co/"
+    },
+    {
+      "company": "Plantvoice",
+      "country": "Italy",
+      "website": null,
+      "product": "a sensor and app platform that monitors plant health through patented real-time sap analysis",
+      "customers": "farmers and growers, especially fruit and vineyard growers (orchards, vineyards, nurseries)",
+      "stage": "startup with a €500k funding round and active pilot collaborations with growers and research institutions",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "The first agronomic platform with patented sap analysis technology, integrating physiological, weather, and soil data."
+        },
+        {
+          "field": "product",
+          "quote": "Sensor & Device PLANTVOICE®\n the APP for diagnosing plant diseases**"
+        },
+        {
+          "field": "customers",
+          "quote": "PLANTVOICE® is the made in alps technology that helps farmers predict the quality of agricultural production and maximize crop yields:"
+        },
+        {
+          "field": "customers",
+          "quote": "Read what growers who’ve already chosen us have to say"
+        },
+        {
+          "field": "stage",
+          "quote": "Agritech Plantvoice secures a €500k round from La Gemma Venture, Creazione Impresa and Finispo (Salvi Vivai)"
+        },
+        {
+          "field": "stage",
+          "quote": "Funds bet on Planeat and Plantvoice"
+        }
+      ],
+      "sourceUrl": "https://plantvoice.farm/"
+    },
+    {
+      "company": "Cellbox Labs",
+      "country": "Latvia",
+      "website": "https://www.cellboxlabs.com/",
+      "product": "organ-on-chip technology",
+      "customers": null,
+      "stage": "secured up to €6.5 million in EIC Accelerator funding",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "Industrial Organ on Chip Technology"
+        },
+        {
+          "field": "product",
+          "quote": "Cellbox Labs brings automation to organ-on-chip technology, simplifying adoption while reducing costs, saving time, and eliminating setup complexity."
+        },
+        {
+          "field": "stage",
+          "quote": "Cellbox Labs Secures Up to €6.5 Million in EIC Accelerator Funding to Develop AI-Powered Organ on Chip Platform"
+        },
+        {
+          "field": "stage",
+          "quote": "Updates from Cellbox Labs"
+        }
+      ],
+      "sourceUrl": "https://www.cellboxlabs.com/"
+    },
+    {
+      "company": "CYSEC",
+      "country": "Luxembourg",
+      "website": "https://www.cysec.com/",
+      "product": "European cybersecurity for satellites, space infrastructure, and trusted ground compute",
+      "customers": "organizations operating at the extreme edge of infrastructure, from cloud and on-premises enterprises to satellite operators",
+      "stage": null,
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "European cybersecurity for satellites, space infrastructure, and trusted ground compute. Sovereign products built around ARCA Trusted OS, SATLINK and SATCOM."
+        },
+        {
+          "field": "product",
+          "quote": "CYSEC delivers the foundational security layer for critical workloads and links, ensuring mission critical protection across on premises environments, hyperscale clouds, and orbital assets."
+        },
+        {
+          "field": "customers",
+          "quote": "We secure the assets of organizations operating at the extreme edge of infrastructure from the ground to the orbital frontier, ensuring peak performance through AI optimization and future proofing through Post Quantum Cryptography (PQC)."
+        },
+        {
+          "field": "customers",
+          "quote": "Purpose-built for organizations that cannot afford ambiguity in their security architecture."
+        }
+      ],
+      "sourceUrl": "https://www.cysec.com/"
+    },
+    {
+      "company": "Back to Battery",
+      "country": "Netherlands",
+      "website": "https://www.back-to-battery.nl/",
+      "product": "patent-pending, closed-loop hydrometallurgical technology for high-purity CRM recovery",
+      "customers": null,
+      "stage": "validated pilot plant operations, following lab-scale validation",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "Successful Concept & Lab Validation"
+        },
+        {
+          "field": "product",
+          "quote": "We have successfully developed and validated our unique hydrometallurgical process at lab-scale. This phase confirmed the technical feasibility of our patent-pending, closed-loop technology for high-purity CRM recovery with zero waste."
+        },
+        {
+          "field": "stage",
+          "quote": "Successful Concept & Lab Validation"
+        },
+        {
+          "field": "stage",
+          "quote": "We have successfully developed and validated our unique hydrometallurgical process at lab-scale. This phase confirmed the technical feasibility of our patent-pending, closed-loop technology for high-purity CRM recovery with zero waste."
+        }
+      ],
+      "sourceUrl": "https://www.back-to-battery.nl/"
+    },
+    {
+      "company": "LeydenJar",
+      "country": "Netherlands",
+      "website": "https://www.leyden-jar.com/",
+      "product": "Silyte™ pure silicon anodes for Li-ion batteries",
+      "customers": "consumer electronics and mobility companies, including Fortune500 companies",
+      "stage": "deep tech scale-up company growing fast",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "With Silyte™ – LeydenJar’s pure silicon anodes"
+        },
+        {
+          "field": "product",
+          "quote": "LeydenJar creates Silyte™, the world’s most energy dense anode, enabling you to benefit from Li-ion batteries that are extremely powerful, small, and fast charging."
+        },
+        {
+          "field": "customers",
+          "quote": "Are you excited to help shape the future of battery technology while leading the way to the new age of consumer electronics and mobility? Do you want to work with an ambitious and entrepreneurial team and innovate with Fortune500 companies?"
+        },
+        {
+          "field": "stage",
+          "quote": "Join our deep tech scale-up company where you have the opportunity to directly contribute to a future full of energy."
+        },
+        {
+          "field": "stage",
+          "quote": "Our company grows fast. We welcome brilliant minds that are eager to disrupt the market."
+        }
+      ],
+      "sourceUrl": "https://www.leyden-jar.com/"
+    },
+    {
+      "company": "EcoBean",
+      "country": "Poland",
+      "website": "https://www.ecobean.pl/",
+      "product": "bio-based ingredients made from spent coffee grounds",
+      "customers": "the coffee industry and companies in sectors like beauty, food, and packaging",
+      "stage": null,
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "At EcoBean, we fully valorize spent coffee grounds, transforming waste into high-value, bio-based ingredients."
+        },
+        {
+          "field": "product",
+          "quote": "We turn coffee waste into **sustainable** chemicals."
+        },
+        {
+          "field": "customers",
+          "quote": "These go on to power products in sectors like beauty, food, packaging, and more."
+        },
+        {
+          "field": "customers",
+          "quote": "Use EcoBean solution to cut waste and turn Spent Coffee Grounds into in-demand, high-value ingredients that unlock new revenue streams."
+        }
+      ],
+      "sourceUrl": "https://www.ecobean.pl/"
+    },
+    {
+      "company": "Seamoretech",
+      "country": "Portugal",
+      "website": "https://www.seamoretech.com/",
+      "product": "technology that turns desalination brine into freshwater and Critical Raw Materials",
+      "customers": "industries worldwide",
+      "stage": "pilot projects",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "Seamoretech turns desalination brine into freshwater and Critical Raw Materials, transforming a costly liability into a strategic resource for industries worldwide."
+        },
+        {
+          "field": "customers",
+          "quote": "Seamoretech turns desalination brine into freshwater and Critical Raw Materials, transforming a costly liability into a strategic resource for industries worldwide."
+        },
+        {
+          "field": "customers",
+          "quote": "We supply minerals that are strategic across a wide range of sectors, and can tailor their purity and characteristics to your industry's exact requirements."
+        },
+        {
+          "field": "stage",
+          "quote": "Follow our progress across mineral recovery, desalination, pilot projects, research partnerships and industrial deployment."
+        }
+      ],
+      "sourceUrl": "https://www.seamoretech.com/"
+    },
+    {
+      "company": "Matteco",
+      "country": "Spain",
+      "website": "https://matteco.com/",
+      "product": "next generation catalysts and electrodes for green hydrogen production",
+      "customers": "global industrial customers",
+      "stage": "production — operates a Modular Advanced Materials Factory ready to scale up volumes as demand grows",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "Next generation catalysts  \n& electrodes for green  \nhydrogen production"
+        },
+        {
+          "field": "product",
+          "quote": "We are at the forefront of pioneering next generation catalysts and electrodes for  \ngreen hydrogen production,  \nin a path towards accelerating decarbonization of the  \nglobal economy."
+        },
+        {
+          "field": "customers",
+          "quote": "Here, the company is rapidly expanding its cutting-edge green hydrogen technology to meet the growing demand of its global industrial customers."
+        },
+        {
+          "field": "customers",
+          "quote": "Modular facilities powering global green hydrogen expansion"
+        },
+        {
+          "field": "stage",
+          "quote": "Located in Valencia (Spain), Matteco’s Modular Advanced Materials Factory extends over 10,000 square meters and is ready to scale up in volumes and product sizes as demand grows."
+        },
+        {
+          "field": "stage",
+          "quote": "Here, the company is rapidly expanding its cutting-edge green hydrogen technology to meet the growing demand of its global industrial customers."
+        }
+      ],
+      "sourceUrl": "https://matteco.com/"
+    },
+    {
+      "company": "AlixLabs",
+      "country": "Sweden",
+      "website": "https://www.alixlabs.com/",
+      "product": "ALE (Atomic Layer Etch) equipment for next-generation semiconductor manufacturing",
+      "customers": "makers of leading-edge chips",
+      "stage": "beta phase",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "We are the world's only pure-play ALE (Atomic Layer Etch) company, developing breakthrough equipment for next-generation semiconductor manufacturing and the hardware to bring it to industrial scale."
+        },
+        {
+          "field": "product",
+          "quote": "At the heart of APS™ sits our very own tool - the Sax Forma."
+        },
+        {
+          "field": "customers",
+          "quote": "Our ALE-based Atomic Pitch Splitting technology (APS™) replaces multiple patterning steps with one process, cutting costs by up to 50%. This helps both boost yield as well as lowering production costs of leading-edge chips."
+        },
+        {
+          "field": "stage",
+          "quote": "At the heart of APS™ sits our very own tool - the Sax Forma. The tool is currently in its beta phase, with a mass-production ready gamma design slated for 2028."
+        }
+      ],
+      "sourceUrl": "https://www.alixlabs.com/"
+    },
+    {
+      "company": "Asgard Therapeutics",
+      "country": "Sweden",
+      "website": "https://www.asgardthx.com/",
+      "product": "direct cell reprogramming technologies to develop cancer immunotherapies",
+      "customers": null,
+      "stage": null,
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "Asgard Therapeutics is a Swedish private biotech company exploring direct cell reprogramming technologies to develop ground-breaking cancer immunotherapies."
+        },
+        {
+          "field": "product",
+          "quote": "Incorporated as a spin-off from Lund University, Asgard is pioneering gene therapy approaches with the proprietary lead program AT-108, designed to set in motion immune responses mediated by the biological properties of professional antigen presenting cells."
+        }
+      ],
+      "sourceUrl": "https://www.asgardthx.com/"
+    },
+    {
+      "company": "Modvion",
+      "country": "Sweden",
+      "website": "https://www.modvion.com/",
+      "product": "wooden wind turbine towers",
+      "customers": "energy producers and wind power companies",
+      "stage": "commercial installation; signed a grant agreement with the European Commission under the EU Innovation Fund for up to €39.1 million",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "Wooden wind turbine towers are the solution to near future problems."
+        },
+        {
+          "field": "product",
+          "quote": "Modvion towers are built from laminated veneer lumber, an engineered wood that is strong and light."
+        },
+        {
+          "field": "customers",
+          "quote": "The extra height squeezes the margins to the point that energy producers end up choosing shorter, less-efficient, towers."
+        },
+        {
+          "field": "customers",
+          "quote": "We have bold ambitions to scale this concept globally. The wind energy market is huge, and it’s just the beginning."
+        },
+        {
+          "field": "stage",
+          "quote": "Explore our commercial installation: An ordinary wind turbine tower – on the outside."
+        },
+        {
+          "field": "stage",
+          "quote": "Modvion has signed a grant agreement with the European Commission under the EU Innovation Fund for up to €39.1 million. The funding is to scale..."
+        }
+      ],
+      "sourceUrl": "https://www.modvion.com/"
+    },
+    {
+      "company": "Oxyle",
+      "country": "Switzerland",
+      "website": null,
+      "product": "PFAS destruction systems that permanently eliminate PFAS from water",
+      "customers": "industrial and remediation operators",
+      "stage": "pilot units deployed in the field with customer trials",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "We engineer PFAS destruction systems that permanently eliminate PFAS from water, including the short- and ultra-short-chain compounds that most technologies don’t address."
+        },
+        {
+          "field": "product",
+          "quote": "Tailored PFAS destruction systems, engineered to permanently eliminate the most challenging PFAS from your water."
+        },
+        {
+          "field": "customers",
+          "quote": "For industrial and remediation operators who want future-ready PFAS management."
+        },
+        {
+          "field": "customers",
+          "quote": "Oxyle’s systems are designed for contaminated groundwater and industrial wastewater, especially where short- and ultra-short-chain PFAS are present. We work across sectors including chemicals, pharmaceuticals, agrochemicals, plastics, semiconductor manufacturing, waste management, construction, remediation of groundwater and AFFF sites and more."
+        },
+        {
+          "field": "stage",
+          "quote": "Containerized pilot unit interior."
+        },
+        {
+          "field": "stage",
+          "quote": "Proven PerformanceField validated"
+        }
+      ],
+      "sourceUrl": "https://oxyle.com/"
+    },
+    {
+      "company": "Unbound Potential",
+      "country": "Switzerland",
+      "website": "https://unbound-potential.com/",
+      "product": "membrane-less redox flow battery",
+      "customers": "renewable energy / stationary storage",
+      "stage": null,
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "We built it: a membrane-less redox flow battery with significantly lower stack costs, organic electrolytes, designed for high speed manufacturing."
+        },
+        {
+          "field": "product",
+          "quote": "We built it: a membrane-less redox flow battery with 50% lower stack costs, organic electrolytes, designed for high speed manufacturing."
+        },
+        {
+          "field": "customers",
+          "quote": "Renewables need storage that scales - fast."
+        }
+      ],
+      "sourceUrl": "https://unbound-potential.com/"
+    }
+  ],
+  "changes": {
+    "previousUrl": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+    "previousCapturedAt": "2025-04-19T09:55:20Z",
+    "items": [
+      {
+        "kind": "changed",
+        "text": "Minimum investment component raised from €0.5M to €1M; investment now covers TRL 6-9",
+        "quoteNow": "Investment component of **EUR 1M up to EUR 10M** for scaling up and other activities (TRL 6 to 9)",
+        "quoteBefore": "€ 0.5 - € 10 million."
+      },
+      {
+        "kind": "changed",
+        "text": "Accelerator Challenges budget fell from €250M to €150M",
+        "quoteNow": "The overall budget in 2027 is **EUR 150 million.**",
+        "quoteBefore": "The overall budget in 2025 is €250 million."
+      },
+      {
+        "kind": "changed",
+        "text": "Accelerator Open budget rose from €384M to €428M",
+        "quoteNow": "The overall budget for the EIC Accelerator Open in 2027 is **EUR 428 million**.",
+        "quoteBefore": "The overall budget for the EIC Accelerator Open in 2025 is €384 million."
+      },
+      {
+        "kind": "changed",
+        "text": "Full proposal now needs 20-page form and data annexes (cap table, IP, implementation plan, budget table); evaluation changed to technology expert plus panel",
+        "quoteNow": "**A form** of up to a maximum of **20 pages**",
+        "quoteBefore": "The full proposal consists of a full business plan, pitch deck in PDF & a 3 minutes video pitch."
+      },
+      {
+        "kind": "changed",
+        "text": "Small mid-cap blended finance now allowed in exceptional cases for rapid scale-up; previously investment only",
+        "quoteNow": "or for “blended finance” in exceptional cases for rapid scale up purposes",
+        "quoteBefore": "Mid-caps can apply for investment only."
+      },
+      {
+        "kind": "changed",
+        "text": "Concurrent submission rule changed: now covers STEP Scale Up calls, and only the latest proposal is evaluated; previously only one application allowed",
+        "quoteNow": "in the event of multiple submissions, only the proposal submitted most recently will be evaluated",
+        "quoteBefore": "Applicants may submit only one application to the EIC Accelerator."
+      }
+    ]
   }
 }

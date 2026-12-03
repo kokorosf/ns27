@@ -2,12 +2,12 @@
   "callId": "bf-sprint-grant",
   "companyUrl": "https://kokorosf.github.io/kaukovahti/",
   "recommendation": "apply_with_fixes",
-  "headline": "Continuous call. Apply, but first confirm: applicant must have at least 50,000 euros of equity financing on its balance sheet.",
+  "headline": "Continuous call. Apply, but first confirm: company under five years old must not have had earlier Business Finland funding.",
   "rules": [
     {
-      "text": "Applicant must be a limited liability company operating in Finland with a Finnish Business ID",
+      "text": "Applicant must be a Finnish limited liability company with a Business ID",
       "status": "pass",
-      "why": "Website says Kaukovahti is a Finnish limited company (Oy) headquartered in Espoo. The official register was not available, so the Business ID is unverified.",
+      "why": "Website says Kaukovahti is a Finnish limited company (Oy) headquartered in Espoo. Business ID not stated, but the legal form fits.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding",
         "title": "Sprint Grant for small companies seeking rapid international growth",
@@ -16,9 +16,9 @@
       "ask": null
     },
     {
-      "text": "Applicant must be a small or micro-enterprise (under 50 staff, turnover or balance sheet under 10 MEUR)",
+      "text": "Applicant must be a small or micro-enterprise (under 50 staff, turnover or balance sheet under 10 M EUR)",
       "status": "pass",
-      "why": "Website lists 8 full-time people and a seed-stage company founded in 2025, so it is well under both limits. Ownership links to other companies are not described, but are unlikely to change this.",
+      "why": "Website lists 8 full-time people and a seed-stage company founded in 2025, so it is clearly small. Ownership links to larger groups are not described.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding",
         "title": "Sprint Grant for small companies seeking rapid international growth",
@@ -27,17 +27,35 @@
       "ask": null
     },
     {
-      "text": "Applicant must have at least 50,000 euros of equity financing on its balance sheet",
+      "text": "Company under five years old must not have had earlier Business Finland funding",
       "status": "unclear",
-      "why": "Website says it is funded by founders and angel investors but gives no amounts or balance sheet. Ask for the balance sheet and share capital or SVOP figures. If short, a signed investor commitment or term sheet can count.",
+      "why": "Founded in 2025, so under five years old. The website says it is funded by founders and angels and mentions no Business Finland funding, but it doesn't rule it out. Confirm with the client.",
+      "source": {
+        "url": "https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding",
+        "title": "Sprint Grant for small companies seeking rapid international growth",
+        "quote": "The applicant is a company under five years old and has previously been granted one of the following forms of Business Finland funding: Sprint, Tempo (or equivalent funding for business incubator participation, e.g. ESA-BIC funding"
+      },
+      "ask": {
+        "id": "q3",
+        "question": "Has the company or any group company ever received Business Finland funding (Sprint, Tempo, R&D, Young Innovative Companies, Deep Tech Accelerator)?",
+        "input": {
+          "kind": "yesno",
+          "passIf": false
+        }
+      }
+    },
+    {
+      "text": "At least 50,000 EUR of equity financing on the balance sheet",
+      "status": "unclear",
+      "why": "Website says the company is funded by founders and angel investors but gives no amounts. Equity level needs checking against the balance sheet.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding",
         "title": "Sprint Grant for small companies seeking rapid international growth",
         "quote": "The applicant must have at least 50,000 euros of equity financing on its balance sheet."
       },
       "ask": {
-        "id": "q3",
-        "question": "How much equity (share capital, SVOP, capital loans) is on your balance sheet today, in EUR?",
+        "id": "q4",
+        "question": "How much equity financing (share capital, SVOP, capital loans) is on the balance sheet?",
         "input": {
           "kind": "number",
           "unit": "EUR",
@@ -49,9 +67,9 @@
       }
     },
     {
-      "text": "Team of at least two people in Finland, at least one full-time",
+      "text": "Committed team of at least two people in Finland, one full-time",
       "status": "pass",
-      "why": "Website says the full-time team of 8 all work from the Espoo office, which covers the team requirement.",
+      "why": "Website says the full-time team has 8 people, all working from the Espoo office.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding",
         "title": "Sprint Grant for small companies seeking rapid international growth",
@@ -60,92 +78,72 @@
       "ask": null
     },
     {
-      "text": "Company under five years old must not have had earlier Business Finland funding",
+      "text": "Project must be 100,000–133,334 EUR with at least two-thirds R&D",
       "status": "unclear",
-      "why": "Company was founded in 2025, so it is under five years old. The website says it is funded by founders and angels and mentions no Business Finland grants. It does say it will look for public funding, but a past grant cannot be ruled out. Check with the client.",
-      "source": {
-        "url": "https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding",
-        "title": "Sprint Grant for small companies seeking rapid international growth",
-        "quote": "The applicant is a company under five years old and has previously been granted one of the following forms of Business Finland funding: Sprint, Tempo (or equivalent funding for business incubator participation, e.g. ESA-BIC funding"
-      },
-      "ask": {
-        "id": "q5",
-        "question": "Has the company or any group company ever received Business Finland funding (Sprint, Tempo, R&D, Young Innovative Companies, Deep Tech Accelerator)?",
-        "input": {
-          "kind": "yesno",
-          "passIf": false
-        }
-      }
-    },
-    {
-      "text": "Project must be early-stage R&D, with at least two-thirds of costs being R&D",
-      "status": "unclear",
-      "why": "Website shows TRL 6 and two pilots running in real networks. The call targets early stages: validating technical feasibility and demand before larger R&D. The planned heat-loss reduction model could fit as a new solution needing much further R&D, but the website doesn't say so. Frame the project carefully with the Business Finland expert.",
-      "source": {
-        "url": "https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding",
-        "title": "Sprint Grant for small companies seeking rapid international growth",
-        "quote": "The funding must be used for a project in which at least two-thirds of the cost is research and development (R&D)."
-      },
-      "ask": {
-        "id": "q6",
-        "question": "Is the planned project a new solution, such as the heat-loss reduction model, that still needs significant R&D, and would at least two-thirds of its cost be R&D?",
-        "input": {
-          "kind": "choice",
-          "options": [
-            {
-              "label": "Yes, new solution needing major further R&D, over two-thirds R&D",
-              "status": "pass"
-            },
-            {
-              "label": "Partly, mostly extending the existing product",
-              "status": "unclear"
-            },
-            {
-              "label": "No, mainly sales or rollout of the existing product",
-              "status": "fail"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "text": "Project cost 100,000–133,334 euros, with 75% funding (75,000–100,000 euros)",
-      "status": "unclear",
-      "why": "Website gives no project budget or cash position. The company must be able to fund the project cost minus the 70% advance, about 63,334 euros for a full-size project, plus its other costs. Confirm the budget and cash with the client.",
+      "why": "Website mentions plans to seek public R&D funding for the next phase, but gives no project budget. The R&D plan to extend from forecasting to heat-loss reduction could fit, but it needs scoping.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding",
         "title": "Sprint Grant for small companies seeking rapid international growth",
         "quote": "Companies can apply for funding for a project with an estimated cost of 100,000–133,334 euros."
       },
       "ask": {
-        "id": "q7",
-        "question": "What is the planned total project budget in EUR, and how much cash do you have available?",
+        "id": "q6",
+        "question": "What is the planned total cost of the Sprint project, in EUR?",
         "input": {
           "kind": "number",
           "unit": "EUR",
           "min": 50000,
-          "max": 200000,
+          "max": 250000,
           "op": ">=",
           "threshold": 100000
         }
       }
     },
     {
-      "text": "Applicant must be a small Finnish company developing innovative solutions for international markets",
-      "status": "pass",
-      "why": "Website describes an Espoo-based Finnish company with an ML product for district-heating utilities. It plans to sell in Sweden and Denmark, which supports the international growth aim.",
+      "text": "Solution must be at an early stage and still need significant further R&D",
+      "status": "unclear",
+      "why": "Website claims TRL 6, with the prototype demonstrated in real networks and two pilots running. That may be too advanced for an early-stage validation grant. The call needs significant further R&D after the project, so the project must be framed around new development such as heat-loss reduction or Nordic expansion.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding",
         "title": "Sprint Grant for small companies seeking rapid international growth",
-        "quote": "The target group for this funding is small Finnish companies that are developing innovative solutions for international markets."
+        "quote": "The grant is intended for the early stages of developing a solution, to validate its technical feasibility, customer need, and market potential."
       },
-      "ask": null
+      "ask": {
+        "id": "q7",
+        "question": "Which new solution or capability would the Sprint project validate, and how much R&D would it still need afterwards?",
+        "input": {
+          "kind": "text",
+          "placeholder": null
+        }
+      }
+    },
+    {
+      "text": "Company must have sufficient financial resources for the project",
+      "status": "unclear",
+      "why": "The website gives no cash or net financial asset figures, and no public financials are available. For a company under five years old, about 63,334 EUR is needed for a full-scale project, plus other costs.",
+      "source": {
+        "url": "https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding",
+        "title": "Sprint Grant for small companies seeking rapid international growth",
+        "quote": "The applicant must have sufficient financial resources to carry out the project."
+      },
+      "ask": {
+        "id": "q8",
+        "question": "What are the company's current cash and net financial assets, in EUR?",
+        "input": {
+          "kind": "number",
+          "unit": "EUR",
+          "min": 0,
+          "max": 500000,
+          "op": ">=",
+          "threshold": 63334
+        }
+      }
     }
   ],
   "odds": null,
   "winners": [
     {
-      "company": "Polar Night Energy Oy",
+      "company": "Polar Night Energy",
       "country": "Finland",
       "year": 2025,
       "amountEur": null,
@@ -153,14 +151,14 @@
         "url": "https://businessfinland.fi/en/services/Advice-and-market-information/data-bank/cases/2025/energy-stored-in-sand-polar-night-energy-builds-the-future",
         "title": "Energy Stored in Sand – Polar Night Energy Builds the Future"
       },
-      "whySimilar": "Finnish energy-sector startup (heat storage), Business Finland-backed, early Tempo funding, then R&D funding"
+      "whySimilar": "Finnish energy-sector startup, Tempo then R&D funding, district heating customers"
     }
   ],
   "lookalikes": {
-    "summary": "One winner page names one company, Polar Night Energy (Tampere, Finland), which resembles Kaukovahti as a Finnish startup in district heating and energy, though it is a hardware storage firm of about 20 people and Kaukovahti is a software firm of 8. It got in through early Tempo funding for international growth preparation, then energy aid and €2.1 million of R&D funding, and the pages give no Sprint Grant example (our reading): Kaukovahti could first target early-stage Business Finland funding aimed at international growth, and use its Swedish and Danish expansion plan and utility pilots as the case for it.",
+    "summary": "One winner page names one company, Polar Night Energy (Finland, district-heating-related energy tech), which resembles Kaukovahti in country and sector, though it is hardware storage rather than predictive software and has about 20 staff versus 8. It got in through early Tempo funding for startups, then energy aid and R&D funding (€2.1 million for its current project), with Business Finland key account support (our reading: Kaukovahti should seek early-stage Business Finland funding and an account manager contact in energy, and build on its two utility pilots toward the Swedish and Danish export plan).",
     "closest": [
       {
-        "company": "Polar Night Energy Oy",
+        "company": "Polar Night Energy",
         "country": "Finland",
         "year": 2025,
         "amountEur": null,
@@ -168,21 +166,23 @@
           "url": "https://businessfinland.fi/en/services/Advice-and-market-information/data-bank/cases/2025/energy-stored-in-sand-polar-night-energy-builds-the-future",
           "title": "Energy Stored in Sand – Polar Night Energy Builds the Future"
         },
-        "whySimilar": "Finnish energy-sector startup (heat storage), Business Finland-backed, early Tempo funding, then R&D funding"
+        "whySimilar": "Finnish energy-sector startup, Tempo then R&D funding, district heating customers"
       }
     ]
   },
   "effort": {
     "hours": 45,
     "drivers": [
-      "Register in My Business Finland, fill in company background and meet a Business Finland expert (estimate): ~8 h",
-      "Project plan on Business Finland template, with R&D split, objectives, risks and follow-up R&D plan (estimate): ~20 h",
-      "Financial attachments: shareholder list, account-level income statement and balance sheet, cash flow forecast, equity evidence (estimate): ~10 h",
-      "Suomi.fi authorization, online application entry, optional pitch deck and final review (estimate): ~7 h"
+      "Register in My Business Finland, fill in background information and meet a Business Finland expert (estimate): ~6 h",
+      "Project plan on Business Finland's template, including R&D and market validation scope (estimate): ~22 h",
+      "Financial documents: shareholder list, account-level income statement and balance sheet, optional cash flow forecast (estimate): ~10 h",
+      "Authorisation, application entry and optional pitch deck (estimate): ~7 h"
     ]
   },
   "eurPerHour": null,
-  "createdAt": "2026-12-03T11:28:27.153Z",
+  "createdAt": "2026-12-03T11:38:58.966Z",
   "companyFacts": null,
-  "effectiveDeadline": null
+  "effectiveDeadline": null,
+  "winnersTable": null,
+  "changes": null
 }

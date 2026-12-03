@@ -2,19 +2,19 @@
   "callId": "cetp",
   "companyUrl": "https://kokorosf.github.io/kaukovahti/",
   "recommendation": "dont_apply",
-  "headline": "The 2026 call closed on 8 October 2026. Don't apply yet: consortium needs three funded partners from three different participating countries.",
+  "headline": "The 2026 call closed on 8 October 2026. Don't apply yet: consortium needs three funded partners from three different countries.",
   "rules": [
     {
-      "text": "Consortium needs three funded partners from three different participating countries",
+      "text": "Consortium needs three funded partners from three different countries",
       "status": "fail",
-      "why": "Website says Kaukovahti has no research or industrial consortium partners yet, only two Finnish pilot utilities. No foreign partners are named. Build a consortium with partners in at least two other participating countries, via the CETP matchmaking platform.",
+      "why": "Website says Kaukovahti has no research or industrial consortium partners yet, only two Finnish pilot utilities. No foreign partners are named. Build a consortium with partners from at least two other participating countries, e.g. via the CETP matchmaking platform, before the next call (expected June 2027).",
       "source": {
         "url": "https://cetpartnership.eu/wp-content/uploads/2026/06/CETP_Joint-Call-2026-CallText_v20260612_FINAL.pdf",
         "quote": "the Project Consortium shall include at least three Beneficiary Partners applying for funding from at least three different countries participating in the chosen Call Module."
       },
       "ask": {
         "id": "q1",
-        "question": "Do you already have partners in at least two other CETP countries who would apply for funding?",
+        "question": "Do you already have partners in at least two other CETP countries who would apply for funding with you?",
         "input": {
           "kind": "yesno",
           "passIf": true
@@ -22,56 +22,38 @@
       }
     },
     {
-      "text": "At least two funded partners must be from EU or Horizon Europe associated countries",
+      "text": "At least two consortium partners must be from EU or Horizon Europe associated countries",
       "status": "unclear",
-      "why": "Kaukovahti is in Espoo, Finland, an EU member, so it counts as one. The website names no other partners, so the second is unknown. Find a partner in another EU or associated country.",
+      "why": "Kaukovahti is in Finland (EU), so it counts as one. The website names no other partners, so the second is not shown.",
       "source": {
         "url": "https://cetpartnership.eu/wp-content/uploads/2026/06/CETP_Joint-Call-2026-CallText_v20260612_FINAL.pdf",
         "quote": "At least two of these Beneficiary Partners shall be from EU Member States or Horizon Europe (HE) Associated Countries8"
       },
       "ask": {
         "id": "q2",
-        "question": "How many funded consortium partners from EU or Horizon Europe associated countries do you have, including yourselves?",
+        "question": "How many EU or Horizon Europe associated-country partners besides you are lined up?",
         "input": {
           "kind": "number",
           "unit": "partners",
-          "min": 1,
+          "min": 0,
           "max": 6,
           "op": ">=",
-          "threshold": 2
+          "threshold": 1
         }
       }
     },
     {
-      "text": "Applicant must have secured total project financing for the project duration",
+      "text": "Project budget must be significant; at least EUR 100,000 for SMEs",
       "status": "unclear",
-      "why": "Website says the company is seed stage, funded by founders and angels, and plans a seed extension. It does not say whether the full project cost is covered. No public financials are available. Confirm funding plan.",
-      "source": {
-        "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
-        "title": "Clean Energy Transition Partnership funding call 2026",
-        "quote": "has secured total financing for the duration of the project"
-      },
-      "ask": {
-        "id": "q3",
-        "question": "Is your share of the project costs fully financed for up to 36 months?",
-        "input": {
-          "kind": "yesno",
-          "passIf": true
-        }
-      }
-    },
-    {
-      "text": "SME project budget must be at least EUR 100,000",
-      "status": "unclear",
-      "why": "Website gives no project budget. An 8-person team could plausibly reach EUR 100,000, but this is not stated. Confirm the planned budget.",
+      "why": "Website gives no project budget. With 8 staff and seed funding, EUR 100,000 looks feasible, but this is not stated.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
         "title": "Clean Energy Transition Partnership funding call 2026",
         "quote": "To ensure impact of funding, the project budget must be significant in relation to the scale of the applicant’s business; for SMEs, at least EUR 100,000."
       },
       "ask": {
-        "id": "q4",
-        "question": "What is your planned project budget in EUR?",
+        "id": "q3",
+        "question": "What would Kaukovahti's own project budget be, in EUR?",
         "input": {
           "kind": "number",
           "unit": "EUR",
@@ -83,20 +65,27 @@
       }
     },
     {
-      "text": "Project must fit one of the call modules and a clean-energy theme",
-      "status": "pass",
-      "why": "Website shows district-heating failure prediction and heat-loss reduction, cutting fuel use and CO₂. This plausibly fits CM2026-07 Heating and cooling or CM2026-09 Integrated industrial energy systems. The fit is not confirmed against module text.",
+      "text": "Applicant must have secured total financing for the whole project",
+      "status": "unclear",
+      "why": "Website says it is funded by founders and angel investors and plans a seed extension. It does not say whether the project's own share (the grant is partial) is secured.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
         "title": "Clean Energy Transition Partnership funding call 2026",
-        "quote": "The call funds large-scale international research and development projects focusing on energy and the green transition."
+        "quote": "has secured total financing for the duration of the project"
       },
-      "ask": null
+      "ask": {
+        "id": "q4",
+        "question": "Is the company's own share of the project cost, for up to 36 months, already financed?",
+        "input": {
+          "kind": "yesno",
+          "passIf": true
+        }
+      }
     },
     {
-      "text": "Company must aim at significant international business and have R&D capabilities",
+      "text": "Company must aim at significant international business",
       "status": "pass",
-      "why": "Website says the company plans to sell to district-heating utilities in Sweden and Denmark. Its team covers data science, energy engineering and software, so the R&D capability is plausible.",
+      "why": "Website lists selling to district-heating utilities in Sweden and Denmark as a next step, which fits this aim.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
         "title": "Clean Energy Transition Partnership funding call 2026",
@@ -105,22 +94,44 @@
       "ask": null
     },
     {
-      "text": "Finnish applicants apply to Business Finland and, if invited, submit by 11 March 2027",
-      "status": "fail",
-      "why": "The 2026 call closed on 8 October 2026, and only parties invited after the pre-proposal may submit in Stage 2. Nothing on the website shows a pre-proposal was submitted. Target the next call, expected around June 2027.",
+      "text": "Project must fit a call module topic",
+      "status": "pass",
+      "why": "Website describes district-heating failure prediction and heat-loss reduction cutting fuel and CO₂. This fits the Heating and cooling technologies or Integrated regional energy systems modules.",
       "source": {
         "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
         "title": "Clean Energy Transition Partnership funding call 2026",
-        "quote": "Invited parties must submit their applications both to the CETP Submission Platform and to Business Finland's funding online service by **March 11th, 2027 at 14:00 CEST** (15:00 Finnish time)."
+        "quote": "The call funds large-scale international research and development projects focusing on energy and the green transition."
+      },
+      "ask": null
+    },
+    {
+      "text": "Maximum project duration is 36 months",
+      "status": "unclear",
+      "why": "Website gives no project plan or duration. A 36-month R&D plan is for the company to set.",
+      "source": {
+        "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
+        "title": "Clean Energy Transition Partnership funding call 2026",
+        "quote": "The maximum duration of funded research and development projects is 36 months."
       },
       "ask": {
         "id": "q7",
-        "question": "Did you submit a pre-proposal to the 2026 CETP call by 8 October 2026?",
+        "question": "Can the R&D plan be completed within 36 months?",
         "input": {
           "kind": "yesno",
           "passIf": true
         }
       }
+    },
+    {
+      "text": "Applicant must fulfil Business Finland's R&D funding criteria and have capability",
+      "status": "pass",
+      "why": "Website shows a team of 8 in data science, energy engineering and software, a TRL 6 prototype and two running pilots. This supports R&D capability.",
+      "source": {
+        "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
+        "title": "Clean Energy Transition Partnership funding call 2026",
+        "quote": "has the capabilities to implement an ambitious R&D project"
+      },
+      "ask": null
     }
   ],
   "odds": {
@@ -159,7 +170,7 @@
         "url": "https://cetpartnership.eu/projects/thermal-energy-storing-and-digitalization-in-district-heating-to-enable-transition-to-renewable-and-resource-efficient-energy-systems",
         "title": "Thermal energy storing and digitalization in district heating to enable transition to renewable and resource efficient energy systems - CETPartnership"
       },
-      "whySimilar": "District heating digitalization/smart control with ML; Joint Call 2022, NTNU-led, Nordic partners"
+      "whySimilar": "District heating digitalization with ML-based management (Utilifeed partner); Joint Call 2022, Heating & Cooling"
     },
     {
       "company": "Refurbishing buildings into systemic leverage points for clean energy transition",
@@ -170,10 +181,10 @@
         "url": "https://cetpartnership.eu/projects/refurbishing-buildings-into-systemic-leverage-points-for-clean-energy-transition",
         "title": "Refurbishing buildings into systemic leverage points for clean energy transition - CETPartnership"
       },
-      "whySimilar": "District heating focus, Finnish VTT-led, Call Module 6 heating and cooling"
+      "whySimilar": "Finnish-coordinated (VTT) district heating project; Call Module 6 heating and cooling"
     },
     {
-      "company": "NewHeatIntegrated",
+      "company": "Highly flexible and modular PCM based thermal energy storage system for efficient heating applications in the built environment",
       "country": "Germany",
       "year": 2022,
       "amountEur": null,
@@ -181,11 +192,11 @@
         "url": "https://cetpartnership.eu/projects/highly-flexible-and-modular-pcm-based-thermal-energy-storage-system-for-efficient-heating-applications-in-the-built-environment",
         "title": "Highly flexible and modular PCM based thermal energy storage system for efficient heating applications in the built environment - CETPartnership"
       },
-      "whySimilar": "Heat storage with Finnish partner, but materials hardware focus, Fraunhofer-led"
+      "whySimilar": "Heating sector with Finnish partner, but hardware thermal storage rather than software"
     }
   ],
   "lookalikes": {
-    "summary": "Of the 3 CETP winners named on the pages, 2 are district-heating projects (TRAINING, REBUILT), and 2 of 3 include Finnish or Nordic partners (REBUILT and NewHeatIntegrated have Finnish partners; TRAINING has Norway and Sweden); none is from Joint Call 2025, they come from the 2022 and 2023 calls. All three were consortia led by research institutions (NTNU, VTT, Fraunhofer) with 3 countries each, and TRAINING included a small software firm (Utilifeed) that had earlier had Vinnova start-up funding (SEK 300 000, 2017-18); our reading: Kaukovahti, with no consortium partners yet, should join a research-led transnational consortium as the data/ML partner (e.g. with VTT or a Nordic university) before the next call.",
+    "summary": "Three winners on the pages are in the heating field: two are district-heating projects (TRAINING, REBUILT) and one is thermal storage (NewHeatIntegrated). Two of the three involve Finland (REBUILT is coordinated by VTT, and NewHeatIntegrated has Finnish participation); only TRAINING has a software/ML angle, via Utilifeed. All three were led by research institutions (NTNU, VTT, Fraunhofer) in three-country consortia, and none of the winners was a start-up lead. Utilifeed, the ML district-heating start-up in TRAINING, had earlier received a small national grant from Vinnova (SEK 300 000, 2017). (our reading) Kaukovahti, with no consortium partners yet, should seek a research-institute coordinator (e.g. VTT) and partners from at least two other CETP countries such as Sweden or Denmark, and fit its predictive-maintenance software into Call Module 6 (Heating and cooling technologies).",
     "closest": [
       {
         "company": "Thermal energy storing and digitalization in district heating to enable transition to renewable and resource efficient energy systems",
@@ -196,7 +207,7 @@
           "url": "https://cetpartnership.eu/projects/thermal-energy-storing-and-digitalization-in-district-heating-to-enable-transition-to-renewable-and-resource-efficient-energy-systems",
           "title": "Thermal energy storing and digitalization in district heating to enable transition to renewable and resource efficient energy systems - CETPartnership"
         },
-        "whySimilar": "District heating digitalization/smart control with ML; Joint Call 2022, NTNU-led, Nordic partners"
+        "whySimilar": "District heating digitalization with ML-based management (Utilifeed partner); Joint Call 2022, Heating & Cooling"
       },
       {
         "company": "Refurbishing buildings into systemic leverage points for clean energy transition",
@@ -207,10 +218,10 @@
           "url": "https://cetpartnership.eu/projects/refurbishing-buildings-into-systemic-leverage-points-for-clean-energy-transition",
           "title": "Refurbishing buildings into systemic leverage points for clean energy transition - CETPartnership"
         },
-        "whySimilar": "District heating focus, Finnish VTT-led, Call Module 6 heating and cooling"
+        "whySimilar": "Finnish-coordinated (VTT) district heating project; Call Module 6 heating and cooling"
       },
       {
-        "company": "NewHeatIntegrated",
+        "company": "Highly flexible and modular PCM based thermal energy storage system for efficient heating applications in the built environment",
         "country": "Germany",
         "year": 2022,
         "amountEur": null,
@@ -218,21 +229,200 @@
           "url": "https://cetpartnership.eu/projects/highly-flexible-and-modular-pcm-based-thermal-energy-storage-system-for-efficient-heating-applications-in-the-built-environment",
           "title": "Highly flexible and modular PCM based thermal energy storage system for efficient heating applications in the built environment - CETPartnership"
         },
-        "whySimilar": "Heat storage with Finnish partner, but materials hardware focus, Fraunhofer-led"
+        "whySimilar": "Heating sector with Finnish partner, but hardware thermal storage rather than software"
       }
     ]
   },
   "effort": {
     "hours": 110,
     "drivers": [
-      "Consortium building and partner search (estimate): ~40 h",
-      "Stage 1 pre-proposal, project description and national Business Finland forms (estimate): ~30 h",
-      "Stage 2 full proposal, budget and Business Finland online application (estimate): ~30 h",
-      "Financing plan and Business Finland contact (estimate): ~10 h"
+      "Consortium building and partner search across 3+ countries (estimate): ~40 h",
+      "Stage 1 pre-proposal on the CETP platform, incl. Business Finland contact (estimate): ~30 h",
+      "Stage 2 full proposal plus Business Finland online application, budgets and letters (estimate): ~40 h"
     ]
   },
   "eurPerHour": null,
-  "createdAt": "2026-12-03T11:29:24.503Z",
+  "createdAt": "2026-12-03T11:38:29.071Z",
   "companyFacts": null,
-  "effectiveDeadline": null
+  "effectiveDeadline": null,
+  "winnersTable": [
+    {
+      "company": "TRAINING",
+      "country": "Norway",
+      "website": null,
+      "product": "Thermal energy storing and digitalization in district heating to enable transition to renewable and resource efficient energy systems",
+      "customers": "district heating systems and existing buildings (residential sector)",
+      "stage": "Active; Joint Call 2022, Call Module 4: Heating & Cooling; Duration December 2023 - November 2026; Coordinating institution NORGES TEKNISK-NATURVITENSKAPELIGE UNIVERSITET; Budget € 1631993.8; Participating countries Sweden · Norway · Germany",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "Thermal energy storing and digitalization in district heating to enable transition to renewable and resource efficient energy systems"
+        },
+        {
+          "field": "product",
+          "quote": "The aim of this project is to assess, control, and manage thermal storage potentials and flexibility at both building and district level to enable the complete renewable, smart, resource, and cost-efficient energy systems."
+        },
+        {
+          "field": "customers",
+          "quote": "Current district heating (DH) systems and existing buildings are huge free assets to store thermal energy and thereby enable bigger flexibility of the entire energy system."
+        },
+        {
+          "field": "customers",
+          "quote": "To fully utilise all possibilities for flexibility in energy systems, with the increasing deployment of electric vehicles (EV) and photovoltaic (PV) deployment in the residential sector, this project will also evaluate how EVs and PVs can be optimally coupled with DH (e.g., via heat pumps (HPs)), as well as their potentials in balancing the demand and supply in both the heating and electricity sectors."
+        },
+        {
+          "field": "stage",
+          "quote": "Call Module 4: Heating & Cooling"
+        },
+        {
+          "field": "stage",
+          "quote": "Duration December 2023 - November 2026"
+        }
+      ],
+      "sourceUrl": "https://cetpartnership.eu/projects/thermal-energy-storing-and-digitalization-in-district-heating-to-enable-transition-to-renewable-and-resource-efficient-energy-systems"
+    },
+    {
+      "company": "REBUILT (VTT Technical Research Centre of Finland Ltd.)",
+      "country": "Finland",
+      "website": null,
+      "product": "solutions for refurbishing buildings to accelerate the decarbonization of the heating sector while increasing energy system flexibility",
+      "customers": "district heating utilities and building stakeholders in the European heating sector",
+      "stage": "Active; funded under Joint Call 2023, Call Module 6: Heating and cooling technologies; duration October 2024 - October 2027; coordinating institution VTT Technical Research Centre of Finland Ltd. (project coordinator Miika Rämä); budget € 2151581; participating countries Finland, Norway, Germany",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "REBUILT project aims to 1) identify, 2) assess and 3) demonstrate the solutions for refurbishing buildings to accelerate the decarbonization of the heating sector while increasing energy system flexibility."
+        },
+        {
+          "field": "product",
+          "quote": "The results of the project include a smart DH substation design, gains in systemic efficiency due lower DH supply temperatures, scalable building refurbishment options that are mature for market uptake and their impacts/benefits on overall DH system development."
+        },
+        {
+          "field": "customers",
+          "quote": "The main targeted impact is the realisation of the potential of district heating systems as one of the solutions for the decarbonization of the European heating sector."
+        },
+        {
+          "field": "customers",
+          "quote": "The approach to go beyond the state of art includes TRL advancement by demonstrations, systemic perspective in different operational environments within selected partner countries, assessment of benefits in a multi-stakeholder system and stakeholder engagement, related business models and utilisation of human-centric frameworks."
+        },
+        {
+          "field": "stage",
+          "quote": "Call Module 6: Heating and cooling technologies"
+        },
+        {
+          "field": "stage",
+          "quote": "Duration October 2024 - October 2027"
+        }
+      ],
+      "sourceUrl": "https://cetpartnership.eu/projects/thermal-energy-storing-and-digitalization-in-district-heating-to-enable-transition-to-renewable-and-resource-efficient-energy-systems"
+    },
+    {
+      "company": "NewHeatIntegrated",
+      "country": "Germany",
+      "website": null,
+      "product": "PCM based thermal energy storage system for efficient heating applications in the built environment",
+      "customers": "energy customers in the built environment, from single-family homes to shopping centers to self-sufficient villages",
+      "stage": "Active; Joint Call 2022, Category Thermal Energy Storage, Call Module 7.2; duration November 2023 - June 2026; coordinating institution FRAUNHOFER GESELLSCHAFT ZUR FORDERUNG DER ANGEWANDTEN FORSCHUNG EV; budget €1275106.63; participating countries Germany, Finland, Czech Republic",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "Highly flexible and modular PCM based thermal energy storage system for efficient heating applications in the built environment"
+        },
+        {
+          "field": "product",
+          "quote": "The technological objective is, firstly, to develop a phase change material that meets the complex material requirements imposed by the underlying heat storage concept."
+        },
+        {
+          "field": "customers",
+          "quote": "The general objective of NewHeatIntegrated is the realization and demonstration of a next generation heat storage system, which is adapted to the operating conditions of modern carbon free heating systems as well as to the heat demand of energy customers."
+        },
+        {
+          "field": "customers",
+          "quote": "Likewise, this allows the capacity of the system to be scaled to requirement profiles ranging from single-family homes to shopping centers to self-sufficient villages."
+        },
+        {
+          "field": "stage",
+          "quote": "Category Thermal Energy Storage"
+        },
+        {
+          "field": "stage",
+          "quote": "Call Module 7.2: Solutions to energy transition in the built environment"
+        }
+      ],
+      "sourceUrl": "https://cetpartnership.eu/projects/thermal-energy-storing-and-digitalization-in-district-heating-to-enable-transition-to-renewable-and-resource-efficient-energy-systems"
+    },
+    {
+      "company": "TRAINING (Utilifeed)",
+      "country": null,
+      "website": null,
+      "product": "thermal energy storage and digitalization in district heating, including an intelligent management system for smart DH systems and a digital twin for DH systems",
+      "customers": "district heating utilities",
+      "stage": "Ongoing funded project under The Clean Energy Transition Partnership (CETPartnership), announced April 2, 2024; a collaborative effort combining academic, research, and industrial sectors from Norway, Sweden and Germany, with partners including NTNU, Fraunhofer Institute, Högskolan Dalarna, Asplan Viak, Absolicon, Smartplace, and Norsk Energi; lead organisation, budget and duration not stated",
+      "evidence": [
+        {
+          "field": "product",
+          "quote": "This project aims to revolutionize thermal energy storage and digitalization in district heating, steering towards renewable, resource-efficient energy systems."
+        },
+        {
+          "field": "product",
+          "quote": "Advanced Smart DH Systems:** Utilifeed's role involves designing an intelligent management system for smart DH systems."
+        },
+        {
+          "field": "customers",
+          "quote": "Our [scenario analysis](https://www.utilifeed.com/scenario-analysis) and [production optimization](https://www.utilifeed.com/production-optimization) modules are already today strong tools that empower several forward thinking district heating utilities in strengthening their efficiency and position in the energy system."
+        },
+        {
+          "field": "stage",
+          "quote": "Utilifeed Partners with Leading European Entities in the TRAINING Project for Advanced District Heating Solutions"
+        },
+        {
+          "field": "stage",
+          "quote": "We are excited to announce our collaboration with esteemed European partners in the TRAINING project, an innovative initiative funded by The Clean Energy Transition Partnership (CETPartnership)."
+        }
+      ],
+      "sourceUrl": "https://utilifeed.com/blog/utilifeed-partners-with-leading-european-entities-in-the-training-project-for-advanced-district-heating-solutions"
+    }
+  ],
+  "changes": {
+    "previousUrl": "https://businessfinland.fi/en/whats-new/calls/2025/clean-energy-transition-partnership-funding-call-2025",
+    "previousCapturedAt": "2025-06-20T07:11:26Z",
+    "items": [
+      {
+        "kind": "new",
+        "text": "Public-sector organisations may be at most 60% of Finnish sub-consortium total costs; companies must provide at least 40%.",
+        "quoteNow": "The share of public sector organisations in the total costs of the Finnish sub-consortium may not exceed 60%.",
+        "quoteBefore": null
+      },
+      {
+        "kind": "changed",
+        "text": "Consortium rule with research organisations changed: no longer requires three companies in total; two Finnish export companies need their own R&D projects.",
+        "quoteNow": "at least two Finnish export-oriented companies must also be included in the same international consortium with their own research and development project.",
+        "quoteBefore": "the consortium must also include at least three companies, of which at least two must be Finnish export-oriented companies."
+      },
+      {
+        "kind": "new",
+        "text": "Companies applying for funding must have secured total project financing and meet Business Finland R&D criteria.",
+        "quoteNow": "has secured total financing for the duration of the project",
+        "quoteBefore": null
+      },
+      {
+        "kind": "new",
+        "text": "SME project budget must be at least EUR 100,000 to apply for funding.",
+        "quoteNow": "for SMEs, at least EUR 100,000.",
+        "quoteBefore": null
+      },
+      {
+        "kind": "new",
+        "text": "All participants, including self-financed companies, must report participation and costs in the CETP Submission Platform; self-financed partners need own R&D project.",
+        "quoteNow": "All participants, including self-financed companies, must report their participation and project costs in the CETPartnership Submission Platform",
+        "quoteBefore": null
+      },
+      {
+        "kind": "new",
+        "text": "Companies can exceptionally receive grants for experimental development costs.",
+        "quoteNow": "companies can exceptionally also be granted a grant for the approved costs of an experimental development project.",
+        "quoteBefore": null
+      }
+    ]
+  }
 }
