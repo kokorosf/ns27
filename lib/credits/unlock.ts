@@ -1,0 +1,109 @@
+import { buildVerdict } from "@/lib/data";
+import { isVerified } from "@/lib/data/score";
+import { getDb } from "@/lib/db";
+import { InsufficientCredits, balance, debit, refund } from "./ledger";
+import type { Verdict, VerdictResponse } from "@/lib/types";
+
+// Paywalled verdict (Track B, B2), shared by the web route and agent access (MCP). Order: already unlocked → free; else debit one credit →
+// build the verdict → refund if it isn't verified or anything fails → store the unlock.
+// Paid fields only ever leave in the "unlocked" response.
+
+const VERDICT_TIMEOUT_MS = Number(process.env.VERDICT_TIMEOUT_MS || 120_000);
+
+export interface UnlockResult {
+  httpStatus: number;
+  body: VerdictResponse;
+}
+
+function json(body: VerdictResponse, status = 200): UnlockResult {
+  return { httpStatus: status, body };
+}
+
+async function safeBalance(userId: string): Promise<number> {
+  return balance(userId).catch(() => 0);
+}
+
+function storedVerdict(userId: string, callId: string, companyUrl: string): Verdict | null {
+  const db = getDb();
+  const unlocked = db.prepare("SELECT 1 FROM unlocks WHERE user_id = ? AND call_id = ? AND company_url = ?").get(userId, callId, companyUrl);
+  if (!unlocked) return null;
+  const row = db.prepare("SELECT json FROM verdicts WHERE call_id = ? AND company_url = ?").get(callId, companyUrl) as { json: string } | undefined;
+  return row ? (JSON.parse(row.json) as Verdict) : null;
+}
+
+/** How many times this unlock was refunded: part of the debit key, so a retry after a refund is charged again. */
+function attempt(userId: string, callId: string, companyUrl: string): number {
+  const r = getDb()
+    .prepare("SELECT COUNT(*) AS n FROM refunds WHERE user_id = ? AND call_id = ? AND company_url = ?")
+    .get(userId, callId, companyUrl) as { n: number };
+  return r.n;
+}
+
+async function refundUnlock(userId: string, callId: string, companyUrl: string, debitTxnId: string, reason: string) {
+  const r = await refund(userId, debitTxnId, `refund:${callId}`);
+  getDb()
+    .prepare(
+      "INSERT OR IGNORE INTO refunds(debit_txn_id, user_id, call_id, company_url, refund_txn_id, reason, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    )
+    .run(debitTxnId, userId, callId, companyUrl, r.txnId, reason, new Date().toISOString());
+}
+
+function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+  return Promise.race([p, new Promise<T>((_, rej) => setTimeout(() => rej(new Error(`Verdict took longer than ${ms / 1000} s`)), ms))]);
+}
+
+/**
+ * Debit one credit and return the verdict, or refund. One function for every caller, so the money rules can't drift:
+ * already unlocked → free; no credits → 402; build fails → refund + 503; unverified → refund + "refunded".
+ */
+export async function unlockVerdict(userId: string, callId: string, rawCompanyUrl: string): Promise<UnlockResult> {
+  const companyUrl = typeof rawCompanyUrl === "string" ? rawCompanyUrl.trim() : "";
+  if (!companyUrl) return json({ status: "error", reason: "companyUrl is required", balance: await safeBalance(userId) }, 400);
+
+  // 1. Already paid for this call + company: return it again for free.
+  const stored = storedVerdict(userId, callId, companyUrl);
+  if (stored) return json({ status: "unlocked", verdict: stored, balance: await safeBalance(userId) });
+
+  // 2. Debit one credit. The key makes a double click one debit; the attempt number makes a retry after a refund a new charge.
+  let debitTxnId: string;
+  try {
+    const d = await debit(userId, `unlock:${userId}:${callId}:${companyUrl}:${attempt(userId, callId, companyUrl)}`, `unlock:${callId}`);
+    debitTxnId = d.txnId;
+  } catch (err) {
+    if (err instanceof InsufficientCredits) return json({ status: "insufficient_credits", balance: await safeBalance(userId) }, 402);
+    const reason = err instanceof Error ? err.message : "Payment service failed";
+    return json({ status: "error", reason: `Could not take a credit: ${reason}`, balance: await safeBalance(userId) }, 503);
+  }
+
+  // 3. Build the verdict. Any failure refunds the credit.
+  let verdict: Verdict;
+  try {
+    verdict = await withTimeout(buildVerdict(callId, companyUrl), VERDICT_TIMEOUT_MS);
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : "Verdict failed";
+    await refundUnlock(userId, callId, companyUrl, debitTxnId, reason).catch(() => {});
+    return json({ status: "error", reason: `${reason}. Your credit was refunded.`, balance: await safeBalance(userId) }, 503);
+  }
+
+  // 4. Not verified (no rules, or a rule without a source): refund, no paid fields.
+  if (!isVerified(verdict)) {
+    const reason = "We couldn't verify this verdict against the funder's pages, so your credit was refunded.";
+    await refundUnlock(userId, callId, companyUrl, debitTxnId, "unverified").catch(() => {});
+    return json({ status: "refunded", reason, balance: await safeBalance(userId) });
+  }
+
+  // 5. Store and return.
+  const db = getDb();
+  db.prepare(
+    `INSERT INTO verdicts(call_id, company_url, json, created_at) VALUES (?, ?, ?, ?)
+     ON CONFLICT(call_id, company_url) DO UPDATE SET json = excluded.json, created_at = excluded.created_at`,
+  ).run(callId, companyUrl, JSON.stringify(verdict), verdict.createdAt);
+  db.prepare("INSERT OR IGNORE INTO unlocks(user_id, call_id, company_url, debit_txn_id, created_at) VALUES (?, ?, ?, ?, ?)").run(
+    userId,
+    callId,
+    companyUrl,
+    debitTxnId,
+    new Date().toISOString(),
+  );
+  return json({ status: "unlocked", verdict, balance: await safeBalance(userId) });
+}
