@@ -83,13 +83,19 @@ Grant consultants who work on success fees come first, then incubators. Every cl
 - **EIC Accelerator** is the best first demo call. The November 2026 round published every stage: 453 full applications, 88 interviews, 35 funded (about 7.7%), up to €2.5M each. The EIC also publishes the selected companies. Source: https://eic.ec.europa.eu/news (round announcements).
 - **Business Finland** publishes funding at company and project level, so it's good for "who won" but has no per-call odds. Source: https://www.businessfinland.fi/en/About-Us/Strategy-and-effectiveness/Results-and-impact/funding-information/
 
-## Ideas under discussion (not decided, don't build yet)
+### Demo company (decided 3 December)
 
-1. **Winners like you:** compare the startup to past winners of the call ("3 of 11 were Nordic seed-stage SaaS; closest is X"). Proposed as the core feature.
-2. **Calls that aren't open yet:** Keenable search takes a point-in-time cutoff (https://docs.keenable.ai/mcp-server), which may give us "Time Machine" now. Use it to show that a call recurs every year. Needs a 10-minute test.
-3. **What changed since last round:** budget or rule changes, using the same cutoff. First to cut.
-4. **Check a consultant's whole client list at once:** paste several client URLs and rank them by expected value per hour. Mainly a pricing argument.
-5. **Credit packs:** 1 for €5, 10 for €40, 50 for €150.
+- A **fictional sample company** with a one-page site built in Lovable. We do not use a real company and do not claim any sponsor affiliation. The site footer says it's a sample made for a hackathon demo.
+- Proposed profile: Finnish startup in Espoo, founded 2025, 8 people, seed (€1.2M), AI that predicts failures in district heating networks, pilot with two municipal utilities (TRL 6), Finnish patent application filed. Name to be chosen and checked so it isn't a real company.
+- Planned verdicts: **EIC Accelerator** = "Apply, but strengthen novelty first" (one rule unclear); **Business Finland** = strong fit with Finnish past winners.
+- The calls, rules, odds and winners on the card are real and sourced. Only the company is invented.
+
+## Feature cut (decided 3 December)
+
+- **Build:** the verdict card with odds at each stage (applied → interviewed → funded), plus **Winners like you**: compare the company with the call's past winners ("3 of 35 were Nordic seed-stage cleantech; closest is X").
+- **Test for 10 minutes, keep if it works:** **Calls that aren't open yet.** Keenable search takes a point-in-time cutoff (https://docs.keenable.ai/mcp-server); use it to show a call recurs every year.
+- **Pitch only, don't build:** checking a consultant's whole client list at once (ranked by € per hour of writing), and credit packs (1 for €5, 10 for €40, 50 for €150).
+- **Cut:** what changed since last round.
 
 ## Demo (must work end to end)
 
