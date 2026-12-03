@@ -2,6 +2,8 @@
 
 Shared instructions for every coding agent working on this repo (Claude Code, Kiro, Lovable, anything else).
 
+**Start here (3 December, 11:45):** read `FINAL_PLAN.md`, the merged team plan. Then run `gh issue list --repo kokorosf/ns27 --label team` and read the pinned decisions issue (#1) and your track's issue (#2 A data, #3 B payments + hosting, #4 C frontend + pitch). Teammates post updates for each other's agents as issue comments, so check them before starting a task and post there when you change a shared contract or finish a checkpoint.
+
 **Read `PROJECT_CONTEXT.md` first.** It holds the product, the customer, the sponsor tools, the demo flow and the team split. If this file and that one disagree, `PROJECT_CONTEXT.md` wins. If either disagrees with the team, the team wins: ask.
 
 ## Situation
