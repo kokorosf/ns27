@@ -40,6 +40,7 @@ Shared instructions for every coding agent working on this repo (Claude Code, Ki
 - Tests: `npm test` (vitest; uses mock data and an in-memory database).
 - Type check: `npx next typegen && npx tsc --noEmit`.
 - Data source: `DATA_MODE=mock` (default), `DATA_MODE=live` (Keenable + Claude), or `DEMO_OFFLINE=1` (reads `data/cache/`).
+- Agent access (MCP): with the dev server running, `claude mcp add --transport http grant-verdict http://localhost:3000/api/mcp` (add `--header "x-api-key: $AGENT_API_KEY"` if `AGENT_API_KEY` is set). Tools: `find_calls`, `get_verdict` (1 credit), `buy_credits`, `get_balance`.
 
 ## Stack notes
 

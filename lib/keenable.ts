@@ -173,11 +173,35 @@ export async function timeMachineVersions(url: string, collapse: "day" | "month"
   return (data.versions ?? []).map((v) => ({ acquiredAt: v.acquired_at }));
 }
 
-/** asOf must be a full RFC 3339 timestamp, e.g. 2025-03-01T00:00:00Z. */
-export async function timeMachineFetch(urls: string[], asOf: string): Promise<{ url: string; content: string | null }[]> {
-  const data = await post<{ results?: Array<{ url: string; status?: string; content?: string | null }> }>(
-    "/v1/time-machine/fetch",
-    { urls, as_of: asOf, content: { max_chars: 15_000 } },
+export interface TimeMachineResult { url: string; title: string; snippet: string; acquiredAt: string | null }
+
+/** Searches the web as Keenable captured it at `asOf` (RFC 3339, e.g. 2025-12-03T00:00:00Z). One domain at most. */
+export async function timeMachineSearch(
+  query: string,
+  asOf: string,
+  opts: { domain?: string; maxResults?: number } = {},
+): Promise<TimeMachineResult[]> {
+  const body: Record<string, unknown> = { query, as_of: asOf, max_results: opts.maxResults ?? 5, snippet_max_length: 400 };
+  if (opts.domain) body.include_domains = [opts.domain];
+  const data = await post<{ results?: Array<{ url: string; title?: string; snippet?: string; acquired_at?: string }> }>(
+    "/v1/time-machine/search",
+    body,
+    30_000,
   );
-  return (data.results ?? []).map((r) => ({ url: r.url, content: r.status === "ok" ? (r.content ?? null) : null }));
+  return (data.results ?? []).map((r) => ({ url: r.url, title: r.title ?? "", snippet: r.snippet ?? "", acquiredAt: r.acquired_at ?? null }));
+}
+
+export interface TimeMachinePage { url: string; content: string | null; acquiredAt: string | null; title: string | null }
+
+/** Reads up to 10 pages as they were at `asOf` (RFC 3339). content is null when no copy was captured by then. */
+export async function timeMachineFetch(urls: string[], asOf: string, maxChars = 15_000): Promise<TimeMachinePage[]> {
+  const data = await post<{
+    results?: Array<{ url: string; status?: string; content?: string | null; acquired_at?: string | null; title?: string | null }>;
+  }>("/v1/time-machine/fetch", { urls: urls.slice(0, 10), as_of: asOf, content: { max_chars: maxChars } });
+  return (data.results ?? []).map((r) => ({
+    url: r.url,
+    content: r.status === "ok" ? (r.content ?? null) : null,
+    acquiredAt: r.acquired_at ?? null,
+    title: r.title ?? null,
+  }));
 }
