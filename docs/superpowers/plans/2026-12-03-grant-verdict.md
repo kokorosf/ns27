@@ -8,17 +8,31 @@
 
 **Tech Stack:** Next.js (App Router) + TypeScript, better-sqlite3, Tailwind + shadcn/ui, vitest, `@modelcontextprotocol/sdk` (Keenable SELECT), `@anthropic-ai/sdk`, CREEM REST API (test mode), Verda CPU instance + Caddy.
 
-**Spec:** `PROJECT_CONTEXT.md` (product, customer, sponsor tools, demo, decisions). Rules for agents: `CLAUDE.md`.
+**Spec:** `FINAL_PLAN.md` (the merged plan: product, card, demo script, scope, owners, decisions), then `PROJECT_CONTEXT.md`. Rules for agents: `CLAUDE.md`.
+
+## Changes from the merge (3 December, about 11:40)
+
+`FINAL_PLAN.md` merged Alex's, Oliver's and Koko's ideas. What changed in this plan:
+
+1. **Task 0 is done** on `origin/alex-branch` (commit `7e74108`, Next.js 16.5). Merge it into `main`; nobody redoes Task 0.
+2. **Demo calls (ids from Alex's `combinedplan.md`):** `eic-challenge-smart-cities` (EIC Accelerator Challenge: Climate-Neutral and Smart Cities, replacing `eic-accelerator`) and `cetp` (CETPartnership Heating & cooling, replacing `bf-tempo` / `bf-sprint-grant`). Rename them in the mocks and `tests/contract.test.ts`.
+3. **Contract additions (additive only, so nothing breaks):** `Verdict.effectiveDeadline?` (added to `PAID_KEYS`), `ScanResponse.checked?` and `excluded?`, and `CreditsResponse` with CREEM ledger entries. The effort range and per-document working go in `effort.drivers` (no type change). `RecurringInfo` is now filled from published call pages, not only Time Machine.
+4. **Track A:** new Task A1 seeds calls, odds, openings, documents and winners from `research/`; A3 adds the word-for-word quote check; A4 adds the effective deadline and effort with the working shown; A6 builds the recurring badge from published pages, with Time Machine as an extra.
+5. **Track B:** `GET /api/credits` also returns CREEM `entries` for the usage page; B1 decides by 12:00 whether to fall back to a SQLite ledger.
+6. **Track C:** adds the usage page (C4) and the EUnita side-by-side slide (C6).
+7. **Owners and clock** start from 11:40 (table below). Packs and prices are unchanged.
 
 ## Owners and clock (Helsinki time)
 
 | Time | A: data | B: payments + hosting | C: frontend + pitch |
 |---|---|---|---|
-| 11:15–11:45 | Task 0 (whoever is fastest) → everyone pulls | Task B1 spike | Lovable sample site (Task C1) |
+| Owner (proposed) | Oliver | Alex | Koko |
+| 11:25 | | Task 0 done on `alex-branch` | |
 | 11:30 | Keenable workshop: Time Machine + SELECT questions | | |
-| 11:45–13:30 | A2, A3, A4 | B2, B3, B4 | C2, C3 |
+| 11:40–12:00 | pull merged `main` | merge `alex-branch` → `main`; B1 spike | Lovable sample site (Task C1) |
+| 12:00–13:30 | A1, A2, A3 | B2, B3, B4 | C2, C3 |
 | 13:30 | **Checkpoint: full flow works on one laptop with real data** | | |
-| 13:30–16:00 | A5, A6 (Time Machine only if enabled) | B5 (Verda), B6 | C4, C5 |
+| 13:30–16:00 | A4, A5, A6 | B5 (Verda), B6 | C4, C5 |
 | 16:00 | **Feature freeze.** Fixes only | | C6 video |
 | 17:45 | **Submit** (C) | | |
 
@@ -52,14 +66,14 @@ CREEM has a REST Customer Credits API (exact calls in `PROJECT_CONTEXT.md` under
 app/
   page.tsx                          C  URL input + call list
   calls/[id]/page.tsx               C  verdict card (locked/unlocked)
-  credits/page.tsx                  C  buy packs
+  credits/page.tsx                  C  buy packs + usage table
   checkout/return/page.tsx          C  shown after CREEM redirect
   api/scan/route.ts                 A  POST {url} → ScanResponse
   api/calls/[id]/verdict/route.ts   B  POST {companyUrl} → paywall + buildVerdict
   api/checkout/route.ts             B  POST {pack} → {checkoutUrl}
   api/checkout/confirm/route.ts     B  GET ?checkout_id= → grant if completed → redirect
   api/webhooks/creem/route.ts       B  POST webhook
-  api/credits/route.ts              B  GET → {balance}
+  api/credits/route.ts              B  GET → CreditsResponse {balance, entries}
 components/verdict/                 C  VerdictCard, RulesList, OddsFunnel, Lookalikes, EffortBox, Paywall
 lib/types.ts                        0  shared contract (below)
 lib/db.ts                           0  SQLite open + schema
@@ -72,6 +86,7 @@ lib/keenable.ts                     A  search, fetchPages, select (MCP), timeMac
 lib/llm.ts                          A  Claude JSON extraction helper
 lib/credits/ledger.ts               B  balance, grant, debit, refund (wraps CREEM Customer Credits API)
 lib/creem.ts                        B  createCheckout, getCheckout, verifySignature
+data/seed/                          A  calls, odds, openings, documents, winners from research/
 data/cache/                         A  offline JSON for the sample company
 tests/                              all vitest
 deploy/Caddyfile, deploy/README.md  B  Verda deploy
@@ -101,8 +116,8 @@ export interface CallSummary {               // free
   deadline: string | null; amountEur: number | null; fitReason: string;
   recurring: RecurringInfo | null;          // filled only if Time Machine works
 }
-export interface RecurringInfo { pastOpenings: string[]; nextExpected: string | null; source: Source }
-export interface ScanResponse { company: CompanyProfile; calls: CallSummary[] }
+export interface RecurringInfo { pastOpenings: string[]; nextExpected: string | null; source: Source }  // from published call pages; Time Machine adds proof if enabled
+export interface ScanResponse { company: CompanyProfile; calls: CallSummary[]; checked?: number; excluded?: number }  // "N calls checked, M excluded by rules": real scan numbers only
 
 export interface Rule { text: string; status: RuleStatus; why: string; source: Source }  // source.quote = funder's words
 export interface OddsStage { label: "Applied" | "Interviewed" | "Funded" | string; count: number }
@@ -112,14 +127,15 @@ export interface Winner {
   whySimilar?: string;
 }
 export interface Lookalikes { summary: string; closest: Winner[] }   // "3 of 35 were Nordic seed-stage cleantech"
-export interface Effort { hours: number; drivers: string[] }
+export interface Effort { hours: number; drivers: string[] }  // hours = midpoint; drivers carry the published range and one line per document
+export interface EffectiveDeadline { date: string; why: string; source: Source }  // always shown as "(derived)"
 export type Recommendation = "apply" | "apply_with_fixes" | "dont_apply";
 export interface Verdict {                    // paid
   callId: string; companyUrl: string; recommendation: Recommendation; headline: string;
   rules: Rule[]; odds: Odds | null; winners: Winner[]; lookalikes: Lookalikes | null;
-  effort: Effort; eurPerHour: number | null; createdAt: string;
+  effort: Effort; eurPerHour: number | null; effectiveDeadline?: EffectiveDeadline | null; createdAt: string;
 }
-export const PAID_KEYS = ["recommendation","headline","rules","odds","winners","lookalikes","effort","eurPerHour"] as const;
+export const PAID_KEYS = ["recommendation","headline","rules","odds","winners","lookalikes","effort","eurPerHour","effectiveDeadline"] as const;
 
 // API responses
 export type VerdictResponse =
@@ -131,6 +147,8 @@ export type Pack = "p1" | "p10" | "p50";
 export const PACKS: Record<Pack, { credits: number; priceEur: number }> =
   { p1: { credits: 1, priceEur: 5 }, p10: { credits: 10, priceEur: 40 }, p50: { credits: 50, priceEur: 150 } };
 export const DEMO_USER_ID = "demo";
+export interface CreditEntry { id: string; type: "credit" | "debit" | "reverse" | string; amount: number; reference: string; createdAt: string }
+export interface CreditsResponse { balance: number; entries: CreditEntry[] }   // GET /api/credits, from CREEM balance + entries
 ```
 
 ```ts
@@ -152,7 +170,7 @@ CREATE TABLE IF NOT EXISTS webhook_events(id TEXT PRIMARY KEY, processed_at TEXT
 
 `.env.example`: `DATA_MODE`, `DEMO_OFFLINE`, `DB_PATH`, `APP_URL`, `KEENABLE_API_KEY`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` (default `claude-sonnet-5-5`), `CREEM_API_KEY`, `CREEM_API_BASE` (`https://test-api.creem.io`), `CREEM_WEBHOOK_SECRET`, `CREEM_PRODUCT_P1`, `CREEM_PRODUCT_P10`, `CREEM_PRODUCT_P50`, `SAMPLE_COMPANY_URL`.
 
-Mock data (`lib/data/mock.ts`): one sample company and two calls, **EIC Accelerator** (`id: "eic-accelerator"`, odds stages Applied 453 → Interviewed 88 → Funded 35, round "November 2026", amountEur 2_500_000, recommendation `apply_with_fixes`, one rule `unclear` on novelty) and **Business Finland** (`id: "bf-tempo"` or whichever call A picks, recommendation `apply`). Mark every mock value that isn't verified with `source.url: "https://example.invalid/mock"` so it can't be mistaken for real data.
+Mock data (`lib/data/mock.ts`): one sample company and two calls, **EIC Accelerator Challenge: Climate-Neutral and Smart Cities** (`id: "eic-challenge-smart-cities"`, odds stages Applied 453 → Interviewed 88 → Funded 35, round "May–July 2026 cut-off (whole Accelerator, not the Challenge alone)", amountEur 2_500_000, recommendation `apply_with_fixes`, one rule `unclear` on the Mission-city letter of intent) and **CETPartnership Heating & cooling** (`id: "cetp"`, stages 378 → 121 → 109 → 50, recommendation `dont_apply` because the consortium rule fails, `recurring` filled with the 2022–2026 openings). *Merge note: Alex's Task 0 used `eic-accelerator` and `bf-sprint-grant`; A renames them in A1.* Mark every mock value that isn't verified with `source.url: "https://example.invalid/mock"` so it can't be mistaken for real data.
 
 - [ ] **Step 1:** `npx create-next-app@latest . --ts --tailwind --app --eslint --no-src-dir --import-alias "@/*"` (keep existing files), then `npm i better-sqlite3 @anthropic-ai/sdk @modelcontextprotocol/sdk zod` and `npm i -D vitest @types/better-sqlite3`; `npx shadcn@latest init -d`. Add `"test": "vitest run"` to `package.json`.
 - [ ] **Step 2: Write the failing test** `tests/contract.test.ts`:
@@ -179,11 +197,17 @@ test("mock verdict for eic-accelerator has stage odds", async () => {
 
 ## Track A: data (Keenable + Claude)
 
-### Task A1: Confirm the demo data by hand (before code, about 20 minutes)
+### Task A1: Seed data from today's research (about 30 minutes)
 
-- [ ] Open the EIC Accelerator pages and confirm the November 2026 round figures (453 / 88 / 35), the list of selected companies, the eligibility rules page and the next cut-off date. Save the URLs in `data/sources.md`.
-- [ ] Pick the Business Finland call. Confirm its rules page and find 5 or more Finnish past recipients in Business Finland's open funding data.
+Most demo data was already found and checked (see `research/` and `FINAL_PLAN.md` section 3). Turn it into seed files instead of searching again.
+
+- [ ] `data/seed/calls.json`: EIC Smart Cities, CETP Heating & cooling, DUT 2026, EU Innovation Fund SME call, each with funder, rules-page URL, deadline (or `null`), amount, and `openings` (CETP 2022–2026 from `research/cetp-district-heating-winners.md`).
+- [ ] `data/seed/odds.json`: EIC 453 → 88 → 35 and CETP 378 → 121 → 109 → 50, each with its source URL.
+- [ ] `data/seed/winners.json`: the 35 EIC winners (from the PDF text in `research/eic-accelerator-winners-2026-nov.md`; mark the four `consumers-protection.org` websites as unverified), the CETP district-heating projects, and the Nordic national winners. Every row keeps `source_url`.
+- [ ] `data/seed/documents.json`: the documents each call needs (EIC short and full proposal, interview; CETP pre-proposal and full proposal) with their sources, for the effort estimate.
+- [ ] Rename the mocks to `eic-challenge-smart-cities` and `cetp` in `lib/data/mock.ts` (CETP replaces `bf-sprint-grant`) and update `tests/contract.test.ts`, which calls `buildVerdict("eic-accelerator", …)`. If Alex has already pushed `lib/data/live/known-calls.ts`, put the seed there instead of new files.
 - [ ] At the **11:30 Keenable workshop**, ask them to enable Time Machine for our org (the 403 `request_id` helps) and confirm SELECT is called over MCP at `https://select.keenable.ai/mcp` with `X-API-Key`.
+- [ ] Commit: `feat(data): seed calls, odds, winners from research`.
 
 ### Task A2: Keenable client + live scan
 
@@ -226,8 +250,9 @@ expect(eurPerHour(null, 0.1, 100)).toBeNull();
 expect(eurPerHour(100_000, null, 100)).toBeNull();
 ```
 - [ ] **Step 2:** Run. Expected: FAIL.
-- [ ] **Step 3:** Implement `score.ts`. Then `buildVerdictLive`: rules via SELECT over the call's rules page (fall back to `fetchPages` + `extractJson` if SELECT is unavailable), each rule with `source.quote` = the funder's exact words and a pass/fail/unclear status for this company; odds from the round announcement page; winners via SELECT over the selected-companies list (or Business Finland data). Save each verdict in the `verdicts` table and winners in `winners`.
-- [ ] **Step 4:** Run tests (PASS). Run live for `eic-accelerator` with the sample company and check every rule has a real URL.
+- [ ] **Step 3:** Implement `score.ts`. Then `buildVerdictLive`: `fetchPages([rulesUrl])` + `extractJson` for the rules (SELECT is optional here), each rule with `source.quote` = the funder's exact words and a pass/fail/unclear status for this company. **Quote check** (Alex mentions `lib/data/verify.ts`; reuse it if pushed): `quoteInPage(quote, pageText)` compares after collapsing whitespace and lower-casing; a rule whose quote isn't on the page is dropped. Odds and winners come from `data/seed/` (A1); SELECT over the EIC PDF and CETP project pages replaces the seed if it works (should-have). Save each verdict in the `verdicts` table and winners in `winners`.
+- [ ] Add to `tests/score.test.ts`: `quoteInPage` ignores whitespace and case differences, and rejects a quote that isn't in the page.
+- [ ] **Step 4:** Run tests (PASS). Run live for `eic-challenge-smart-cities` with the sample company and check every rule has a real URL.
 - [ ] **Step 5:** Commit: `feat(data): live verdict with rules, odds, winners`.
 
 ### Task A4: Winners like you + effort + recommendation
@@ -236,17 +261,18 @@ expect(eurPerHour(100_000, null, 100)).toBeNull();
 
 - [ ] **Step 1: Failing test:** `recommendationFor(rules)` returns `dont_apply` if any rule is `fail`, `apply_with_fixes` if any is `unclear`, otherwise `apply`.
 - [ ] **Step 2:** Implement `recommendationFor(rules: Rule[]): Recommendation` in `score.ts`. Run (PASS).
-- [ ] **Step 3:** Lookalikes: one `extractJson` call comparing `CompanyProfile` with the winners list → `Lookalikes` with `summary` ("N of M were …") and up to 3 `closest`, each keeping its `source`. Effort: `extractJson` over the call's application guide → `Effort` (hours + drivers such as page limits, video, interview, consortium). Headline is one sentence built from the recommendation and the weakest rule.
+- [ ] **Step 3:** Lookalikes: one `extractJson` call comparing `CompanyProfile` with the winners list → `Lookalikes` with `summary` ("N of M were …", plus the pattern as advice, e.g. "all joined a research-institute-led consortium after a small national grant") and up to 3 `closest`, each keeping its `source`. Effort: from `data/seed/documents.json` with an hours rate per document type and a consortium multiplier → `Effort.hours` (midpoint) and one `drivers` line per document plus the range; the rates are our assumption and the card says so. For EIC, show the published estimates (120–500 h, unverified blog sources) as the range. Effective deadline (EIC): from the monthly short-proposal batches and the 4–6-week reply → `effectiveDeadline: { date: "2027-03-17", why, source }` (stated 20 Jan 2027 is out of reach as of 3 December). Headline is one sentence built from the recommendation and the weakest rule.
 - [ ] **Step 4:** Live run on both demo calls. Commit: `feat(data): winners like you, effort, recommendation`.
 
 ### Task A5: Offline cache
 
-- [ ] Run live scan + both verdicts for `SAMPLE_COMPANY_URL` and write them to `data/cache/scan.json`, `data/cache/verdict-eic-accelerator.json` and `data/cache/verdict-<bf-id>.json` (script: `npm run cache:demo`, `scripts/cache-demo.ts`).
+- [ ] Run live scan + both verdicts for `SAMPLE_COMPANY_URL` and write them to `data/cache/scan.json`, `data/cache/verdict-eic-challenge-smart-cities.json` and `data/cache/verdict-cetp.json` (script: `npm run cache:demo`, `scripts/cache-demo.ts`).
 - [ ] Check that `DEMO_OFFLINE=1 npm run dev` with wifi off still runs the whole flow. Commit: `feat(data): offline demo cache`.
 
-### Task A6 (only if Time Machine is enabled by 13:00): calls that aren't open yet
+### Task A6: calls that aren't open yet
 
-- [ ] For each call in a scan, `timeMachineVersions(call.url)` → `timeMachineFetch` for 1–2 past captures → `extractJson` the opening dates → `RecurringInfo`. On `FeatureNotEnabled`, leave `recurring: null`. Show it on the call list ("Opens every March, last 3 years").
+- [ ] Fill `RecurringInfo` from the seeded `openings` (CETP has published call pages for 2022–2026), with `nextExpected` marked as derived. Show it on the call list ("Opened every year since 2022, next ~June 2027").
+- [ ] Only if Time Machine is enabled by 13:00: `timeMachineVersions(call.url)` → `timeMachineFetch` for 1–2 past captures as extra proof. On `FeatureNotEnabled`, keep the seeded version.
 - [ ] Commit: `feat(data): recurring calls via time machine`.
 
 ---
@@ -256,7 +282,7 @@ expect(eurPerHour(100_000, null, 100)).toBeNull();
 ### Task B1: CREEM spike (15 minutes max)
 
 - [ ] In the CREEM test dashboard, create products `p1` (€5), `p10` (€40) and `p50` (€150) as one-time payments, and put their ids in `.env.local`. Create the webhook endpoint later (B5) and keep the test webhook secret.
-- [ ] With the test key, create a credit account for a test customer, `credit` 1, `debit` 1, `reverse` the debit, and read `balance` and `entries` with curl, to confirm the calls in `PROJECT_CONTEXT.md`. Check whether a product can carry the **customer credits add-on** (then CREEM grants credits on purchase by itself). Ask CREEM staff to switch on the **Agentic Marketplace** for the test store.
+- [ ] With the test key, create a credit account for a test customer, `credit` 1, `debit` 1, `reverse` the debit, and read `balance` and `entries` with curl, to confirm the calls in `PROJECT_CONTEXT.md`. **If this doesn't work by 12:00**, implement the same `ledger.ts` functions over a SQLite `ledger` table instead and tell the team; checkout and webhook stay on CREEM. Check whether a product can carry the **customer credits add-on** (then CREEM grants credits on purchase by itself). Ask CREEM staff to switch on the **Agentic Marketplace** for the test store.
 
 ### Task B2: CREEM credits wrapper + paywalled verdict route
 
@@ -350,7 +376,7 @@ grantForCheckout(checkoutId: string, userId: string, pack: Pack): { applied: boo
 
 ### Task C4: Credits page + return page
 
-- [ ] `/credits`: three packs from `PACKS` (show "€4 per check" on `p10` and "€3 per check" on `p50`). Clicking one → `POST /api/checkout` → `window.location = checkoutUrl`. `/checkout/return?ok=1|0`: success or "payment still processing" with a refresh button, plus a link back to the last call.
+- [ ] `/credits`: three packs from `PACKS` (show "€4 per check" on `p10` and "€3 per check" on `p50`), the line "Can't verify it? Your credit comes back.", and the **usage table** below: balance and every CREEM entry (credit, debit, reverse) from `GET /api/credits` → `CreditsResponse`. Clicking one → `POST /api/checkout` → `window.location = checkoutUrl`. `/checkout/return?ok=1|0`: success or "payment still processing" with a refresh button, plus a link back to the last call.
 - [ ] Commit: `feat(ui): credits and return pages`.
 
 ### Task C5: Integration pass (13:30, with A and B)
@@ -362,4 +388,4 @@ grantForCheckout(checkoutId: string, userId: string, pack: Pack): { applied: boo
 - [ ] 2-minute video (screen recording of the demo flow, voice-over with the pitch line "Eligibility tells you if you can apply. Past winners tell you if you should."). Upload to YouTube.
 - [ ] `README.md`: what it does, how to run it (`npm i`, `.env.local`, `npm run dev`, `DEMO_OFFLINE=1`), the sponsor tools used, and credits for libraries, APIs and models.
 - [ ] Submit by **17:45**: video link, short description, repo link. Post the Verda summary (`deploy/README.md`) in Verda's Discord channel.
-- [ ] Pitch (1:30): problem (consultants work unpaid until a grant is won) → demo → why us (past winners, sourced, pay per check) → pricing (packs; cheaper than Granter's €100/month). Prepare for Q&A: data sources, what happens when no source is found, agent access.
+- [ ] Pitch (1:30): follow the demo script in `FINAL_PLAN.md` section 6. Add the EUnita side-by-side slide (screenshot `research/eunita-check/11-matcher-report-part1.jpg` against our EIC card). Prepare for Q&A: data sources, what happens when no source is found, agent access.
