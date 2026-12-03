@@ -186,7 +186,7 @@ The reversal on the usage page comes from a rehearsal run against a call whose r
 
 ## 8. Who does what
 
-Recommended owners (decision 2): **A = Oliver** (ran all the Keenable research), **B = Alex** (built Task 0, knows the stack), **C = Koko** (did the competitor check, owns the side-by-side slide and the pitch).
+Owners (re-split at 11:55 to match the work actually done; Oliver agreed): **A = Alex** (has built most of Track A on `alex-branch`: Keenable client, live scan, live verdict with checks, `known-calls.ts`, cache script, plus a working card page), **B = Oliver** (nobody had started CREEM), **C = Koko** (sample site, splitting Alex's page into locked and unlocked card, credits and usage pages, slides, video). The column headers below are tracks; read A = Alex, B = Oliver.
 
 | Time | A: data (Keenable + Claude) | B: payments + hosting (CREEM + Verda) | C: frontend + pitch |
 |---|---|---|---|
@@ -217,9 +217,9 @@ Recommended owners (decision 2): **A = Oliver** (ran all the Keenable research),
 ## 10. Decisions to confirm now
 
 1. **Merge `alex-branch` into `main` now** and build on Alex's Task 0. *Recommend yes:* it matches the contract in the plan.
-2. **Owners:** A Oliver, B Alex, C Koko. *Recommend yes* (see section 8).
+2. **Owners (re-split 11:55):** A Alex, B Oliver, C Koko. Oliver agreed; Alex and Koko to confirm (see section 8).
 3. **Price: €5 per check**, packs €5 / €40 / €150. *Already decided* (Alex agreed in `combinedplan.md`); Oliver and Koko only need to nod.
-4. **Demo calls: EIC Smart Cities (unlocked first) + CETP Heating & cooling (the national-coverage moment)**, ids `eic-challenge-smart-cities` and `cetp`, replacing the Business Finland creative-industries and Sprint calls. *Recommend yes* (same as `combinedplan.md`): creative industries doesn't fit a cleantech company, so keep its numbers (78 → 71 applications) as pitch proof only.
+4. **Demo calls: EIC Smart Cities (unlocked first) + CETP Heating & cooling (the national-coverage moment)**, ids `eic-challenge-smart-cities` and `cetp`. Sprint Grant (`bf-sprint-grant`) and IF26 SME (`if26-sme`) are also on the list (section 7). *Recommend yes* (same as `combinedplan.md`): creative industries doesn't fit a cleantech company, so keep its numbers (78 → 71 applications) as pitch proof only.
 5. **Fictional sample company** (district-heating AI, Espoo), so the register and financials feature is cut. *Recommend fictional:* the consent rule and the demo's safety outweigh "a judge can name the company".
 6. **Keep the free call list** as the entry point, but don't pitch it as the edge. *Recommend yes:* it's one URL to a result (Koko's idea 9) and sets up the paywall.
 7. **Contract changes (additive):** `Verdict.effectiveDeadline?: {date, why, source} | null` (added to `PAID_KEYS`), `ScanResponse.checked?` and `excluded?`, `CreditsResponse {balance, entries}` for the usage page; effort range and working go in `effort.drivers`. *Recommend yes:* Alex's shapes plus the usage-page response.
@@ -319,11 +319,11 @@ Task-by-task detail for coding agents: shared types, endpoints, tests and the ow
 
 | Time | A: data | B: payments + hosting | C: frontend + pitch |
 |---|---|---|---|
-| Owner (proposed) | Oliver | Alex | Koko |
+| Owner (re-split 11:55) | Alex | Oliver | Koko |
 | 11:25 | | Task 0 done on `alex-branch` | |
 | 11:30 | Keenable workshop: Time Machine + SELECT questions | | |
-| 11:40–12:00 | pull merged `main` | merge `alex-branch` → `main`; B1 spike | Lovable sample site (Task C1) |
-| 12:00–13:30 | A1, A2, A3 | B2, B3, B4 | C2, C3 |
+| 11:40–12:00 | live scan + verdict built on `alex-branch`; merge it → `main` | B1 spike | Lovable sample site (Task C1) |
+| 12:00–13:30 | add `bf-sprint-grant` + `if26-sme` (`research/known-calls-gaps.md`), fix `cetp`/`dut` notes, A4, A5 cache | B2, B3, B4 | C2, C3 |
 | 13:30 | **Checkpoint: full flow works on one laptop with real data** | | |
 | 13:30–16:00 | A4, A5, A6 | B5 (Verda), B6 | C4, C5 |
 | 16:00 | **Feature freeze.** Fixes only | | C6 video |
