@@ -1,0 +1,228 @@
+{
+  "callId": "eic-challenge-smart-cities",
+  "companyUrl": "https://kokorosf.github.io/kaukovahti/",
+  "recommendation": "apply_with_fixes",
+  "headline": "Apply, but first confirm: project must address one of the priorities: energy and buildings, transport and mobility, or resource management.",
+  "rules": [
+    {
+      "text": "Applicant must be a single SME established in an EU Member State or Associated Country",
+      "status": "pass",
+      "why": "Website shows an 8-person Finnish limited company (Oy) in Espoo, founded 2025, which fits SME size and Finland is a Member State. No official register or financials were available to confirm the SME status.",
+      "source": {
+        "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIC-2027-ACCELERATOR-01",
+        "title": "EU Funding & Tenders Portal",
+        "quote": "a single company classified as a SME, and established within a Member State or an Associated Country (see Annex 2); or"
+      }
+    },
+    {
+      "text": "Project must address one of the priorities: energy and buildings, transport and mobility, or resource management",
+      "status": "unclear",
+      "why": "Website describes software that predicts district-heating pipe and substation failures and plans to cut heat loss and CO₂. This plausibly fits Energy and Buildings (energy efficiency, waste heat and thermal networks), but it is not an obvious match. Frame the proposal around decarbonising urban heating networks.",
+      "source": {
+        "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator/eic-accelerator-challenges-2027/climate-neutral-and-smart-cities_en",
+        "title": "Climate-Neutral and Smart Cities",
+        "quote": "The start-ups and SMEs to be supported under this Challenge must look to develop and deploy deep-tech innovations that will address one of the following priorities:"
+      }
+    },
+    {
+      "text": "Challenge focuses on deep-tech solutions including nature-based and engineering approaches",
+      "status": "unclear",
+      "why": "Website describes a machine-learning model at TRL 6 but does not say what is technically novel. The proposal needs to show real deep-tech content, such as proprietary algorithms or validated results, beyond standard analytics software.",
+      "source": {
+        "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator/eic-accelerator-challenges-2027/climate-neutral-and-smart-cities_en",
+        "title": "Climate-Neutral and Smart Cities",
+        "quote": "This Challenge competition focuses on deep-tech solutions including Nature-based Solutions (NbS) and engineering approaches."
+      }
+    },
+    {
+      "text": "Applicants are strongly encouraged to get a letter of intent from a Cities Mission city",
+      "status": "unclear",
+      "why": "This is only encouraged, not mandatory. Website mentions two pilots with Finnish municipal energy utilities but no Cities Mission letter of intent. Ask the pilot cities, such as Espoo or others in the Mission, for letters of intent.",
+      "source": {
+        "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator/eic-accelerator-challenges-2027/climate-neutral-and-smart-cities_en",
+        "title": "Climate-Neutral and Smart Cities",
+        "quote": "applicants are strongly encouraged to engage with at least one of the cities that are part of the Climate-Neutral and Smart Cities Mission and secure a clear commitment, in the form of a letter of intent underlining interest in the proposed solution."
+      }
+    },
+    {
+      "text": "Concurrent submissions to EIC Accelerator and STEP Scale Up calls are not permitted",
+      "status": "unclear",
+      "why": "Website says nothing about other EIC submissions. Check with the company that no other EIC Accelerator or STEP proposal is awaiting feedback.",
+      "source": {
+        "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIC-2027-ACCELERATOR-01",
+        "title": "EU Funding & Tenders Portal",
+        "quote": "Concurrent submissions to the EIC Accelerator, the EIC STEP Scale Up call and the EIC STEP Defence Scale Up call-before the evaluation feedback has been provided for the earlier submission - are not permitted;"
+      }
+    }
+  ],
+  "odds": {
+    "round": "EIC Accelerator May–July 2026 cut-offs, all topics (results 16 November 2026)",
+    "stages": [
+      {
+        "label": "Applied",
+        "count": 453
+      },
+      {
+        "label": "Interviewed",
+        "count": 88
+      },
+      {
+        "label": "Funded",
+        "count": 35
+      }
+    ],
+    "successRate": 0.0772626931567329,
+    "source": {
+      "url": "https://eic.ec.europa.eu/news/european-innovation-council-selects-35-deep-tech-companies-its-accelerator-support-2026-11-16_en",
+      "title": "The European Innovation Council selects 35 deep tech companies for its Accelerator support"
+    }
+  },
+  "winners": [
+    {
+      "company": "Carbonaide Oy",
+      "country": "Finland",
+      "year": 2026,
+      "amountEur": null,
+      "source": {
+        "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
+        "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
+      },
+      "whySimilar": "Finnish climate-tech SME in the latest round, blended finance"
+    },
+    {
+      "company": "CeLLife Technologies Oy",
+      "country": "Finland",
+      "year": 2025,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish battery diagnostics via signal-processing software"
+    },
+    {
+      "company": "SKYFORA OY",
+      "country": "Finland",
+      "year": 2026,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish data-driven forecasting software, won twice"
+    },
+    {
+      "company": "Quanturi Oy",
+      "country": "Finland",
+      "year": 2022,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish data analytics/AI predicting outcomes"
+    },
+    {
+      "company": "Geyser Batteries Oy",
+      "country": "Finland",
+      "year": 2025,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish energy-system company, blended finance"
+    },
+    {
+      "company": "Aurelia Turbines Oy",
+      "country": "Finland",
+      "year": 2019,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish distributed energy generation"
+    },
+    {
+      "company": "Hypermine Global Oy",
+      "country": "Finland",
+      "year": 2025,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish real-time sensing/analytics for industry"
+    },
+    {
+      "company": "Teraloop Oy",
+      "country": "Finland",
+      "year": 2019,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish grid energy storage"
+    }
+  ],
+  "lookalikes": {
+    "summary": "Page 2 lists 63 Finnish winning companies, and several work on energy or data analytics (for example CeLLife, Skyfora, Quanturi, Geyser, Teraloop), but only 1 of the 35 companies in the latest round (Carbonaide) is Finnish, and none is a district-heating or software-forecasting firm. Recent Finnish winners (2024–2026) mostly received blended finance, while the older ones were mostly grant only; this suggests that a seed-stage company with 2 pilots would need to show a larger commercial case (our reading), such as paid deployments and the Sweden and Denmark expansion, before entering a full application.",
+    "closest": [
+      {
+        "company": "Carbonaide Oy",
+        "country": "Finland",
+        "year": 2026,
+        "amountEur": null,
+        "source": {
+          "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
+          "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
+        },
+        "whySimilar": "Finnish climate-tech SME in the latest round, blended finance"
+      },
+      {
+        "company": "CeLLife Technologies Oy",
+        "country": "Finland",
+        "year": 2025,
+        "amountEur": null,
+        "source": {
+          "url": "https://eiceu.com/countries/finland",
+          "title": "EIC Accelerator Winners in Finland: 63 Companies"
+        },
+        "whySimilar": "Finnish battery diagnostics via signal-processing software"
+      },
+      {
+        "company": "SKYFORA OY",
+        "country": "Finland",
+        "year": 2026,
+        "amountEur": null,
+        "source": {
+          "url": "https://eiceu.com/countries/finland",
+          "title": "EIC Accelerator Winners in Finland: 63 Companies"
+        },
+        "whySimilar": "Finnish data-driven forecasting software, won twice"
+      }
+    ]
+  },
+  "effort": {
+    "hours": 110,
+    "drivers": [
+      "Short proposal (form, pitch deck and short written answers) plus video, estimate: ~45 h",
+      "Cities Mission letters of intent and city engagement, estimate: ~20 h",
+      "Budget, impact and market/IP sections, estimate: ~25 h",
+      "Full proposal and interview preparation if invited, estimate: ~20 h"
+    ]
+  },
+  "eurPerHour": 1756,
+  "createdAt": "2026-12-03T11:22:34.977Z",
+  "companyFacts": null,
+  "effectiveDeadline": {
+    "date": "2027-03-17",
+    "why": "Derived: a short proposal must get a GO first. The next monthly batch starts 1 January 2027, with an answer by about 12 February 2027, so the first reachable full-proposal cut-off is 17 March 2027. The 20 January 2027 cut-off is out of reach. Submit the short proposal before 1 January 2027.",
+    "source": {
+      "url": "https://eic.ec.europa.eu/news/european-innovation-council-selects-35-deep-tech-companies-its-accelerator-support-2026-11-16_en",
+      "title": "EIC announcement, 16 November 2026 (short-proposal batches and timing)"
+    }
+  }
+}

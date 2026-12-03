@@ -1,0 +1,142 @@
+{
+  "callId": "dut",
+  "companyUrl": "https://kokorosf.github.io/kaukovahti/",
+  "recommendation": "dont_apply",
+  "headline": "The 2026 call closed to new applicants on 17 November 2026; expect the next one around September 2027. Don't apply yet: consortium must be transnational with at least three funded partners from three countries.",
+  "rules": [
+    {
+      "text": "Consortium must be transnational with at least three funded partners from three countries",
+      "status": "fail",
+      "why": "The website says Kaukovahti has \"no research or industrial consortium partners yet\" and names no foreign partners. Build a consortium with funded partners from two other DUT countries, e.g. via the DUT b2match platform. The 2026 call is closed, so aim for the next call around September 2027.",
+      "source": {
+        "url": "https://dutpartnership.eu/calls/dut-call-2026",
+        "title": "DUT Call 2026",
+        "quote": "A consortium must be transnational and include at least three funded partners from three countries in total."
+      }
+    },
+    {
+      "text": "Consortium must include an urban government authority",
+      "status": "unclear",
+      "why": "The website mentions two pilots with Finnish municipal energy utilities, which could be municipally owned service providers. It names no consortium or commitment to join one. Ask the pilot utilities whether they would join as partners and confirm their municipal ownership.",
+      "source": {
+        "url": "https://dutpartnership.eu/calls/dut-call-2026",
+        "title": "DUT Call 2026",
+        "quote": "Consortia must include at least one urban government authority (city, municipality or entity providing key urban services, so long as this entity is owned by a local government (confirmation of this by the local government may be requested by the Call Secretariat)) either as a Main Applicant, Co-applicant, or Cooperation Partner depending on the national/regional eligibility criteria."
+      }
+    },
+    {
+      "text": "Company must have secured total project financing",
+      "status": "unclear",
+      "why": "The website says Kaukovahti is seed stage, funded by founders and angels, and plans a seed extension. It does not say whether the full project budget is secured. Show the financing plan, including the seed extension, in the application.",
+      "source": {
+        "url": "https://businessfinland.fi/en/services/funding/calls/2026/dut-funding-call-2026",
+        "title": "Driving Urban Transitions (DUT) Partnership Funding Call 2026",
+        "quote": "has secured total financing for the duration of the project"
+      }
+    },
+    {
+      "text": "SME project budget must be at least EUR 100,000",
+      "status": "unclear",
+      "why": "The website gives no project budget. An 8-person company with a funding range of EUR 200,000–500,000 should be able to reach the minimum, but this has to be planned and confirmed.",
+      "source": {
+        "url": "https://businessfinland.fi/en/services/funding/calls/2026/dut-funding-call-2026",
+        "title": "Driving Urban Transitions (DUT) Partnership Funding Call 2026",
+        "quote": "To ensure impact of funding, the project budget must be significant in relation to the scale of the applicant’s business; for SMEs, at least EUR 100,000."
+      }
+    },
+    {
+      "text": "Company must have capability for an ambitious R&D project",
+      "status": "unclear",
+      "why": "The website shows a data science, energy engineering and software team of 8 and a TRL 6 prototype. It also plans sales in Sweden and Denmark, which fits the international aim. A company founded in 2025 has a thin track record, so document the R&D plan and team experience.",
+      "source": {
+        "url": "https://businessfinland.fi/en/services/funding/calls/2026/dut-funding-call-2026",
+        "title": "Driving Urban Transitions (DUT) Partnership Funding Call 2026",
+        "quote": "has the capabilities to implement an ambitious R&D project"
+      }
+    },
+    {
+      "text": "Project must fit the call topics and Transition Pathways",
+      "status": "unclear",
+      "why": "The website describes district-heating failure prediction and heat-loss and CO₂ reduction. This could fit Positive Energy Districts (energy efficiency), but the fit is not stated. Check the topic descriptions in the call text and position the project accordingly.",
+      "source": {
+        "url": "https://dutpartnership.eu/calls/dut-call-2026",
+        "title": "DUT Call 2026",
+        "quote": "Projects should contribute to one or more of our three thematic areas, the [Transition Pathways](https://dutpartnership.eu/transition-pathways): 15-minute City, Circular Urban Economies and Positive Energy Districts."
+      }
+    },
+    {
+      "text": "Maximum project duration is 36 months",
+      "status": "unclear",
+      "why": "The website gives no project plan or duration. A 36-month or shorter plan is feasible, so this is a planning point rather than a barrier.",
+      "source": {
+        "url": "https://businessfinland.fi/en/services/funding/calls/2026/dut-funding-call-2026",
+        "title": "Driving Urban Transitions (DUT) Partnership Funding Call 2026",
+        "quote": "The maximum duration of funded research and development projects is 36 months."
+      }
+    }
+  ],
+  "odds": {
+    "round": "DUT Call 2025",
+    "stages": [
+      {
+        "label": "Applied",
+        "count": 244
+      },
+      {
+        "label": "Invited",
+        "count": 102
+      },
+      {
+        "label": "Funded",
+        "count": 39
+      }
+    ],
+    "successRate": 0.1598360655737705,
+    "source": {
+      "url": "https://dutpartnership.eu/news/39-projects-suggested-funding-dut-call-2025",
+      "title": "39 Projects Suggested for Funding in DUT Call 2025"
+    }
+  },
+  "winners": [
+    {
+      "company": "PEDPower",
+      "country": "Finland",
+      "year": 2025,
+      "amountEur": null,
+      "source": {
+        "url": "https://dutpartnership.eu/projects/pedpower",
+        "title": "PEDPower | dut"
+      },
+      "whySimilar": "Finnish-coordinated PED project on district heating, IoT and flexibility, with Finnish SME partners"
+    }
+  ],
+  "lookalikes": {
+    "summary": "One of the 39 funded projects, PEDPower, clearly resembles Kaukovahti: it is Finnish-coordinated, works on district heating and energy flexibility, and includes four Finnish small companies (Salusfin Oy, MeshWorks Wireless Oy, Iotoi Oy, AccuHeat Oy); the pages give no detail on the other 38. PEDPower was led by a research institute (VTT) with partners from Czech Republic, Portugal and Slovenia and municipal partners (Espoo), so the next step for Kaukovahti is probably to join a research-led consortium as a Finnish SME partner, using its Espoo utility pilots as the municipal link (our reading).",
+    "closest": [
+      {
+        "company": "PEDPower",
+        "country": "Finland",
+        "year": 2025,
+        "amountEur": null,
+        "source": {
+          "url": "https://dutpartnership.eu/projects/pedpower",
+          "title": "PEDPower | dut"
+        },
+        "whySimilar": "Finnish-coordinated PED project on district heating, IoT and flexibility, with Finnish SME partners"
+      }
+    ]
+  },
+  "effort": {
+    "hours": 160,
+    "drivers": [
+      "Consortium building with foreign partners and a city partner, estimate: ~50 h",
+      "Stage 1 pre-proposal (concise description, partner descriptions, budget indications), estimate: ~35 h",
+      "Business Finland national application and financing plan, estimate: ~30 h",
+      "Stage 2 full proposal, if invited, estimate: ~45 h"
+    ]
+  },
+  "eurPerHour": null,
+  "createdAt": "2026-12-03T11:23:20.456Z",
+  "companyFacts": null,
+  "effectiveDeadline": null
+}

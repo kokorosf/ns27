@@ -1,0 +1,249 @@
+{
+  "callId": "eic-accelerator",
+  "companyUrl": "https://kokorosf.github.io/kaukovahti/",
+  "recommendation": "apply_with_fixes",
+  "headline": "Apply, but first confirm: innovation must be game-changing, able to create or disrupt markets.",
+  "rules": [
+    {
+      "text": "Applicant must be a single SME established in an EU Member State or Associated Country",
+      "status": "pass",
+      "why": "Website: Finnish limited company (Oy) in Espoo, 8 people, so very likely an SME in a Member State. No register or financials were available to confirm SME status formally.",
+      "source": {
+        "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIC-2027-ACCELERATOR-01",
+        "title": "EU Funding & Tenders Portal",
+        "quote": "a single company classified as a SME, and established within a Member State or an Associated Country (see Annex 2); or"
+      }
+    },
+    {
+      "text": "Single company applies; no consortium or partners needed",
+      "status": "pass",
+      "why": "Website: Kaukovahti is a single company with no consortium partners. The call needs none, so this is no obstacle.",
+      "source": {
+        "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+        "title": "EIC Accelerator",
+        "quote": "Single start-ups and SMEs, individuals intending to launch a SME and small mid-caps (can apply for equity only)."
+      }
+    },
+    {
+      "text": "Innovation must be at TRL 6 to 8 for grant activities",
+      "status": "pass",
+      "why": "Website states TRL 6, with the prototype demonstrated in the operating networks of two pilot utilities. This is at the lower end of the range.",
+      "source": {
+        "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+        "title": "EIC Accelerator",
+        "quote": "Grant component up to **EUR 2.5M** for innovation activities (TRL 6 to 8)"
+      }
+    },
+    {
+      "text": "Innovation must be game-changing, able to create or disrupt markets",
+      "status": "unclear",
+      "why": "Website describes predictive maintenance for district heating, with plans for Sweden and Denmark. It does not show market-creating or disruptive potential. Make this case clearly in the short proposal, with evidence of market size and differentiation.",
+      "source": {
+        "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+        "title": "EIC Accelerator",
+        "quote": "have a **innovative, game changing product**, service or business model that could **create new markets** or **disrupt existing ones** in Europe and even worldwide,"
+      }
+    },
+    {
+      "text": "Project must be too risky for private investors alone",
+      "status": "unclear",
+      "why": "Website says the company is funded by founders and angels and plans a seed extension. It gives no evidence on investor risk or funding gaps. Document why private investors alone will not fund the next phase.",
+      "source": {
+        "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+        "title": "EIC Accelerator",
+        "quote": "are looking for **substantial funding**, but the risks involved are too high for private investors alone to invest"
+      }
+    },
+    {
+      "text": "Company must have ambition and commitment to scale up",
+      "status": "pass",
+      "why": "Website lists moving from pilots to paid deployments in 2027, expansion to Sweden and Denmark, and a seed extension. This shows scale-up ambition.",
+      "source": {
+        "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+        "title": "EIC Accelerator",
+        "quote": "have the ambition and commitment to **scale up**,"
+      }
+    },
+    {
+      "text": "Investment component is EUR 1M to EUR 10M; grant up to EUR 2.5M",
+      "status": "unclear",
+      "why": "Website gives no budget or funding need. A seed-stage company with 8 people may struggle to justify EUR 1M or more. Prepare a costed plan showing absorption capacity.",
+      "source": {
+        "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+        "title": "EIC Accelerator",
+        "quote": "Investment component of **EUR 1M up to EUR 10M** for scaling up and other activities (TRL 6 to 9)"
+      }
+    }
+  ],
+  "odds": {
+    "round": "May–July 2026 cut-offs (results 16 November 2026)",
+    "stages": [
+      {
+        "label": "Applied",
+        "count": 453
+      },
+      {
+        "label": "Interviewed",
+        "count": 88
+      },
+      {
+        "label": "Funded",
+        "count": 35
+      }
+    ],
+    "successRate": 0.0772626931567329,
+    "source": {
+      "url": "https://eic.ec.europa.eu/news/european-innovation-council-selects-35-deep-tech-companies-its-accelerator-support-2026-11-16_en",
+      "title": "The European Innovation Council selects 35 deep tech companies for its Accelerator support"
+    }
+  },
+  "winners": [
+    {
+      "company": "SKYFORA OY",
+      "country": "Finland",
+      "year": 2026,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish data/forecasting software for decision-making; won Oct 2022 and March 2026"
+    },
+    {
+      "company": "CeLLife Technologies Oy",
+      "country": "Finland",
+      "year": 2025,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish energy-sector diagnostics via signal processing and data analysis"
+    },
+    {
+      "company": "Carbonaide Oy",
+      "country": "Finland",
+      "year": 2026,
+      "amountEur": null,
+      "source": {
+        "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
+        "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
+      },
+      "whySimilar": "Finnish climate/construction company in the latest round (July 2026), blended finance"
+    },
+    {
+      "company": "Delta Cygni Labs Oy",
+      "country": "Finland",
+      "year": 2024,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish industrial software company, blended finance"
+    },
+    {
+      "company": "Hypermine Global Oy",
+      "country": "Finland",
+      "year": 2025,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish real-time sensor-data analytics for industry"
+    },
+    {
+      "company": "Sensmet Oy",
+      "country": "Finland",
+      "year": 2025,
+      "amountEur": null,
+      "source": {
+        "url": "https://eiceu.com/countries/finland",
+        "title": "EIC Accelerator Winners in Finland: 63 Companies"
+      },
+      "whySimilar": "Finnish industrial measurement and data for critical decisions"
+    },
+    {
+      "company": "Unbound Potential AG",
+      "country": "Switzerland",
+      "year": 2026,
+      "amountEur": null,
+      "source": {
+        "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
+        "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
+      },
+      "whySimilar": "Energy infrastructure for grids, 2026 round"
+    },
+    {
+      "company": "INSOLIGHT SA",
+      "country": "Switzerland",
+      "year": 2026,
+      "amountEur": null,
+      "source": {
+        "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
+        "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
+      },
+      "whySimilar": "Microclimate data intelligence for energy (agrivoltaics), grant only"
+    }
+  ],
+  "lookalikes": {
+    "summary": "Of the 63 Finnish winners listed (page 2), I can read off about 6 recent (2024–2026) ones in energy, industrial data or software that resemble this company, and only 1 Finnish company (Carbonaide Oy) is among the 35 winners in the latest round. They got in mostly with blended finance (grant plus equity), at later stages than an 8-person seed company, and none of the listed winners is a district-heating predictive-maintenance firm (our reading); a next step would be to firm up paid utility deployments and look for a research or industrial partner, and perhaps use a grant-only or smaller national or Horizon route first (our reading).",
+    "closest": [
+      {
+        "company": "SKYFORA OY",
+        "country": "Finland",
+        "year": 2026,
+        "amountEur": null,
+        "source": {
+          "url": "https://eiceu.com/countries/finland",
+          "title": "EIC Accelerator Winners in Finland: 63 Companies"
+        },
+        "whySimilar": "Finnish data/forecasting software for decision-making; won Oct 2022 and March 2026"
+      },
+      {
+        "company": "CeLLife Technologies Oy",
+        "country": "Finland",
+        "year": 2025,
+        "amountEur": null,
+        "source": {
+          "url": "https://eiceu.com/countries/finland",
+          "title": "EIC Accelerator Winners in Finland: 63 Companies"
+        },
+        "whySimilar": "Finnish energy-sector diagnostics via signal processing and data analysis"
+      },
+      {
+        "company": "Carbonaide Oy",
+        "country": "Finland",
+        "year": 2026,
+        "amountEur": null,
+        "source": {
+          "url": "https://eic.ec.europa.eu/document/download/b9e5675e-940d-4ad4-acfb-2019912077d2_en?filename=EIC%20Accelerator-May-July%202026%20Cut%20Off.pdf",
+          "title": "EIC Accelerator-May-July 2026 Cut Off.xlsx"
+        },
+        "whySimilar": "Finnish climate/construction company in the latest round (July 2026), blended finance"
+      }
+    ]
+  },
+  "effort": {
+    "hours": 95,
+    "drivers": [
+      "Short proposal: 12-page form, estimated ~40 h",
+      "Pitch deck of up to 10 slides, estimated ~15 h",
+      "Video pitch of up to 3 minutes, estimated ~15 h",
+      "Market, financial and investor-risk evidence (cap table, funding need), estimated ~15 h",
+      "Review, portal registration and submission, estimated ~10 h"
+    ]
+  },
+  "eurPerHour": 2033,
+  "createdAt": "2026-12-03T11:22:49.196Z",
+  "companyFacts": null,
+  "effectiveDeadline": {
+    "date": "2027-03-17",
+    "why": "Derived: a short proposal must get a GO first. The next monthly batch starts 1 January 2027, with an answer by about 12 February 2027, so the first reachable full-proposal cut-off is 17 March 2027. The 20 January 2027 cut-off is out of reach. Submit the short proposal before 1 January 2027.",
+    "source": {
+      "url": "https://eic.ec.europa.eu/news/european-innovation-council-selects-35-deep-tech-companies-its-accelerator-support-2026-11-16_en",
+      "title": "EIC announcement, 16 November 2026 (short-proposal batches and timing)"
+    }
+  }
+}
