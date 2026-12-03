@@ -6,10 +6,14 @@ import { useEffect, useState } from "react";
 export function Progress({ steps, active = true }: { steps: string[]; active?: boolean }) {
   const n = useTicker(active);
   if (!active) return null;
+  const i = Math.min(n, steps.length - 1);
   return (
-    <div role="status" className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-white p-4 text-sm text-zinc-600">
-      <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-zinc-300 border-t-zinc-900" />
-      {steps[Math.min(n, steps.length - 1)]}
+    <div role="status" className="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3.5 text-[17px] text-ink-2">
+      <span aria-hidden className="size-5 shrink-0 rounded-full border-[2.5px] border-line border-t-cobalt motion-safe:animate-spin" />
+      <span className="min-w-0 flex-1">{steps[i]}</span>
+      <span className="shrink-0 font-mono text-sm text-ink-3">
+        step {i + 1} of {steps.length}
+      </span>
     </div>
   );
 }

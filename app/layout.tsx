@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Swiss Evidence type: Inter for text, Inter Tight for headings and big figures, JetBrains Mono for numbers and sources.
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const interTight = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin"], display: "swap" });
+const mono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Grant Verdict",
@@ -19,11 +14,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className={`${geistSans.className} min-h-full flex flex-col`}>{children}</body>
+    <html lang="en" className={`${inter.variable} ${interTight.variable} ${mono.variable} h-full antialiased`}>
+      <body className={`${inter.className} min-h-full flex flex-col bg-white text-ink`}>{children}</body>
     </html>
   );
 }

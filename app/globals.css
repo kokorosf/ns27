@@ -4,12 +4,36 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * "Swiss Evidence" (ui-ux-pro-max: Swiss Modernism 2.0 + accessible palette): white ground, near-black ink,
+ * one cobalt accent for links and selection, status colours always paired with an icon or a word.
+ * Every text colour here passes 4.5:1 on white.
+ */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-heading: var(--font-inter-tight), var(--font-inter), sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), sans-serif;
+  --color-ink: #0a0a0a;
+  --color-ink-2: #404040;
+  --color-ink-3: #525252;
+  --color-line: #e5e5e5;
+  --color-line-strong: #d4d4d4;
+  --color-wash: #f5f5f5;
+  --color-cobalt: #1d3fd8;
+  --color-cobalt-dark: #132c9e;
+  --color-cobalt-soft: #f3f5ff;
+  --color-pass: #0f7b3f;
+  --color-pass-soft: #e3f3e9;
+  --color-unclear: #9a5300;
+  --color-unclear-soft: #fff1d6;
+  --color-fail: #b42318;
+  --color-fail-soft: #fde8e8;
+  --color-verdict-apply: #22c55e;
+  --color-verdict-fixes: #f59e0b;
+  --color-verdict-dont: #dc2626;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -55,18 +79,18 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: #0a0a0a;
+  --primary-foreground: #ffffff;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: #525252;
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #e5e5e5;
+  --input: #d4d4d4;
+  --ring: #1d3fd8;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -126,5 +150,43 @@
   }
   html {
     @apply font-sans;
+  }
+  /* A visible keyboard focus ring everywhere (ui-ux-pro-max: never remove focus rings). */
+  :focus-visible {
+    outline: 3px solid var(--color-cobalt);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+}
+
+/* Small caps label used above sections and figures. */
+@utility label-caps {
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+/* Big figures: display face, tight tracking, tabular numbers. */
+@utility figure-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
