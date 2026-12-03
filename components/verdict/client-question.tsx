@@ -10,6 +10,8 @@ export interface TextCheck {
   state?: "busy" | { error: string };
 }
 
+const OP_WORDS = { "<": "less than", "<=": "at most", ">": "more than", ">=": "at least", "==": "exactly" } as const;
+
 const VERDICT_TEXT = {
   pass: { label: "pass", cls: "border-emerald-300 bg-emerald-50 text-emerald-900" },
   fail: { label: "fail", cls: "border-red-300 bg-red-50 text-red-900" },
@@ -77,7 +79,7 @@ export function ClientQuestionInput({
             />
             {input.unit && <span className="text-sm text-zinc-600">{input.unit}</span>}
             {typeof value === "number" && Math.abs(value) >= 1000 && (
-              <span className="text-sm tabular-nums text-zinc-500">= {withUnit(value, input.unit)}</span>
+              <span className="text-sm tabular-nums text-zinc-500">({value.toLocaleString("en-GB")})</span>
             )}
           </>
         )}
@@ -99,7 +101,7 @@ export function ClientQuestionInput({
           <div className="w-full space-y-2">
             <textarea
               id={id}
-              rows={2}
+              rows={3}
               maxLength={1000}
               placeholder={input.placeholder ?? "Write the client's answer"}
               value={typeof value === "string" ? value : ""}
@@ -125,7 +127,7 @@ export function ClientQuestionInput({
       </div>
       {input.kind === "number" && (
         <p className="mt-1 text-xs text-zinc-500">
-          Passes when the answer is {input.op} {withUnit(input.threshold, input.unit)}.
+          Passes when the answer is {OP_WORDS[input.op]} {withUnit(input.threshold, input.unit)}.
         </p>
       )}
       {input.kind === "text" && current && check?.judged && (
