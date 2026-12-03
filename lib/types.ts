@@ -23,13 +23,14 @@ export interface ScanResponse {
   scannedAt?: string; // when this list was made (ISO); stored scans are re-checked when older than a day
   stale?: boolean; // a stored scan older than a day
   sinceLastCheck?: ScanChanges | null; // what changed since the previous check of the same website
+  asOf?: string; // Time Machine run: YYYY-MM-DD; everything was read from copies captured before this day
 }
 
 /** Calls that appeared or went away since the previous check (titles). Removed = closed or no longer found. */
 export interface ScanChanges { since: string; added: string[]; removed: string[] }
 
 /** A company the workspace added (GET /api/projects); its page is /companies/<id>. */
-export interface ScanHistoryRow { id: string; url: string; name: string; country: string | null; sector: string | null; calls: number; scannedAt: string; stale: boolean }
+export interface ScanHistoryRow { id: string; url: string; name: string; country: string | null; sector: string | null; calls: number; scannedAt: string; stale: boolean; asOf: string | null }
 
 /** source.quote holds the funder's own words. */
 export interface Rule {

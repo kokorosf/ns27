@@ -1,6 +1,6 @@
 import * as z from "zod/v4";
 import { getDb } from "@/lib/db";
-import { fetchPages, search, timeMachineFetch, type FetchedPage } from "@/lib/keenable";
+import { fetchPages, search, timeMachineFetch, timeMachineSearch, type FetchedPage } from "@/lib/keenable";
 import { extractJson } from "@/lib/llm";
 import { findPublicFinancials, lookupFinnishCompany, type PublicFinancials, type RegistryFacts } from "@/lib/registry";
 import type { ClientQuestion, CompanyFacts, Effort, Lookalikes, Odds, Rule, Verdict, Winner } from "@/lib/types";
@@ -119,7 +119,7 @@ export interface VerdictOptions {
 
 export async function buildVerdictLive(callId: string, companyUrl: string, opts: VerdictOptions = {}): Promise<Verdict> {
   const call = loadCall(callId);
-  const sources = { ...(await sourcesFor(call)), ...opts.sources };
+  const sources = { ...(await sourcesFor(call, opts.asOf)), ...opts.sources };
 
   const urls = unique([companyUrl, ...sources.rulesUrls, ...sources.resultsUrls, ...sources.winnersUrls]);
   const fetched = opts.asOf ? await fetchAsOf(urls.slice(0, 20), opts.asOf) : await fetchPages(urls.slice(0, 20), { maxChars: 32_000 });
@@ -338,7 +338,7 @@ function loadCall(callId: string): CallInfo {
   return { id: row.id, title: row.title, funder: row.funder, url: row.url, amountEur: row.amount_eur };
 }
 
-async function sourcesFor(call: CallInfo): Promise<VerdictSources> {
+async function sourcesFor(call: CallInfo, asOf?: string): Promise<VerdictSources> {
   if (call.known) {
     return {
       rulesUrls: call.known.rulesUrls,
@@ -348,10 +348,9 @@ async function sourcesFor(call: CallInfo): Promise<VerdictSources> {
       roundYear: call.known.roundYear,
     };
   }
-  // Unknown call: look for the previous round's results on the web.
-  const found = await search(`${call.title} ${call.funder} results applications received projects selected for funding`, {
-    maxResults: 6,
-  }).catch(() => []);
+  // Unknown call: look for the previous round's results on the web (in a Time Machine run, the web as it was then).
+  const q = `${call.title} ${call.funder} results applications received projects selected for funding`;
+  const found = await (asOf ? timeMachineSearch(q, asOf, { maxResults: 6 }) : search(q, { maxResults: 6 })).catch(() => []);
   const past = found.filter((r) => r.url !== call.url).slice(0, 2).map((r) => r.url);
   return { rulesUrls: [call.url], resultsUrls: past, winnersUrls: past, roundLabel: null, roundYear: null };
 }

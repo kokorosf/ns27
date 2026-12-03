@@ -1,4 +1,6 @@
-import { LiveLimitReached, SampleOnly, scanCompany } from "@/lib/data";
+import { validAsOf, withAsOf } from "@/lib/as-of";
+import { LiveLimitReached, scanCompany } from "@/lib/data";
+import { PublicError } from "@/lib/errors";
 import { recordScan } from "@/lib/scan-history";
 import { DEMO_USER_ID } from "@/lib/types";
 
@@ -22,12 +24,20 @@ export async function POST(req: Request) {
     return Response.json({ error: "Only http and https addresses are supported." }, { status: 400 });
   }
 
+  // Time Machine: {"asOf": "2025-11-20"} reads only the web as Keenable captured it before that day. The date rides in
+  // the address (#as-of=…, lib/as-of.ts), so the company page, unlocks and verdicts stay apart from today's run.
+  const asOf = (body as { asOf?: unknown })?.asOf;
+  if (asOf != null && asOf !== "" && !validAsOf(asOf)) {
+    return Response.json({ error: "Pick a date in the past for the Time Machine." }, { status: 400 });
+  }
+  const target = validAsOf(asOf) ? withAsOf(url.toString(), asOf) : url.toString();
+
   try {
     // Kept for the workspace's list of earlier checks, with what changed since the last check of this website.
-    return Response.json(recordScan(DEMO_USER_ID, await scanCompany(url.toString())));
+    return Response.json(recordScan(DEMO_USER_ID, await scanCompany(target)));
   } catch (err) {
     if (err instanceof LiveLimitReached) return Response.json({ error: err.message }, { status: 429 });
-    if (err instanceof SampleOnly) return Response.json({ error: err.message }, { status: 422 });
+    if (err instanceof PublicError) return Response.json({ error: err.message }, { status: 422 });
     console.error("scan failed", err);
     return Response.json({ error: "We couldn't read that website. Check the address, or try again in a moment." }, { status: 503 });
   }

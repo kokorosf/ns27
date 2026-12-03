@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CallBadges } from "@/components/call-meta";
 import { CountUp } from "@/components/motion/count-up";
+import { splitAsOf } from "@/lib/as-of";
 import type { CallSummary, ScanResponse } from "@/lib/types";
 import { daysUntil, eur, fmtDate } from "@/lib/ui/format";
 import { callHref } from "@/lib/ui/session";
@@ -18,6 +19,17 @@ export const SCAN_STEPS = [
   "Picking the calls that fit…",
 ];
 
+/** Shown on every page of a Time Machine run: what the date means and that nothing after it was read. */
+export function TimeMachineBanner({ asOf }: { asOf: string }) {
+  return (
+    <p className="animate-rise rounded-xl border-[1.5px] border-brand bg-wash px-5 py-4 text-[17px] text-ink-2">
+      <b className="text-ink">Time Machine · as of {fmtDate(asOf)}.</b> Everything here was read from Keenable&apos;s copies of the web
+      captured before this day: the company&apos;s website, the grant registries and the funders&apos; pages. Nothing published later
+      was used.
+    </p>
+  );
+}
+
 export function fmtWhen(iso: string): string {
   const d = new Date(iso);
   const time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
@@ -31,8 +43,8 @@ export function CompanyProfileSection({ scan }: { scan: ScanResponse }) {
         <div className="label-caps">Company, read from its website</div>
         <h1 className="mt-1.5 mb-3 font-display text-[44px] leading-none font-extrabold tracking-[-0.025em]">{scan.company.name}</h1>
         <p className="max-w-[68ch] text-[17px] leading-relaxed text-ink-2">{scan.company.summary}</p>
-        <a href={scan.company.url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-[15px] text-ink-3 hover:underline">
-          {scan.company.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+        <a href={splitAsOf(scan.company.url).url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-[15px] text-ink-3 hover:underline">
+          {splitAsOf(scan.company.url).url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
         </a>
       </div>
       <dl className="grid flex-[1_1_260px] grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-xl border border-line px-5 py-4 text-base">
@@ -163,12 +175,12 @@ export function ScanSkeleton() {
 }
 
 /** POST /api/scan for a website; throws the server's own message on failure. */
-export async function scanWebsite(typedUrl: string): Promise<ScanResponse> {
+export async function scanWebsite(typedUrl: string, asOf?: string | null): Promise<ScanResponse> {
   const target = /^https?:\/\//i.test(typedUrl.trim()) ? typedUrl.trim() : `https://${typedUrl.trim()}`;
   const res = await fetch("/api/scan", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ url: target }),
+    body: JSON.stringify(asOf ? { url: target, asOf } : { url: target }),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error ?? "The scan failed. Try again.");

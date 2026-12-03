@@ -1,6 +1,8 @@
 import * as z from "zod/v4";
 import { getDb } from "@/lib/db";
-import { fetchPages, search, type SearchResult } from "@/lib/keenable";
+import { asOfInstant, withAsOf } from "@/lib/as-of";
+import { PublicError } from "@/lib/errors";
+import { fetchPages, search, timeMachineFetch, timeMachineSearch, type SearchResult } from "@/lib/keenable";
 import { extractJson } from "@/lib/llm";
 import { lookupFinnishCompany } from "@/lib/registry";
 import type { CallSummary, CompanyProfile, ScanResponse } from "@/lib/types";
@@ -74,16 +76,38 @@ const PickSchema = z.object({
 // Search results Claude sees when picking (registry results come first in the list).
 const MAX_RESULTS = 60;
 
-export async function scanCompanyLive(url: string): Promise<ScanResponse> {
-  const today0 = new Date().toISOString().slice(0, 10);
-  // Start Time Machine lookups for known calls that aren't open now, so they run alongside the scan.
-  for (const k of KNOWN_CALLS) if (needsPastEditions(k, today0)) void pastEditions(k);
+interface Page { content: string | null; finalUrl: string; title: string | null; error: string | null }
 
-  const [site] = await fetchPages([url], { maxChars: 12_000 });
-  if (!site.content) throw new Error(`Could not read ${url}: ${site.error ?? "empty page"}`);
+/**
+ * opts.asOf (YYYY-MM-DD) runs the Time Machine: the website, the registries and the funders' pages are read only from
+ * Keenable's copies captured before that day, "today" in the prompts is that day, and the researched calls (which hold
+ * today's knowledge: this year's deadlines, rules, winners) are left out. The company's address comes back with
+ * #as-of=… (lib/as-of.ts), so its page, unlocks and verdicts stay apart from today's.
+ */
+export async function scanCompanyLive(url: string, opts: { asOf?: string } = {}): Promise<ScanResponse> {
+  const at = opts.asOf ? asOfInstant(opts.asOf) : null;
+  const knownCalls = at ? [] : KNOWN_CALLS;
+  const today0 = opts.asOf ?? new Date().toISOString().slice(0, 10);
+  // Start Time Machine lookups for known calls that aren't open now, so they run alongside the scan.
+  for (const k of knownCalls) if (needsPastEditions(k, today0)) void pastEditions(k);
+
+  const read = async (urls: string[], maxChars: number): Promise<Page[]> =>
+    at
+      ? (await timeMachineFetch(urls, at, maxChars)).map((p) => ({
+          content: p.content,
+          finalUrl: p.url,
+          title: p.title,
+          error: p.content ? null : "no copy captured by then",
+        }))
+      : await fetchPages(urls, { maxChars });
+  const [site] = await read([url], 12_000);
+  if (!site?.content) {
+    if (at) throw new PublicError(`Keenable's Time Machine has no copy of ${url} from before ${opts.asOf}. Try a later date.`);
+    throw new Error(`Could not read ${url}: ${site?.error ?? "empty page"}`);
+  }
   // The About page usually says where the company is based, and the country decides which registries to search.
   const aboutUrls = aboutLinks(site.content, site.finalUrl).slice(0, 2);
-  const about = aboutUrls.length ? (await fetchPages(aboutUrls, { maxChars: 5_000 }).catch(() => [])).filter((p) => p.content) : [];
+  const about = aboutUrls.length ? (await read(aboutUrls, 5_000).catch(() => [])).filter((p) => p.content) : [];
 
   const [profile, registry] = await Promise.all([
     extractJson(
@@ -98,7 +122,7 @@ ${about.map((p) => `\nPAGE ${p.finalUrl}\n"""\n${p.content}\n"""`).join("\n")}`,
       ProfileSchema,
       { effort: "low" },
     ),
-    lookupFinnishCompany(url, site.title).catch(() => null),
+    at ? Promise.resolve(null) : lookupFinnishCompany(url, site.title).catch(() => null),
   ]);
   // The official register settles the country (and the name) when the website doesn't say.
   if (registry) {
@@ -115,7 +139,7 @@ ${about.map((p) => `\nPAGE ${p.finalUrl}\n"""\n${p.content}\n"""`).join("\n")}`,
   const topics = profile.searchTopics.slice(0, 3);
   const topic = topics[0] ?? profile.sector ?? "";
   const localTopic = profile.localTopics[0] ?? topic;
-  const year = new Date().getUTCFullYear();
+  const year = Number(today0.slice(0, 4));
   type Q = [string, Parameters<typeof search>[1]];
   const registries = registriesFor(profile.country);
   const registryQueries: Q[] = registries.slice(0, 6).flatMap((r): Q[] => {
@@ -138,20 +162,27 @@ ${about.map((p) => `\nPAGE ${p.finalUrl}\n"""\n${p.content}\n"""`).join("\n")}`,
     ...profile.grantTypes.slice(0, 1).map((g): Q => [`${g} ${country} ${topic} open call`.trim(), { maxResults: 6 }]),
   ];
   const queries: Q[] = [...registryQueries, ...funderQueries, ...openQueries];
-  const settled = await Promise.allSettled(queries.map(([q, o]) => search(q, o)));
+  const run = ([q, o]: Q): Promise<SearchResult[]> =>
+    at
+      ? timeMachineSearch(q, at, { domain: o?.site, maxResults: o?.maxResults }).then((rs) =>
+          // Only copies captured before the day (the Time Machine's own promise, checked again here).
+          rs.filter((r) => !r.acquiredAt || r.acquiredAt <= at).map((r) => ({ url: r.url, title: r.title, snippet: r.snippet, publishedAt: r.acquiredAt })),
+        )
+      : search(q, o);
+  const settled = await Promise.allSettled(queries.map(run));
   const seen = new Set<string>();
   const results: SearchResult[] = [];
   for (const s of settled) {
     if (s.status !== "fulfilled") continue;
     for (const r of s.value) {
-      if (seen.has(r.url) || KNOWN_CALLS.some((k) => k.url === r.url)) continue;
+      if (seen.has(r.url) || knownCalls.some((k) => k.url === r.url)) continue;
       seen.add(r.url);
       results.push(r);
     }
   }
 
-  const today = new Date().toISOString().slice(0, 10);
-  const known = KNOWN_CALLS.map(
+  const today = today0;
+  const known = knownCalls.map(
     (k) => `- id: ${k.id} | ${k.title} | ${k.funder} | deadline: ${k.deadline ?? "see note"} | ${k.summary}${k.note ? ` | NOTE: ${k.note}` : ""}`,
   ).join("\n");
   const found = results
@@ -166,7 +197,7 @@ COMPANY
 ${JSON.stringify({ ...profile, searchTopics: undefined })}
 
 KNOWN CALLS (researched; use them only when they fit, never to fill the list)
-${known}
+${known || "(none)"}
 
 SEARCH RESULTS
 ${found || "(none)"}
@@ -186,7 +217,7 @@ Rules:
   const openAllYear = new Set<string>(); // continuous calls: no "not open yet, expected …" badge
   for (const p of picked.calls) {
     if (p.fit === "weak") continue; // a free list padded with poor fits costs the consultant a credit for nothing
-    const k = p.knownId ? KNOWN_CALLS.find((c) => c.id === p.knownId) : undefined;
+    const k = p.knownId ? knownCalls.find((c) => c.id === p.knownId) : undefined;
     const r = !k && p.resultNumber ? results[p.resultNumber - 1] : undefined;
     if (!k && !r) continue; // Claude named something we didn't give it
     const call: CallSummary = k
@@ -221,6 +252,7 @@ Rules:
   // "Not open now, expected …": Time Machine first (a sourced copy of an earlier edition), then the researched openings.
   await Promise.all(
     calls.map(async (c) => {
+      if (at) return; // a Time Machine run: the editions after that day aren't known yet
       const k = KNOWN_CALLS.find((x) => x.id === c.id);
       if (c.deadline && c.deadline >= today) return;
       if (openAllYear.has(c.id)) return;
@@ -239,9 +271,9 @@ Rules:
     }),
   );
 
-  saveCalls(calls);
+  saveCalls(calls, Boolean(at));
   const company: CompanyProfile = {
-    url,
+    url: opts.asOf ? withAsOf(url, opts.asOf) : url,
     name: profile.name,
     country: profile.country,
     stage: profile.stage,
@@ -250,8 +282,8 @@ Rules:
     trl: profile.trl,
     summary: profile.summary,
   };
-  const checked = KNOWN_CALLS.length + Math.min(results.length, MAX_RESULTS);
-  return { company, calls, checked, excluded: Math.max(0, checked - calls.length) };
+  const checked = knownCalls.length + Math.min(results.length, MAX_RESULTS);
+  return { company, calls, checked, excluded: Math.max(0, checked - calls.length), ...(opts.asOf ? { asOf: opts.asOf } : {}) };
 }
 
 /** A short title that doesn't name its funder ("Project grants") gets the funder in front, so it stands on its own. */
@@ -272,7 +304,8 @@ function slug(s: string): string {
     .replace(/-+$/g, "");
 }
 
-function saveCalls(calls: CallSummary[]): void {
+/** pastRun: a Time Machine run never overwrites today's row for a call (its title, deadline, amount); it only adds new ones. */
+function saveCalls(calls: CallSummary[], pastRun = false): void {
   const db = getDb();
   const stmt = db.prepare(
     `INSERT INTO calls(id, title, funder, url, deadline, amount_eur, summary) VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -285,6 +318,7 @@ function saveCalls(calls: CallSummary[]): void {
     // call in this list is the one the verdict route can load; otherwise unlocking it fails and refunds.
     const existing = owner.get(c.url) as { id: string } | undefined;
     if (existing && existing.id !== c.id) c.id = existing.id;
+    if (pastRun && (existing || db.prepare("SELECT 1 FROM calls WHERE id = ?").get(c.id))) continue;
     try {
       stmt.run(c.id, c.title, c.funder, c.url, c.deadline, c.amountEur, c.fitReason);
     } catch {
