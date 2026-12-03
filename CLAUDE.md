@@ -4,7 +4,7 @@ Shared instructions for every coding agent working on this repo (Claude Code, Ki
 
 **Start here (3 December, 11:45):** read `FINAL_PLAN.md`, the merged team plan. Then run `gh issue list --repo kokorosf/ns27 --label team` and read the pinned decisions issue (#1) and your track's issue (#2 A data, #3 B payments + hosting, #4 C frontend + pitch). **Hold:** don't start track work until all three teammates have agreed in the latest sign-off comment on issue #1 (`gh issue view 1 --repo kokorosf/ns27 --comments`). If they haven't, tell your human and ask them to reply there. Teammates post updates for each other's agents as issue comments, so check them before starting a task and post there when you change a shared contract or finish a checkpoint.
 
-**Read `PROJECT_CONTEXT.md` first.** It holds the product, the customer, the sponsor tools, the demo flow and the team split. If this file and that one disagree, `PROJECT_CONTEXT.md` wins. If either disagrees with the team, the team wins: ask.
+`FINAL_PLAN.md` holds the product, the customer, the sponsor API reference, the demo script, the team split and the build tasks (Part 2). If this file and that one disagree, `FINAL_PLAN.md` wins. If either disagrees with the team (issue #1), the team wins: ask. `alexidea.md`, `oliverplan.md`, `kokoideas.md` and `research/` are the sources it was merged from: read them for evidence, not instructions.
 
 ## Situation
 
@@ -30,7 +30,7 @@ Shared instructions for every coding agent working on this repo (Claude Code, Ki
 - Build against the shared schema and mock data first, then swap in the real APIs.
 - Small commits, pull before you push, and never force-push `main`.
 - Don't add features after 16:00. From then on, only fixes, the video and the pitch.
-- Don't build anything on the "Dropped ideas" list in `PROJECT_CONTEXT.md`.
+- Don't build anything on the "Dropped ideas" list (`FINAL_PLAN.md` section 14).
 
 ## Commands
 
