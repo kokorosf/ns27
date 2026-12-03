@@ -1,5 +1,7 @@
 # FINAL PLAN: grant verdict
 
+> **Read this first (16:40).** This is the build plan as the team wrote it at 11:40, and its status lines (such as "Status at 11:45" below) date from then. For what was built, how to run it and where everything is, read [`README.md`](README.md). The pitch is [`PITCH.md`](PITCH.md), which replaces the demo script in section 6. Hosting and the Verda write-up are in [`deploy/README.md`](deploy/README.md), and the Agentic Marketplace work (Task B6) is in [`deploy/marketplace.md`](deploy/marketplace.md).
+
 Merged from `alexidea.md`, `oliverplan.md` (through research round 13), `kokoideas.md` and `research/`. Written 3 December 2026, about 11:40 EET. Build from this file. Part 1 is the plan; **Part 2** (at the bottom) has the task-level build detail (types, endpoints, tests). This file replaces `PROJECT_CONTEXT.md` and the old `docs/` build plan: hackathon rules, the sponsor API reference and the dropped ideas are in sections 11–14.
 
 **Fact labels.** **[checked]** means a teammate read the source page today. **[unverified]** means it came from a search snippet, a summary or an unofficial site, so recheck it before it goes on a slide. **[derived]** means we calculated it from checked facts. **[assumption]** means our own guess. Anything unlabelled is a product decision, not a fact.
@@ -138,6 +140,8 @@ If a judge says "this isn't a technical moat": agree. The edge is neutrality, co
 | **boat** | Not used. | Also Framer, AWS/Kiro: not used. |
 
 ## 6. Demo script (90 seconds, pitch included)
+
+> Replaced by [`PITCH.md`](PITCH.md), the timed script for the final UI. Kept here as planned at 11:40.
 
 **Setup before going on stage:** hosted app on Verda (or localhost with `DEMO_OFFLINE=1` ready in a second terminal); balance 0; one earlier reversal already on the usage page from rehearsal; CREEM test checkout tab warm.
 
@@ -690,4 +694,4 @@ grantForCheckout(checkoutId: string, userId: string, pack: Pack): { applied: boo
 - [ ] 2-minute video (screen recording of the demo flow, voice-over with the pitch line "Eligibility tells you if you can apply. Past winners tell you if you should."). Upload to YouTube.
 - [ ] `README.md`: what it does, how to run it (`npm i`, `.env.local`, `npm run dev`, `DEMO_OFFLINE=1`), the sponsor tools used, and credits for libraries, APIs and models.
 - [ ] Submit by **17:45**: video link, short description, repo link. Post the Verda summary (`deploy/README.md`) in Verda's Discord channel.
-- [ ] Pitch (1:30): follow the demo script in `FINAL_PLAN.md` section 6. Add the EUnita side-by-side slide (screenshot `research/eunita-check/11-matcher-report-part1.jpg` against our EIC card). Prepare for Q&A: data sources, what happens when no source is found, agent access.
+- [ ] Pitch (1:30): follow the demo script in `PITCH.md` (it replaced `FINAL_PLAN.md` section 6). Add the EUnita side-by-side slide (screenshot `research/eunita-check/11-matcher-report-part1.jpg` against our EIC card). Prepare for Q&A: data sources, what happens when no source is found, agent access.

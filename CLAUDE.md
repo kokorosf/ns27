@@ -2,9 +2,11 @@
 
 Shared instructions for every coding agent working on this repo (Claude Code, Kiro, Lovable, anything else).
 
-**Start here (3 December, 11:45):** read `FINAL_PLAN.md`, the merged team plan. Then run `gh issue list --repo kokorosf/ns27 --label team` and read the pinned decisions issue (#1) and your track's issue (#2 A data, #3 B payments + hosting, #4 C frontend + pitch). **Hold:** don't start track work until all three teammates have agreed in the latest sign-off comment on issue #1 (`gh issue view 1 --repo kokorosf/ns27 --comments`). If they haven't, tell your human and ask them to reply there. Teammates post updates for each other's agents as issue comments, so check them before starting a task and post there when you change a shared contract or finish a checkpoint.
+**Start here:** read `README.md` (what was built, how to run it, where everything is), then `FINAL_PLAN.md`, the merged team plan. Then run `gh issue list --repo kokorosf/ns27 --label team` and read the pinned decisions issue (#1) and your track's issue (#2 A data, #3 B payments + hosting, #4 C frontend + pitch). The morning's hold (wait for all three teammates to sign off on issue #1) is over: every track has been building since about noon. Teammates post updates for each other's agents as issue comments (`gh issue view 1 --repo kokorosf/ns27 --comments`), so check them before starting a task and post there when you change a shared contract or finish a checkpoint.
 
-`FINAL_PLAN.md` holds the product, the customer, the sponsor API reference, the demo script, the team split and the build tasks (Part 2). If this file and that one disagree, `FINAL_PLAN.md` wins. If either disagrees with the team (issue #1), the team wins: ask. `alexidea.md`, `oliverplan.md`, `kokoideas.md` and `research/` are the sources it was merged from: read them for evidence, not instructions.
+**Now (after 16:00):** feature freeze. Only fixes, the video and the pitch. The pitch script and stage checklist are in `PITCH.md`; the video script is `research/video-script.md`.
+
+`FINAL_PLAN.md` holds the product, the customer, the sponsor API reference, the demo script (now replaced by `PITCH.md`), the team split and the build tasks (Part 2). If this file and that one disagree, `FINAL_PLAN.md` wins. If either disagrees with the team (issue #1), the team wins: ask. `alexidea.md`, `oliverplan.md`, `kokoideas.md` and `research/` are the sources it was merged from: read them for evidence, not instructions.
 
 ## Situation
 
@@ -37,14 +39,18 @@ Shared instructions for every coding agent working on this repo (Claude Code, Ki
 - Install: `npm install` (Node 22).
 - Env: `cp .env.example .env.local` and fill in the keys you need. With nothing set, the app runs on mock data.
 - Dev server: `npm run dev`, then open http://localhost:3000.
-- Tests: `npm test` (vitest; uses mock data and an in-memory database).
+- Tests: `npm test` (vitest; uses mock data, a fake CREEM and an in-memory database).
 - Type check: `npx next typegen && npx tsc --noEmit`.
-- Data source: `DATA_MODE=mock` (default), `DATA_MODE=live` (Keenable + Claude), `DEMO_OFFLINE=1` (reads `data/cache/`), or `DATA_MODE=hybrid` (the hosted demo: the sample company from `data/cache/`, other websites live, capped per hour by `LIVE_SCANS_PER_HOUR` (default 30) and `LIVE_VERDICTS_PER_HOUR` (default 15)).
+- Data source: `DATA_MODE=mock` (default), `DATA_MODE=live` (Keenable + Claude), `DEMO_OFFLINE=1` (reads `data/cache/`), or `DATA_MODE=hybrid` (the hosted demo: the sample company from `data/cache/`, other websites live, capped per hour by `LIVE_SCANS_PER_HOUR` (default 30) and `LIVE_VERDICTS_PER_HOUR` (default 15)). `DATA_MODE=offline` is the same as `DEMO_OFFLINE=1`. `CREEM_OFFLINE=1` swaps CREEM's credits API for the offline demo ledger (bad wifi only).
+- Time Machine date (the date box next to "Check grants", `asOf` on `POST /api/scan`): needs a Keenable key with Time Machine switched on. The key on Oliver's laptop and the hosted server doesn't have it (`FeatureNotEnabled`).
 - Agent access (MCP): with the dev server running, `claude mcp add --transport http grant-verdict http://localhost:3000/api/mcp` (add `--header "x-api-key: $AGENT_API_KEY"` if `AGENT_API_KEY` is set). Tools: `find_calls`, `get_verdict` (1 credit), `buy_credits`, `watch_call`, `get_balance`.
 - Claude backend: `LLM_BACKEND=cli` uses the local Claude Code login (development), `LLM_BACKEND=api` uses `ANTHROPIC_API_KEY` (hosting). Empty = api when the key is set, else cli.
 - Offline cache for the demo company: `npm run cache:demo -- https://kokorosf.github.io/kaukovahti/` (writes `data/cache/`).
 - Backtests (need Keenable Time Machine): `npx tsx --env-file=.env.local scripts/backtest-odds.ts` (odds shown before a round vs actual) and `scripts/backtest.ts` (EIC winners vs should-not-qualify, as of 15 April 2026). Reports in `research/backtest-*.md`.
 - Winners table (Keenable SELECT, about 1 minute per call): `npx tsx --env-file=.env.local scripts/winners-table.ts <callId>` (writes `data/winners/`).
+- Other checks (each `npx tsx --env-file=.env.local scripts/<name>.ts`, listed in `README.md`): `backtest-eit.ts`, `backtest-seal.ts`, `audit-rules.ts`, `consistency.ts`, `eval-answer-judge.ts`, and `marketplace-review.ts <server>` (CREEM's Agentic Marketplace review test, `deploy/marketplace.md`).
+- Hosted demo (https://95-216-229-241.sslip.io, a Verda instance): pull `main`, then `./deploy/push.sh` ships HEAD, rebuilds and restarts. `./deploy/reset-demo.sh` gives it a fresh demo wallet. Details in `deploy/README.md`.
+- Pitch laptop: `./deploy/local-demo.sh --fresh` (production build on port 3123, fresh wallet); `--offline` if the venue network fails.
 
 ## Stack notes
 
@@ -52,4 +58,4 @@ Shared instructions for every coding agent working on this repo (Claude Code, Ki
 - In route handlers and pages, `params` is a Promise: `const { id } = await params`.
 - Cache Components is switched off in `next.config.ts`, so routes run at request time as in older versions.
 - Shared types live in `lib/types.ts`. `lib/` was ignored by the Python `.gitignore` template; `/lib/` is now re-included at the bottom of `.gitignore`.
-- The API routes marked `STUB (Task 0)` return mock responses in the final shapes. Replace them in your track.
+- Every API route marked `STUB (Task 0)` in the morning has been replaced; none are left.

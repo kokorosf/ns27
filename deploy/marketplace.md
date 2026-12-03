@@ -1,9 +1,13 @@
 # Selling to AI agents: the Creem Marketplace listing
 
 CREEM's Agentic Marketplace lets AI agents find a product, buy it and start using it on their own
-(docs: https://docs.creem.io/features/agentic-marketplace.md, checked 3 December). Grant Verdict sells the
-10-check pack there as a **seller-issued key** (`seller_access`): the agent gets its own API key for our MCP
+(docs: https://docs.creem.io/features/agentic-marketplace.md, checked 3 December). Grant Verdict is built to sell
+the 10-check pack there as a **seller-issued key** (`seller_access`): the agent gets its own API key for our MCP
 server and its own wallet of verdict credits, held in CREEM's Customer Credits API like every other wallet.
+
+**Status:** built and tested (`tests/marketplace.test.ts`, and `scripts/marketplace-review.ts` against a running server), but not live.
+The Marketplace is open to sellers by invitation, and CREEM hasn't switched it on for our store yet. Say "built for" the
+Marketplace, not "listed in" it.
 
 ## How it works (built and tested)
 
@@ -25,6 +29,7 @@ Check it any time, against any of our servers (signs the asks with that server's
 ```bash
 npx tsx --env-file=.env.local scripts/marketplace-review.ts http://localhost:3123          # CREEM's review test
 npx tsx --env-file=.env.local scripts/marketplace-review.ts http://localhost:3123 --paid   # a simulated purchase: 10 test credits, key stays live
+# add --print-key to print the agent's key in full (it's masked by default)
 ```
 
 ## What's still needed to go live
