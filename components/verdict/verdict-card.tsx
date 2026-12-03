@@ -78,7 +78,7 @@ export function VerdictCard({ call, v, aside }: { call: CallSummary | null; v: V
             <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen bg-gradient-to-r from-transparent via-white/45 to-transparent" />
           </div>
           <div className="flex min-w-0 flex-[1_1_420px] animate-rise flex-col justify-center gap-2 px-7 py-6 [animation-delay:480ms]">
-            <p className={`font-display text-2xl font-semibold leading-snug sm:text-[25px] ${live.changed ? "text-neutral-400" : ""}`}>
+            <p className={`font-display text-2xl font-semibold leading-snug sm:text-[25px] ${live.changed ? "text-[#a3b9b9]" : ""}`}>
               {v.headline}
               {live.changed && <span className="ml-1 text-base font-normal">(written before the answers)</span>}
             </p>
@@ -91,7 +91,7 @@ export function VerdictCard({ call, v, aside }: { call: CallSummary | null; v: V
                 </button>
               </p>
             )}
-            <span className="text-sm text-neutral-400">
+            <span className="text-sm text-[#a3b9b9]">
               1 credit paid · built {fmtDate(v.createdAt)} from the funder&apos;s own pages · every quote checked against its page
             </span>
           </div>
@@ -163,7 +163,7 @@ export function VerdictCard({ call, v, aside }: { call: CallSummary | null; v: V
                   {sources.map((s, i) => (
                     <li key={s.url} className="flex min-w-0 items-start gap-2 text-sm">
                       <span className="mt-px w-5 shrink-0 text-right font-mono font-semibold">{i + 1}</span>
-                      <a href={s.url} target="_blank" rel="noreferrer" className="min-w-0 text-cobalt transition-colors hover:text-cobalt-dark">
+                      <a href={s.url} target="_blank" rel="noreferrer" className="min-w-0 text-brand transition-colors hover:text-brand-dark">
                         <span className="block truncate font-mono font-medium">{host(s.url)} ↗</span>
                         {s.title && <span className="line-clamp-1 text-ink-3">{s.title}</span>}
                       </a>

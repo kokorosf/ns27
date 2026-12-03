@@ -14,7 +14,7 @@ export function BackLinks({ paid }: { paid: boolean }) {
         </button>
       )}
       {lastCall ? (
-        <Link href={lastCall} className="inline-flex min-h-12 items-center rounded-lg bg-ink px-5 text-[17px] font-semibold text-white hover:bg-ink-2">
+        <Link href={lastCall} className="inline-flex min-h-12 items-center rounded-lg bg-brand px-5 text-[17px] font-semibold text-white hover:bg-brand-dark">
           Back to your call{paid ? " and unlock it" : ""}
         </Link>
       ) : (
@@ -22,7 +22,7 @@ export function BackLinks({ paid }: { paid: boolean }) {
           Back to your calls
         </Link>
       )}
-      <Link href="/credits" className="min-h-11 content-center px-2 text-base font-semibold text-cobalt underline underline-offset-2">
+      <Link href="/credits" className="min-h-11 content-center px-2 text-base font-semibold text-brand underline underline-offset-2">
         See your usage
       </Link>
     </div>

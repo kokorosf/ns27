@@ -12,7 +12,7 @@ export default async function CallPage({
   const { id } = await params;
   const { company, unlock } = await searchParams;
   return (
-    <div className="min-h-full bg-white text-ink">
+    <div className="min-h-full bg-ground text-ink">
       <SiteHeader />
       <main className="mx-auto max-w-[1240px] px-5 pt-6 pb-20 sm:px-8">
         <CallView callId={decodeURIComponent(id)} companyUrl={company ?? ""} autoUnlock={unlock === "1"} />

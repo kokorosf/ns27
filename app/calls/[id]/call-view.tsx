@@ -88,7 +88,7 @@ function BuyAndUnlock({ callId, companyUrl }: { callId: string; companyUrl: stri
         <button
           onClick={() => buy("p10")}
           disabled={buying !== null}
-          className="min-h-12 rounded-lg bg-ink px-5 text-[17px] font-semibold text-white hover:bg-ink-2 disabled:cursor-wait disabled:opacity-50"
+          className="min-h-12 rounded-lg bg-brand px-5 text-[17px] font-semibold text-white hover:bg-brand-dark disabled:cursor-wait disabled:opacity-50"
         >
           {buying === "p10" ? "Opening checkout…" : `Buy ${PACKS.p10.credits} credits (€${PACKS.p10.priceEur}) and unlock`}
         </button>
@@ -99,7 +99,7 @@ function BuyAndUnlock({ callId, companyUrl }: { callId: string; companyUrl: stri
         >
           {buying === "p1" ? "Opening checkout…" : `Buy 1 (€${PACKS.p1.priceEur}) and unlock`}
         </button>
-        <Link href="/credits" className="min-h-11 content-center px-2 font-semibold text-cobalt underline underline-offset-2">
+        <Link href="/credits" className="min-h-11 content-center px-2 font-semibold text-brand underline underline-offset-2">
           All packs
         </Link>
       </div>
@@ -217,7 +217,7 @@ export function CallView({ callId, companyUrl, autoUnlock = false }: { callId: s
                 <button
                   onClick={unlock}
                   disabled={busy || !companyUrl}
-                  className="min-h-14 rounded-lg bg-ink px-6 text-lg font-semibold text-white hover:bg-ink-2 disabled:cursor-wait disabled:opacity-50"
+                  className="min-h-14 rounded-lg bg-brand px-6 text-lg font-semibold text-white hover:bg-brand-dark disabled:cursor-wait disabled:opacity-50"
                 >
                   {busy ? "Building the verdict…" : state.kind === "error" ? "Try again" : "Unlock for 1 credit"}
                 </button>
@@ -230,8 +230,8 @@ export function CallView({ callId, companyUrl, autoUnlock = false }: { callId: s
               <Progress steps={VERDICT_STEPS} active={busy} />
               {state.kind === "no_credits" && <BuyAndUnlock callId={callId} companyUrl={companyUrl} />}
               {state.kind === "refunded" && (
-                <div role="status" className="flex animate-rise gap-3 rounded-xl border border-cobalt/30 bg-cobalt-soft px-5 py-4 text-base text-ink">
-                  <RotateCcw aria-hidden className="mt-0.5 size-5 shrink-0 animate-spin-back text-cobalt" />
+                <div role="status" className="flex animate-rise gap-3 rounded-xl border border-brand/30 bg-brand-soft px-5 py-4 text-base text-ink">
+                  <RotateCcw aria-hidden className="mt-0.5 size-5 shrink-0 animate-spin-back text-brand" />
                   <p>
                     <b>Credit refunded.</b> We couldn&apos;t verify this verdict, so your credit came back. <span className="text-ink-2">{state.reason}</span>
                   </p>
@@ -241,7 +241,7 @@ export function CallView({ callId, companyUrl, autoUnlock = false }: { callId: s
                 <p role="alert" className="animate-rise rounded-xl border-[1.5px] border-unclear bg-unclear-soft px-5 py-4 text-base text-ink">
                   {state.member} has used {state.used} of {state.limit} verdicts this month. No credit was taken. Ask the workspace manager to
                   raise the limit on the{" "}
-                  <Link href="/workspace" className="font-semibold text-cobalt underline">
+                  <Link href="/workspace" className="font-semibold text-brand underline">
                     workspace page
                   </Link>
                   .

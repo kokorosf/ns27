@@ -52,7 +52,7 @@ export default function Home() {
   }
 
   return (
-    <div className="relative min-h-full bg-white text-ink">
+    <div className="relative min-h-full bg-ground text-ink">
       <SiteHeader />
       <div aria-hidden className="grid-backdrop pointer-events-none absolute inset-x-0 top-[78px] h-[440px]" />
       <main className="relative mx-auto flex max-w-[1120px] flex-col gap-8 px-5 pt-9 pb-20 sm:px-8">
@@ -68,11 +68,11 @@ export default function Home() {
               placeholder="e.g. https://your-startup.example"
               inputMode="url"
               autoComplete="url"
-              className="h-14 w-full min-w-0 rounded-lg sm:flex-1 border-[1.5px] border-[#a3a3a3] bg-white px-4 text-[19px] text-ink outline-none placeholder:text-ink-3 focus:border-cobalt"
+              className="h-14 w-full min-w-0 rounded-lg sm:flex-1 border-[1.5px] border-[#7d9494] bg-white px-4 text-[19px] text-ink outline-none placeholder:text-ink-3 focus:border-brand"
             />
             <button
               disabled={scanning || !url.trim()}
-              className="h-14 rounded-lg bg-ink px-7 text-lg font-semibold text-white hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-14 rounded-lg bg-brand px-7 text-lg font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
             >
               {scanning ? "Checking…" : "Check grants"}
             </button>
@@ -118,7 +118,7 @@ export default function Home() {
             <section className="animate-rise stagger" style={{ "--d": "120ms" } as React.CSSProperties}>
               <div className="flex flex-wrap items-baseline gap-x-7 gap-y-1 border-b-[3px] border-ink pb-4">
                 <h3 className="font-display text-[34px] font-bold tracking-tight">
-                  <span className="text-cobalt">{scan.calls.length}</span> {scan.calls.length === 1 ? "call fits" : "calls fit"}
+                  <span className="text-brand">{scan.calls.length}</span> {scan.calls.length === 1 ? "call fits" : "calls fit"}
                 </h3>
                 {scan.checked != null && (
                   <span className="text-lg text-ink-2">
@@ -175,7 +175,7 @@ function CallRow({ call, href, i }: { call: CallSummary; href: string; i: number
             {call.amountEur != null && `up to ${eur(call.amountEur)}`}
           </div>
         ) : null}
-        <span className="mt-2 inline-flex items-center gap-1.5 font-semibold text-cobalt">
+        <span className="mt-2 inline-flex items-center gap-1.5 font-semibold text-brand">
           See the verdict <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
         </span>
       </div>

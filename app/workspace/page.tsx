@@ -52,7 +52,7 @@ export default function WorkspacePage() {
   const used = ws?.members.reduce((n, m) => n + m.usedThisMonth, 0) ?? 0;
 
   return (
-    <div className="min-h-full bg-white text-ink">
+    <div className="min-h-full bg-ground text-ink">
       <SiteHeader />
       <main className="mx-auto max-w-5xl space-y-6 px-4 py-6">
         <section className="rounded-xl border border-line bg-white p-4">
@@ -64,7 +64,7 @@ export default function WorkspacePage() {
           <p className="mt-1 text-xs text-ink-3">Demo: no login. Pick who you act as in the header.</p>
         </section>
 
-        {error && <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+        {error && <p className="rounded-lg border border-fail/30 bg-fail-soft p-3 text-sm text-fail">{error}</p>}
 
         <section className="overflow-x-auto rounded-xl border border-line bg-white">
           <table className="w-full text-sm">
@@ -142,13 +142,13 @@ function MemberRow({ m, actingAs, onSave }: { m: WorkspaceMember; actingAs: bool
         </div>
       </td>
       <td className="px-4 py-2">
-        <div className={full ? "font-semibold text-amber-800" : ""}>
+        <div className={full ? "font-semibold text-unclear" : ""}>
           {m.usedThisMonth}
           {m.monthlyLimit !== null ? ` of ${m.monthlyLimit}` : ""}
         </div>
         {m.monthlyLimit !== null && (
           <div className="mt-1 h-1.5 w-32 rounded bg-wash">
-            <div className={`h-1.5 rounded ${full ? "bg-amber-500" : "bg-zinc-800"}`} style={{ width: `${pct}%` }} />
+            <div className={`h-1.5 rounded ${full ? "bg-unclear" : "bg-ink"}`} style={{ width: `${pct}%` }} />
           </div>
         )}
       </td>

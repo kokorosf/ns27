@@ -23,12 +23,12 @@ export function OddsFunnel({ odds, callId }: { odds: Odds; callId: string }) {
           return (
             <div key={`${s.label}-${i}`} className={`min-w-0 px-3 sm:px-5 ${i === 0 ? "pl-0 sm:pl-0" : "border-l border-line"}`}>
               <div className="label-caps truncate">{s.label}</div>
-              <div className={`figure-num text-4xl sm:text-[56px] ${i === last ? "text-cobalt" : ""}`}>
+              <div className={`figure-num text-4xl sm:text-[56px] ${i === last ? "text-brand" : ""}`}>
                 <CountUp value={s.count} duration={900 + i * 250} />
               </div>
               <div className="mt-2.5 h-2.5 bg-line">
                 <div
-                  className={`h-2.5 origin-left ${i === last ? "bg-cobalt" : "bg-ink"} ${seen ? "animate-grow" : "scale-x-0"}`}
+                  className={`h-2.5 origin-left ${i === last ? "bg-brand" : "bg-ink"} ${seen ? "animate-grow" : "scale-x-0"}`}
                   style={{ width: `${width}%`, animationDelay: `${i * 180}ms` }}
                 />
               </div>

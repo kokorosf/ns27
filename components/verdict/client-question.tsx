@@ -21,14 +21,14 @@ function withUnit(n: number, unit: string | null): string {
 }
 
 const btn = (on: boolean) =>
-  `min-h-11 rounded-lg border-[1.5px] px-4 text-[15px] font-medium ${on ? "border-cobalt bg-cobalt text-white" : "border-line-strong bg-white text-ink hover:border-ink"}`;
+  `min-h-11 rounded-lg border-[1.5px] px-4 text-[15px] font-medium ${on ? "border-brand bg-brand text-white" : "border-line-strong bg-white text-ink hover:border-ink"}`;
 
 /** One question for the client, shown under the rule it settles. The control follows the input kind. */
 export function ClientQuestionInput({ ask, value, onChange }: { ask: ClientQuestion; value: Answer | undefined; onChange: (v: Answer) => void }) {
   const input = ask.input;
   const id = `ask-${ask.id}`;
   return (
-    <div className={`mt-3 rounded-lg border-[1.5px] border-dashed p-3.5 ${value != null && value !== "" ? "border-cobalt bg-cobalt-soft" : "border-line-strong bg-white"}`}>
+    <div className={`mt-3 rounded-lg border-[1.5px] border-dashed p-3.5 ${value != null && value !== "" ? "border-brand bg-brand-soft" : "border-line-strong bg-white"}`}>
       <label htmlFor={id} className="label-caps block">
         Ask the client
       </label>
@@ -56,7 +56,7 @@ export function ClientQuestionInput({ ask, value, onChange }: { ask: ClientQuest
                 step={sliderStep(input.min, input.max)}
                 value={typeof value === "number" ? value : input.min}
                 onChange={(e) => onChange(Number(e.target.value))}
-                className="w-56 accent-cobalt"
+                className="w-56 accent-brand"
               />
               <span className="min-w-16 font-mono text-[15px] tabular-nums">
                 {typeof value === "number" ? withUnit(value, input.unit) : "not answered"}

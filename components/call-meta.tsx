@@ -31,7 +31,7 @@ export function CallBadges({ call }: { call: CallSummary }) {
   return (
     <>
       {notOpen && (
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-cobalt-soft px-3 py-1 text-[15px] font-medium text-cobalt-dark">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 text-[15px] font-medium text-brand-dark">
           <Clock aria-hidden className="size-4" />
           not open yet, expected around {fmtDate(call.recurring!.nextExpected!)} (derived)
         </span>

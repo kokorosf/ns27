@@ -57,7 +57,7 @@ export function RulesList({
                     <span className={`ml-2 text-sm font-bold uppercase tracking-wide ${r.status === "fail" ? "text-fail" : "text-unclear"}`}>{m.label}</span>
                   )}
                   {moved && (
-                    <span className="ml-2 rounded bg-cobalt-soft px-1.5 py-0.5 text-sm font-medium text-cobalt-dark">
+                    <span className="ml-2 rounded bg-brand-soft px-1.5 py-0.5 text-sm font-medium text-brand-dark">
                       was {MARK[r.originalStatus].label}, now {m.label} from the client&apos;s answer
                     </span>
                   )}

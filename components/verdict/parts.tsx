@@ -32,7 +32,7 @@ export function Src({ href, children }: { href: string; children?: React.ReactNo
         target="_blank"
         rel="noreferrer"
         aria-label={`Source${n ? ` ${n}` : ""}: ${host(href)} (opens in a new tab)`}
-        className="inline-flex h-7 max-w-full items-center gap-1.5 whitespace-nowrap rounded-md border border-line-strong bg-white px-2 align-middle font-mono text-sm font-medium text-cobalt no-underline transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-px hover:border-cobalt hover:bg-cobalt-soft hover:shadow-[0_4px_10px_-6px_rgb(29_63_216/0.6)]"
+        className="inline-flex h-7 max-w-full items-center gap-1.5 whitespace-nowrap rounded-md border border-line-strong bg-white px-2 align-middle font-mono text-sm font-medium text-brand no-underline transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-px hover:border-brand hover:bg-brand-soft hover:shadow-[0_4px_10px_-6px_rgb(15_92_92/0.6)]"
       >
         {n != null && <b className="font-semibold text-ink">{n}</b>}
         <span className="truncate">{host(href)}</span>
@@ -41,7 +41,7 @@ export function Src({ href, children }: { href: string; children?: React.ReactNo
     );
   }
   return (
-    <a href={href} target="_blank" rel="noreferrer" className="group font-semibold text-cobalt hover:text-cobalt-dark">
+    <a href={href} target="_blank" rel="noreferrer" className="group font-semibold text-brand hover:text-brand-dark">
       <span className="underline underline-offset-2">{children}</span>
       <ArrowUpRight aria-hidden className="ml-0.5 inline size-4 align-[-2px]" />
       <span className="ml-1.5 font-mono text-sm font-normal text-ink-3">{host(href)}</span>

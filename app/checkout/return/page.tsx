@@ -6,7 +6,7 @@ export default async function CheckoutReturn({ searchParams }: { searchParams: P
   const { ok } = await searchParams;
   const paid = ok === "1";
   return (
-    <div className="min-h-full bg-white text-ink">
+    <div className="min-h-full bg-ground text-ink">
       <SiteHeader />
       <main className="mx-auto max-w-2xl px-5 py-14 sm:px-8">
         <div className="animate-rise space-y-5 rounded-xl border-2 border-ink bg-white px-7 py-8 shadow-[0_24px_48px_-32px_rgb(0_0_0/0.35)]">

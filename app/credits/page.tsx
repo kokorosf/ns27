@@ -21,7 +21,7 @@ const KIND: Record<CreditEntry["kind"], { label: string; cls: string }> = {
   grant: { label: "Pack bought", cls: "font-semibold text-pass" },
   credit: { label: "Credit added", cls: "font-semibold text-pass" },
   debit: { label: "Verdict unlocked", cls: "text-ink" },
-  refund: { label: "↺ Refunded", cls: "font-semibold text-cobalt" },
+  refund: { label: "↺ Refunded", cls: "font-semibold text-brand" },
 };
 
 /** "unlock:eic-challenge-smart-cities" → "eic-challenge-smart-cities"; leaves anything else as it is. */
@@ -81,7 +81,7 @@ export default function CreditsPage() {
   }
 
   return (
-    <div className="min-h-full bg-white text-ink">
+    <div className="min-h-full bg-ground text-ink">
       <SiteHeader />
       <main className="mx-auto flex max-w-[1040px] flex-col gap-9 px-5 pt-6 pb-20 sm:px-8">
         <div className="animate-rise">
@@ -96,7 +96,7 @@ export default function CreditsPage() {
         </div>
 
         <div className="flex animate-rise items-center gap-3.5 rounded-xl bg-ink px-6 py-5 text-white shadow-[0_24px_48px_-28px_rgb(0_0_0/0.5)] [animation-delay:90ms]">
-          <RotateCcw aria-hidden className="size-7 shrink-0 animate-spin-back text-[#4ade80]" strokeWidth={2.4} />
+          <RotateCcw aria-hidden className="size-7 shrink-0 animate-spin-back text-verdict-apply" strokeWidth={2.4} />
           <span className="font-display text-2xl font-bold tracking-tight sm:text-[26px]">Can&apos;t verify it? Your credit comes back.</span>
         </div>
 
@@ -109,17 +109,17 @@ export default function CreditsPage() {
                   key={p}
                   style={{ "--i": i, "--d": "180ms" } as React.CSSProperties}
                   className={`stagger flex animate-rise flex-col gap-1 rounded-xl p-6 transition-[transform,box-shadow] duration-300 ease-[var(--ease-arrive)] hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgb(0_0_0/0.35)] ${
-                    featured ? "border-2 border-cobalt bg-cobalt-soft" : "border border-line-strong bg-white"
+                    featured ? "border-2 border-brand bg-brand-soft" : "border border-line-strong bg-white"
                   }`}
                 >
-                  <span className={`label-caps ${featured ? "text-cobalt" : ""}`}>{PACK_COPY[p].name}</span>
+                  <span className={`label-caps ${featured ? "text-brand" : ""}`}>{PACK_COPY[p].name}</span>
                   <span className="figure-num text-[52px] font-extrabold">{eur(PACKS[p].priceEur)}</span>
                   <span className={PACK_COPY[p].perCheck ? "font-semibold text-pass" : "text-ink-3"}>{PACK_COPY[p].perCheck ?? "€5 per check"}</span>
                   <button
                     onClick={() => buy(p)}
                     disabled={buying !== null}
                     className={`mt-4 min-h-[52px] rounded-lg px-5 text-[17px] font-semibold disabled:cursor-wait disabled:opacity-50 ${
-                      featured ? "bg-cobalt text-white hover:bg-cobalt-dark" : "border-[1.5px] border-ink bg-white text-ink hover:bg-wash"
+                      featured ? "bg-brand text-white hover:bg-brand-dark" : "border-[1.5px] border-ink bg-white text-ink hover:bg-wash"
                     }`}
                   >
                     {buying === p ? "Opening checkout…" : `Buy ${PACKS[p].credits} credit${PACKS[p].credits > 1 ? "s" : ""}`}
