@@ -3,7 +3,7 @@
 // We find the company by the name in its web address and accept a match only when
 // the register lists the same website, or the only result's name contains that word.
 
-import { search } from "@/lib/keenable";
+import { search, timeMachineSearch } from "@/lib/keenable";
 
 const PRH = "https://avoindata.prh.fi/opendata-ytj-api/v3/companies";
 
@@ -20,7 +20,7 @@ export interface RegistryFacts {
 }
 
 export interface PublicFinancials {
-  snippets: Array<{ url: string; title: string; text: string }>;
+  snippets: Array<{ url: string; title: string; text: string; date?: string | null }>;
 }
 
 interface PrhDescription { languageCode?: string; description?: string }
@@ -98,12 +98,33 @@ export async function lookupFinnishCompany(companyUrl: string, nameHint?: string
   };
 }
 
-/** Public revenue, result and headcount figures for a Finnish company, from company-information sites. */
-export async function findPublicFinancials(facts: RegistryFacts): Promise<PublicFinancials> {
-  const results = await search(`${facts.name} ${facts.businessId} liikevaihto tulos henkilöstö`, { maxResults: 5, snippetMaxLength: 500 }).catch(
-    () => [],
-  );
+/** Keenable search, or with asOf (RFC 3339) Keenable Time Machine search: only copies captured before that moment. */
+async function searchAt(query: string, maxResults: number, asOf?: string): Promise<{ url: string; title: string; snippet: string; date: string | null }[]> {
+  if (asOf) {
+    const rs = await timeMachineSearch(query, asOf, { maxResults }).catch(() => []);
+    return rs.filter((r) => !r.acquiredAt || r.acquiredAt <= asOf).map((r) => ({ url: r.url, title: r.title, snippet: r.snippet, date: r.acquiredAt }));
+  }
+  const rs = await search(query, { maxResults, snippetMaxLength: 500 }).catch(() => []);
+  return rs.map((r) => ({ url: r.url, title: r.title, snippet: r.snippet, date: r.publishedAt }));
+}
+
+/** Public revenue, result and headcount figures for a Finnish company, from company-information sites (as of asOf). */
+export async function findPublicFinancials(facts: RegistryFacts, asOf?: string): Promise<PublicFinancials> {
+  const results = await searchAt(`${facts.name} ${facts.businessId} liikevaihto tulos henkilöstö`, 5, asOf);
   const id = facts.businessId.replace("-", "");
   const relevant = results.filter((r) => r.url.includes(facts.businessId) || r.url.includes(id) || r.snippet.includes(facts.name));
-  return { snippets: relevant.slice(0, 3).map((r) => ({ url: r.url, title: r.title, text: r.snippet.replace(/\s+/g, " ") })) };
+  return { snippets: relevant.slice(0, 3).map((r) => ({ url: r.url, title: r.title, text: r.snippet.replace(/\s+/g, " "), date: r.date })) };
+}
+
+/**
+ * Any country: what news and company databases say about the company's size and money (headcount, revenue, funding
+ * rounds), for rules the website doesn't settle. Only snippets that name the company; with asOf, only copies captured
+ * before then (Time Machine).
+ */
+export async function findCompanyNews(name: string, asOf?: string): Promise<PublicFinancials> {
+  const key = name.replace(/\b(oy|oyj|ab|ag|gmbh|ltd|inc|sas|srl|bv|as|sa)\b\.?/gi, "").trim();
+  if (key.length < 3) return { snippets: [] };
+  const results = await searchAt(`"${key}" employees team revenue turnover funding raised startup`, 8, asOf);
+  const relevant = results.filter((r) => r.snippet.toLowerCase().includes(key.toLowerCase().split(/\s+/)[0]));
+  return { snippets: relevant.slice(0, 5).map((r) => ({ url: r.url, title: r.title, text: r.snippet.replace(/\s+/g, " "), date: r.date })) };
 }
