@@ -9,6 +9,7 @@ import { WatchCall } from "@/components/watch-call";
 import { Src } from "@/components/verdict/parts";
 import { VerdictCard } from "@/components/verdict/verdict-card";
 import { CREEM_TEST_CARD, PACKS, type Pack, type Verdict, type VerdictCheckResponse, type VerdictResponse } from "@/lib/types";
+import { projectHref } from "@/lib/project-id";
 import { announceBalance, callHref, saveLastCall, useStoredCall, useStoredScan } from "@/lib/ui/session";
 
 const VERDICT_STEPS = [
@@ -165,7 +166,7 @@ export function CallView({ callId, companyUrl, autoUnlock = false }: { callId: s
 
   return (
     <div className="flex flex-col gap-6">
-      <Link href="/" className="inline-flex min-h-11 w-fit items-center gap-1.5 text-base text-ink-2 hover:text-ink">
+      <Link href={companyUrl ? projectHref(companyUrl) : "/"} className="inline-flex min-h-11 w-fit items-center gap-1.5 text-base text-ink-2 hover:text-ink">
         <ArrowLeft aria-hidden className="size-4" />
         All calls{companyName ? ` for ${companyName}` : ""}
       </Link>

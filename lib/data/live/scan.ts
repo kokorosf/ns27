@@ -50,8 +50,15 @@ const PickSchema = z.object({
     z.object({
       knownId: z.string().nullable().describe("id from the KNOWN CALLS list, or null for a search result"),
       resultNumber: z.number().int().nullable().describe("number of the SEARCH RESULT, or null for a known call"),
-      title: z.string(),
-      funder: z.string(),
+      title: z
+        .string()
+        .describe(
+          "the call's or programme's own name, so it can be understood on its own: if the page heading is generic ('Project grants', 'Funding', 'Open call'), include the funder or programme name, e.g. 'Startup Foundation project grants'",
+        ),
+      funder: z
+        .string()
+        .describe("the funder's official name as on its own website; if that isn't English, give both, e.g. 'Startup Foundation (Startup-säätiö)'"),
+      openAllYear: z.boolean().describe("true if the call takes applications all year round with no deadline (continuous)"),
       deadline: z.string().nullable().describe("YYYY-MM-DD, only if the text states it"),
       amountEur: z.number().nullable().describe("maximum grant per applicant in euros, only if stated"),
       fit: z
@@ -176,6 +183,7 @@ Rules:
   );
 
   const calls: CallSummary[] = [];
+  const openAllYear = new Set<string>(); // continuous calls: no "not open yet, expected …" badge
   for (const p of picked.calls) {
     if (p.fit === "weak") continue; // a free list padded with poor fits costs the consultant a credit for nothing
     const k = p.knownId ? KNOWN_CALLS.find((c) => c.id === p.knownId) : undefined;
@@ -196,7 +204,7 @@ Rules:
         }
       : {
           id: slug(`${p.funder}-${p.title}`),
-          title: p.title,
+          title: standaloneTitle(p.title, p.funder),
           funder: p.funder,
           url: r!.url,
           deadline: p.deadline && /^\d{4}-\d{2}-\d{2}$/.test(p.deadline) && p.deadline >= today ? p.deadline : null,
@@ -206,6 +214,7 @@ Rules:
           recurring: null,
         };
     if (calls.some((c) => c.id === call.id || c.url === call.url)) continue;
+    if (!k && p.openAllYear) openAllYear.add(call.id);
     calls.push(call);
   }
 
@@ -214,6 +223,7 @@ Rules:
     calls.map(async (c) => {
       const k = KNOWN_CALLS.find((x) => x.id === c.id);
       if (c.deadline && c.deadline >= today) return;
+      if (openAllYear.has(c.id)) return;
       if (k && !needsPastEditions(k, today)) return;
       const tm = await withCap(pastEditions(c), 15_000);
       if (!tm) return;
@@ -242,6 +252,14 @@ Rules:
   };
   const checked = KNOWN_CALLS.length + Math.min(results.length, MAX_RESULTS);
   return { company, calls, checked, excluded: Math.max(0, checked - calls.length) };
+}
+
+/** A short title that doesn't name its funder ("Project grants") gets the funder in front, so it stands on its own. */
+export function standaloneTitle(title: string, funder: string): string {
+  const t = title.trim();
+  const funderWords = funder.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? [];
+  const namesFunder = funderWords.some((w) => t.toLowerCase().includes(w));
+  return t.split(/\s+/).length <= 4 && !namesFunder ? `${funder}: ${t}` : t;
 }
 
 function slug(s: string): string {
