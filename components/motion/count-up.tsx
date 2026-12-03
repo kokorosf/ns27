@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** True once the element has scrolled into view (and stays true). Without IntersectionObserver it is true at once. */
-export function useInView<T extends Element>(rootMargin = "0px 0px -8% 0px") {
+/**
+ * True once any pixel of the element is in the window (and stays true). Without IntersectionObserver it is true at once.
+ * No negative margin: a figure half-visible at the window's bottom edge must count up, never sit at 0 on a projector.
+ */
+export function useInView<T extends Element>(rootMargin = "0px") {
   const ref = useRef<T | null>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
