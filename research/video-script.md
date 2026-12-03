@@ -6,7 +6,9 @@
 
 ## Setup: a second, live server on port 3124 (5 minutes)
 
-The pitch server on **3123** keeps running untouched (track B's `screen` session "pitch"). From the repo root on Oliver's laptop:
+**Already running (17:00):** the video server is up at **http://localhost:3124**, live mode, wallet `video-1796309973` with **0 credits**, in a background `screen` session named **"video"**. **Don't scan or unlock anything there before recording**, or the first run and the purchase happen off camera. Stop it after recording with `screen -S video -X quit`. The pitch server on **3123** keeps running untouched (track B's session "pitch").
+
+To start it again by hand, from the repo root on Oliver's laptop:
 
 ```bash
 DATA_MODE=live APP_URL=http://localhost:3124 DEMO_USER_ID=video-$(date +%s) npx next start -p 3124
