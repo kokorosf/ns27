@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Ship the committed code (HEAD) to the Verda server and restart it. Run from the repo root on a laptop.
+# Uses git archive, so only committed files go: .env.local and data/ stay where they are.
+# Needed while the GitHub repo is private (the server can't clone it).
+set -euo pipefail
+HOST="${1:-root@95.216.229.241}"
+git archive --format=tar HEAD | ssh "$HOST" 'mkdir -p /root/ns27 && tar -x -C /root/ns27'
+ssh "$HOST" 'cd /root/ns27 && npm ci --no-audit --no-fund >/dev/null && npm run build >/root/build.log 2>&1 && (pm2 restart grant-verdict --update-env || pm2 start npm --name grant-verdict -- start) && pm2 save >/dev/null && echo deployed'

@@ -4,7 +4,9 @@ import { getCheckout, grantForCheckout, purchaseOf } from "@/lib/creem";
 // CREEM redirects here after payment (success_url) with ?checkout_id=… (Track B, B4).
 // Works without the webhook: look the checkout up at CREEM and grant its credits once.
 export async function GET(req: NextRequest) {
-  const back = (ok: boolean) => NextResponse.redirect(new URL(`/checkout/return?ok=${ok ? 1 : 0}`, req.nextUrl.origin));
+  // Behind a reverse proxy (Caddy on Verda) req.nextUrl.origin is http://localhost:3000, so use the public APP_URL.
+  const origin = process.env.APP_URL?.replace(/\/$/, "") || req.nextUrl.origin;
+  const back = (ok: boolean) => NextResponse.redirect(new URL(`/checkout/return?ok=${ok ? 1 : 0}`, origin));
   const checkoutId = req.nextUrl.searchParams.get("checkout_id");
   if (!checkoutId) return back(false);
   try {

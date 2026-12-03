@@ -188,3 +188,9 @@ test("return page: completed → grant and ok=1; pending → ok=0; confirm after
   expect(res.headers.get("location")).toContain("ok=1");
   expect(await balance("demo")).toBe(10);
 });
+
+test("return page redirects to the public APP_URL, not the proxy's localhost origin", async () => {
+  vi.stubEnv("APP_URL", "https://demo.example.com/");
+  const res = await confirmGET(new NextRequest("http://localhost:3000/api/checkout/confirm?checkout_id=ch_missing"));
+  expect(res.headers.get("location")).toBe("https://demo.example.com/checkout/return?ok=0");
+});
