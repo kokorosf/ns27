@@ -36,7 +36,7 @@ export interface Rule {
   text: string; status: RuleStatus; why: string; source: Source;
   ask?: ClientQuestion | null; // optional: a question for the client that settles this rule (fail/unclear rules)
   /** unclear rules only: "fact" = a fact about the company one question settles (size, country, TRL);
-   *  "condition" = something the company must arrange or do (partners, a letter of intent, financing). */
+   *  "condition" = something the company must arrange or do (partners, a required letter of intent, financing). */
   unclearKind?: "fact" | "condition" | null;
 }
 
