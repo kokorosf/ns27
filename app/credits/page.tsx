@@ -111,7 +111,7 @@ export default function CreditsPage() {
             </div>
           ))}
         </section>
-        <p className="-mt-3 text-xs text-zinc-500">Payments by CREEM, in test mode: use a test card. Prices exclude VAT.</p>
+        <p className="-mt-3 text-xs text-zinc-500">Payments by CREEM, in test mode: use a test card. Prices include VAT.</p>
         {buyError && (
           <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
             {buyError}
