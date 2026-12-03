@@ -25,7 +25,13 @@ export interface ScanResponse {
 export interface Rule {
   text: string; status: RuleStatus; why: string; source: Source;
   ask?: ClientQuestion | null; // optional: a question for the client that settles this rule (fail/unclear rules)
+  /** unclear rules only: "fact" = a fact about the company one question settles (size, country, TRL);
+   *  "condition" = something the company must arrange or do (partners, a letter of intent, financing). */
+  unclearKind?: "fact" | "condition" | null;
 }
+
+/** The badge in plain words, from the rules: e.g. "Eligible if 3 facts check out". See verdictSummary() in lib/data/score.ts. */
+export interface VerdictSummary { label: string; blockers: number; factsToConfirm: number; openConditions: number }
 
 /**
  * A question the consultant asks the client to settle a rule. The input decides how the screen shows it, and how

@@ -16,17 +16,23 @@ export function normalizeForMatch(text: string): string {
     .toLowerCase();
 }
 
+/** Most characters an ellipsis in a quote may stand for. */
+const MAX_ELLIPSIS_GAP = 400;
+
 /** True when `quote` appears in `pageText`, ignoring formatting, case and spacing. Quotes under 12 characters never count. */
 export function quoteAppears(quote: string, pageText: string): boolean {
   const q = normalizeForMatch(quote).replace(/^["'.…\s]+|["'.…\s]+$/g, "").replace(/\.\.\.|…/g, " ");
   if (q.length < 12) return false;
   const page = normalizeForMatch(pageText);
-  // An ellipsis in the quote means "these parts, in this order".
+  // An ellipsis in the quote means "these parts, in this order". Each part must be a real phrase (12+ characters) and
+  // close to the one before, so a rule can't be stitched together from scattered words ("must … not … received").
   const parts = q.split(/\s{2,}/).map((p) => p.trim()).filter((p) => p.length > 0);
+  if (parts.length > 1 && parts.some((p) => p.length < 12)) return false;
   let from = 0;
-  for (const part of parts) {
+  for (const [i, part] of parts.entries()) {
     const at = page.indexOf(part, from);
     if (at < 0) return false;
+    if (i > 0 && at - from > MAX_ELLIPSIS_GAP) return false;
     from = at + part.length;
   }
   return true;

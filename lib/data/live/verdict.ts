@@ -22,6 +22,12 @@ const RulesSchema = z.object({
       quote: z.string().describe("the funder's exact words from the page, copied character for character, 8-40 words"),
       page: z.number().int().describe("number of the CALL PAGE the quote is from"),
       status: z.enum(["pass", "fail", "unclear"]),
+      unclearKind: z
+        .enum(["fact", "condition"])
+        .nullable()
+        .describe(
+          'unclear rules only: "fact" = a fact about the company that one question settles (size, country, legal form, TRL, revenue, age, earlier funding); "condition" = something the company must arrange or do (partners, a letter of intent, financing, a budget plan). null for pass or fail',
+        ),
       why: z
         .string()
         .describe("one or two sentences on this company, citing what its website says or doesn't say; for fail or unclear, end with what to do about it"),
@@ -123,8 +129,9 @@ export async function buildVerdictLive(callId: string, companyUrl: string, opts:
   // Homepages rarely state size, location or maturity; About / Team pages often do. Read up to two of them
   // (as they were at asOf in a backtest).
   const extraUrls = aboutLinks(company.content, company.finalUrl);
+  // Optional pages: if Keenable fails on them, judge from the homepage rather than refund the whole verdict.
   const extra = extraUrls.length
-    ? (opts.asOf ? await fetchAsOf(extraUrls, opts.asOf) : await fetchPages(extraUrls, { maxChars: 8_000 })).filter(ok)
+    ? (await (opts.asOf ? fetchAsOf(extraUrls, opts.asOf) : fetchPages(extraUrls, { maxChars: 8_000 })).catch(() => [])).filter(ok)
     : [];
 
   opts.onPages?.([...fetched, ...extra].map((p) => ({ url: p.finalUrl, capturedAt: p.publishedAt, used: Boolean(p.content) })));
@@ -229,6 +236,7 @@ ${companyBlock}
       why: r.why,
       source: { url: home.url, title: home.title ?? undefined, quote: r.quote },
       ask: r.status === "pass" ? null : toClientQuestion(r.ask, `q${rules.length + 1}`),
+      unclearKind: r.status === "unclear" ? (r.unclearKind ?? "fact") : null,
     });
   }
 
@@ -248,6 +256,8 @@ ${companyBlock}
       startsWithApplications &&
       stages.length >= 2 &&
       stages[0] === o.stages[0] &&
+      // and the last stage (funded) must be confirmed too: a funnel cut at interviews would overstate odds and € per hour
+      stages[stages.length - 1] === o.stages[o.stages.length - 1] &&
       stages[0].count >= stages[stages.length - 1].count
     ) {
       odds = {
@@ -298,7 +308,8 @@ ${companyBlock}
     companyFacts,
     effectiveDeadline: opts.asOf ? null : effectiveDeadlineFor(callId),
     winnersTable,
-    changes: await changesP,
+    // Optional section: capped, so a slow Time Machine read can't push a good verdict past the unlock timeout (a refund).
+    changes: await Promise.race([changesP, new Promise<null>((resolve) => setTimeout(() => resolve(null), 20_000))]),
   };
   if (!opts.asOf) saveVerdict(verdict);
   return verdict;
@@ -495,7 +506,11 @@ function headlineFor(rec: Verdict["recommendation"], rules: Rule[], note: string
   const unclear = rules.find((r) => r.status === "unclear");
   const prefix = note ? `${note.split(".")[0]}. ` : "";
   if (rec === "dont_apply" && failed) return `${prefix}Don't apply yet: ${lower(failed.text)}.`;
-  if (rec === "apply_with_fixes" && unclear) return `${prefix}Apply, but first confirm: ${lower(unclear.text)}.`;
+  const condition = rules.find((r) => r.status === "unclear" && r.unclearKind === "condition");
+  const facts = rules.filter((r) => r.status === "unclear" && r.unclearKind !== "condition").length;
+  if (rec === "apply_with_fixes" && condition) return `${prefix}Apply once this is in place: ${lower(condition.text)}.`;
+  if (rec === "apply_with_fixes" && unclear)
+    return `${prefix}Eligible if ${facts === 1 ? "one fact checks out" : `${facts} facts check out`} with the client, starting with: ${lower(unclear.text)}.`;
   return `${prefix}Apply: all ${rules.length} checked rules pass.`;
 }
 

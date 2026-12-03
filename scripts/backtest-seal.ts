@@ -12,6 +12,7 @@ import path from "node:path";
 process.env.DB_PATH ??= "data/scripts.db";
 import { buildVerdictLive, type VerdictOptions } from "@/lib/data/live/verdict";
 import type { Verdict } from "@/lib/types";
+import { verdictSummary } from "@/lib/data/score";
 
 const EIC = "https://eic.ec.europa.eu";
 interface Round { asOf: string; label: string; sources: VerdictOptions["sources"] }
@@ -60,7 +61,6 @@ const CASES: Case[] = [
 ];
 
 async function main() {
-  const label = { apply: "APPLY", apply_with_fixes: "APPLY WITH FIXES", dont_apply: "DON'T APPLY" } as const;
   const results = await Promise.all(
     CASES.map(async (c) => {
       const t = Date.now();
@@ -77,7 +77,7 @@ async function main() {
     if (!v) return `| ${c.name} | ${c.round.label} | skipped: ${error?.slice(0, 70)} | | | ${secs.toFixed(0)} s |`;
     const n = (s: string) => v.rules.filter((r) => r.status === s).length;
     const decisive = v.rules.find((r) => r.status === "fail") ?? v.rules.find((r) => r.status === "unclear");
-    return `| ${c.name} | ${c.round.label} | ${label[v.recommendation]} | ${n("pass")} / ${n("fail")} / ${n("unclear")} | ${decisive ? `${decisive.status}: ${decisive.text.replace(/\|/g, "/")}` : "all pass"} | ${secs.toFixed(0)} s |`;
+    return `| ${c.name} | ${c.round.label} | ${verdictSummary(v.rules).label} | ${n("pass")} / ${n("fail")} / ${n("unclear")} | ${decisive ? `${decisive.status}: ${decisive.text.replace(/\|/g, "/")}` : "all pass"} | ${secs.toFixed(0)} s |`;
   });
   const done = results.filter((r) => r.v);
   const notStopped = done.filter((r) => r.v!.recommendation !== "dont_apply").length;

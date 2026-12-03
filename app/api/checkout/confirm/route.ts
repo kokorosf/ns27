@@ -11,8 +11,13 @@ const retryMs = () => Number(process.env.CHECKOUT_RETRY_MS ?? 700);
 export async function GET(req: NextRequest) {
   // Behind a reverse proxy (Caddy on Verda) req.nextUrl.origin is http://localhost:3000, so use the public APP_URL.
   const origin = process.env.APP_URL?.replace(/\/$/, "") || req.nextUrl.origin;
-  const back = (ok: boolean) => NextResponse.redirect(new URL(`/checkout/return?ok=${ok ? 1 : 0}`, origin));
   const checkoutId = req.nextUrl.searchParams.get("checkout_id");
+  // Not completed yet: keep the checkout id, so the return page's Refresh can check this payment again (and then go
+  // back to the call, for "buy and unlock"). Granting is once per checkout, so a retry is safe.
+  const back = (ok: boolean) =>
+    NextResponse.redirect(
+      new URL(`/checkout/return?ok=${ok ? 1 : 0}${!ok && checkoutId ? `&checkout_id=${encodeURIComponent(checkoutId)}` : ""}`, origin),
+    );
   if (!checkoutId) return back(false);
   try {
     let c: CheckoutInfo = await getCheckout(checkoutId);

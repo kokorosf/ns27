@@ -1,5 +1,5 @@
-import type { ClientAnswers, ClientInput, Recommendation, Rule, RuleStatus, Verdict } from "@/lib/types";
-import { recommendationFor } from "./score";
+import type { ClientAnswers, ClientInput, Recommendation, Rule, RuleStatus, Verdict, VerdictSummary } from "@/lib/types";
+import { recommendationFor, verdictSummary } from "./score";
 
 // Client-side "what if": apply the client's answers to a verdict's rules and recompute the recommendation.
 // Pure and free (no credit, no network), so the screen can update live as the consultant clicks. A written answer is the
@@ -38,7 +38,7 @@ export function applyAnswers(
   v: Verdict,
   answers: ClientAnswers,
   judged: TextJudgements = {},
-): { rules: AnsweredRule[]; recommendation: Recommendation; changed: boolean } {
+): { rules: AnsweredRule[]; recommendation: Recommendation; summary: VerdictSummary; changed: boolean } {
   const rules = v.rules.map((r): AnsweredRule => {
     let s = r.ask ? statusFromAnswer(r.ask.input, answers[r.ask.id]) : null;
     if (s === null && r.ask?.input.kind === "text") {
@@ -49,5 +49,5 @@ export function applyAnswers(
     return { ...r, originalStatus: r.status, status: s ?? r.status, answered: s !== null };
   });
   const recommendation = recommendationFor(rules);
-  return { rules, recommendation, changed: recommendation !== v.recommendation };
+  return { rules, recommendation, summary: verdictSummary(rules), changed: recommendation !== v.recommendation };
 }

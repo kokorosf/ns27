@@ -8,6 +8,7 @@ import { scanCompany } from "@/lib/data";
 import { DEMO_USER_ID, PACKS, type Verdict } from "@/lib/types";
 import { watchCall } from "@/lib/watch";
 import { agentId } from "@/lib/workspace";
+import { verdictSummary } from "@/lib/data/score";
 
 // Agent access (track B6): an MCP server any AI assistant can connect to.
 //   find_calls   free     the call list for a company website
@@ -186,7 +187,7 @@ function normaliseUrl(website: string): string | null {
 
 function formatVerdict(v: Verdict, credits: number): string {
   const rec = { apply: "APPLY", apply_with_fixes: "APPLY, WITH FIXES", dont_apply: "DON'T APPLY YET" }[v.recommendation];
-  const out = [`${rec}: ${v.headline}`];
+  const out = [`${rec} (${verdictSummary(v.rules).label}): ${v.headline}`];
   if (v.effectiveDeadline) out.push(`Effective deadline (derived): ${v.effectiveDeadline.date}. ${v.effectiveDeadline.why}`);
   out.push("", "Rules (quoted from the funder):");
   for (const r of v.rules) {

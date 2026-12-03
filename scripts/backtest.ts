@@ -15,6 +15,7 @@ process.env.DB_PATH ??= "data/scripts.db";
 import path from "node:path";
 import { buildVerdictLive } from "@/lib/data/live/verdict";
 import type { Verdict } from "@/lib/types";
+import { verdictSummary } from "@/lib/data/score";
 
 const AS_OF = "2026-04-15T00:00:00Z";
 
@@ -116,7 +117,6 @@ async function pool<T, R>(items: T[], n: number, fn: (x: T) => Promise<R>): Prom
 
 async function main() {
   const results = await pool(CASES, 6, runCase);
-  const label = { apply: "APPLY", apply_with_fixes: "APPLY WITH FIXES", dont_apply: "DON'T APPLY" } as const;
 
   const lines: string[] = [
     `# Backtest: EIC Accelerator, as of ${AS_OF.slice(0, 10)}`,
@@ -136,7 +136,7 @@ async function main() {
     const decisive = v.rules.find((r) => r.status === "fail") ?? v.rules.find((r) => r.status === "unclear");
     const odds = v.odds ? v.odds.stages.map((s) => s.count).join(" → ") : "none";
     lines.push(
-      `| ${c.name} | ${c.group} | ${label[v.recommendation]} | ${n("pass")} / ${n("fail")} / ${n("unclear")} | ${decisive ? `${decisive.status}: ${decisive.text}` : "all pass"} | ${odds} | ${secs.toFixed(0)} s |`,
+      `| ${c.name} | ${c.group} | ${verdictSummary(v.rules).label} | ${n("pass")} / ${n("fail")} / ${n("unclear")} | ${decisive ? `${decisive.status}: ${decisive.text}` : "all pass"} | ${odds} | ${secs.toFixed(0)} s |`,
     );
   }
 
@@ -144,7 +144,13 @@ async function main() {
   const negatives = results.filter((r) => r.c.group !== "winner" && r.v);
   const winnersGo = winners.filter((r) => r.v!.recommendation !== "dont_apply").length;
   const negativesStopped = negatives.filter((r) => r.v!.recommendation === "dont_apply").length;
+  const kinds = (rs: typeof results) => {
+    const vs = rs.map((r) => verdictSummary(r.v!.rules));
+    return `${vs.filter((x) => x.blockers > 0).length} blocked, ${vs.filter((x) => x.blockers === 0 && x.openConditions === 0).length} eligible if facts check out, ${vs.filter((x) => x.blockers === 0 && x.openConditions > 0).length} with open conditions`;
+  };
   lines.push(
+    "",
+    `**Winners:** ${kinds(winners)}. **Should not qualify:** ${kinds(negatives)}.`,
     "",
     `**Winners not stopped (apply or apply with fixes): ${winnersGo} of ${winners.length}.**`,
     `**Should-not-qualify companies stopped (don't apply): ${negativesStopped} of ${negatives.length}.**`,

@@ -24,6 +24,9 @@ async function main() {
 
   let t = Date.now();
   const scan = await scanCompanyLive(url);
+  // Never replace a good demo cache with a worse one: the scan must still list every call asked for.
+  const missing = callIds.filter((id) => !scan.calls.some((c) => c.id === id));
+  if (missing.length > 0) throw new Error(`The scan left out ${missing.join(", ")}; data/cache/ was not changed. Run it again.`);
   fs.writeFileSync(path.join(dir, "scan.json"), JSON.stringify(scan, null, 2));
   console.log(`scan: ${scan.company.name}, ${scan.calls.length} calls in ${((Date.now() - t) / 1000).toFixed(1)}s`);
   for (const c of scan.calls) console.log(`  - ${c.id}: ${c.title} (${c.funder}) deadline ${c.deadline ?? "?"}`);
@@ -33,7 +36,9 @@ async function main() {
     t = Date.now();
     try {
       const v = await buildVerdictLive(id, url);
-      fs.writeFileSync(path.join(dir, `verdict-${id}.json`), JSON.stringify(v, null, 2));
+      // An unverified verdict would be refunded offline: keep the cached one instead.
+      if (isVerified(v)) fs.writeFileSync(path.join(dir, `verdict-${id}.json`), JSON.stringify(v, null, 2));
+      else console.warn(`verdict ${id} is not verified; kept the cached copy`);
       const secs = ((Date.now() - t) / 1000).toFixed(1);
       console.log(`verdict ${id}: ${v.recommendation}, ${v.rules.length} rules, odds ${v.odds ? v.odds.stages.map((s) => s.count).join("→") : "none"}, ${v.winners.length} winners, verified=${isVerified(v)} (${secs}s)`);
       console.log(`  ${v.headline}`);

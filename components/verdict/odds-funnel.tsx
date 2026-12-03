@@ -8,7 +8,7 @@ import { Block, Src } from "./parts";
  */
 export function OddsFunnel({ odds, callId }: { odds: Odds; callId: string }) {
   const first = odds.stages[0]?.count ?? 0;
-  const wholeRound = callId.startsWith("eic");
+  const wholeRound = callId.startsWith("eic-challenge"); // a Challenge card shows the whole Accelerator round's funnel
   return (
     <Block title={`Odds last round · ${odds.round}`} note={wholeRound ? "whole Accelerator round, not this Challenge alone" : undefined}>
       <div className="space-y-1.5">

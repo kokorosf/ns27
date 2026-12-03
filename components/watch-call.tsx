@@ -5,7 +5,12 @@ import type { WatchResponse } from "@/lib/types";
 import { fmtDateTime } from "@/lib/ui/format";
 import { Src } from "./verdict/parts";
 
-type State = { kind: "checking" } | { kind: "ready"; data: WatchResponse } | { kind: "starting" } | { kind: "error"; reason: string };
+type State =
+  | { kind: "checking" }
+  | { kind: "ready"; data: WatchResponse }
+  | { kind: "starting" }
+  | { kind: "error"; reason: string }
+  | { kind: "unavailable" }; // the status check failed (no network or no Keenable key): hide the section, no red box
 
 async function callWatch(callId: string, method: "GET" | "POST"): Promise<WatchResponse> {
   const res = await fetch(`/api/calls/${encodeURIComponent(callId)}/watch`, { method });
@@ -25,7 +30,7 @@ export function WatchCall({ callId, notOpenYet }: { callId: string; notOpenYet: 
     let alive = true;
     callWatch(callId, "GET")
       .then((data) => alive && setState({ kind: "ready", data }))
-      .catch((e) => alive && setState({ kind: "error", reason: reason(e) }));
+      .catch(() => alive && setState({ kind: "unavailable" }));
     return () => {
       alive = false;
     };
@@ -45,6 +50,7 @@ export function WatchCall({ callId, notOpenYet }: { callId: string; notOpenYet: 
   }
 
   const watching = state.kind === "ready" && state.data.watching;
+  if (state.kind === "unavailable") return null; // offline demo or no Keenable key: the rest of the page works without it
 
   return (
     <section className="rounded-xl border border-zinc-200 bg-white p-5">

@@ -1,4 +1,4 @@
-import type { Recommendation, Rule, Verdict } from "@/lib/types";
+import type { Recommendation, Rule, Verdict, VerdictSummary } from "@/lib/types";
 
 /**
  * A verdict may be charged for only when it is verified: it has at least one rule,
@@ -19,4 +19,24 @@ export function recommendationFor(rules: Rule[]): Recommendation {
   if (rules.some((r) => r.status === "fail")) return "dont_apply";
   if (rules.some((r) => r.status === "unclear")) return "apply_with_fixes";
   return "apply";
+}
+
+/**
+ * The badge in plain words. Unclear rules are split into facts to confirm (one question settles them) and open
+ * conditions (work the company must do), so a card that is "unclear" on size and country reads as
+ * "Eligible if 2 facts check out", not as a shrug.
+ */
+export function verdictSummary(rules: Pick<Rule, "status" | "unclearKind">[]): VerdictSummary {
+  const blockers = rules.filter((r) => r.status === "fail").length;
+  const unclear = rules.filter((r) => r.status === "unclear");
+  const openConditions = unclear.filter((r) => r.unclearKind === "condition").length;
+  const factsToConfirm = unclear.length - openConditions;
+  const n = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`;
+  let label: string;
+  if (blockers > 0) label = `Don't apply yet: ${n(blockers, "blocker", "blockers")}`;
+  else if (openConditions > 0)
+    label = `Apply after ${n(openConditions, "open condition", "open conditions")}${factsToConfirm ? ` · confirm ${n(factsToConfirm, "fact", "facts")}` : ""}`;
+  else if (factsToConfirm > 0) label = `Eligible if ${n(factsToConfirm, "fact checks out", "facts check out")}`;
+  else label = "Eligible: every rule checked passes";
+  return { label, blockers, factsToConfirm, openConditions };
 }

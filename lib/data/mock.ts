@@ -99,6 +99,7 @@ export async function mockVerdict(callId: string, companyUrl: string): Promise<V
         {
           text: "Breakthrough innovation beyond the state of the art (mock rule)",
           status: "unclear",
+          unclearKind: "fact",
           why: "A patent application is filed, but no public evidence of novelty was found.",
           source: { url: MOCK_SOURCE_URL, title: "Mock source", quote: "Mock quote: not taken from the funder's page." },
           ask: {
@@ -177,6 +178,7 @@ export async function mockVerdict(callId: string, companyUrl: string): Promise<V
         {
           text: "Total financing secured for the whole project",
           status: "unclear",
+          unclearKind: "condition",
           why: "The website says nothing about the company's financing.",
           ask: {
             id: "q2",

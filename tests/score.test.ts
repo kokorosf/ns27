@@ -40,9 +40,24 @@ test("quoteAppears accepts an ellipsis between parts in order", () => {
   expect(quoteAppears("classified as a SME ... To be an eligible applicant", PAGE)).toBe(false);
 });
 
+test("quoteAppears rejects a rule stitched together from scattered words", () => {
+  expect(quoteAppears("To be an eligible applicant … a … at least 40% of the cost estimate", PAGE)).toBe(false); // "a" is not a phrase
+  const far = `To be an eligible applicant you must apply. ${"Unrelated text. ".repeat(40)}Only SMEs qualify here.`;
+  expect(quoteAppears("To be an eligible applicant … Only SMEs qualify here", far)).toBe(false); // 600+ characters apart
+});
+
 test("numberAppears", () => {
   expect(numberAppears(453, "453 full applications")).toBe(true);
   expect(numberAppears(1818, "received 1 818 applications")).toBe(true);
   expect(numberAppears(35, "selected 35 companies")).toBe(true);
   expect(numberAppears(35, "selected 353 companies")).toBe(false);
+});
+
+test("verdictSummary splits unclear into facts and conditions", async () => {
+  const { verdictSummary } = await import("@/lib/data/score");
+  const r = (status: "pass" | "fail" | "unclear", unclearKind: "fact" | "condition" | null = null) => ({ status, unclearKind });
+  expect(verdictSummary([r("pass"), r("unclear", "fact"), r("unclear", "fact")]).label).toBe("Eligible if 2 facts check out");
+  expect(verdictSummary([r("unclear", "condition"), r("unclear", "fact")]).label).toBe("Apply after 1 open condition · confirm 1 fact");
+  expect(verdictSummary([r("fail"), r("unclear", "fact")]).label).toBe("Don't apply yet: 1 blocker");
+  expect(verdictSummary([r("pass")]).label).toBe("Eligible: every rule checked passes");
 });

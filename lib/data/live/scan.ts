@@ -4,6 +4,7 @@ import { fetchPages, search, type SearchResult } from "@/lib/keenable";
 import { extractJson } from "@/lib/llm";
 import { lookupFinnishCompany } from "@/lib/registry";
 import type { CallSummary, CompanyProfile, ScanResponse } from "@/lib/types";
+import { numberAppears } from "@/lib/data/verify";
 import { KNOWN_CALLS, type KnownCall } from "./known-calls";
 import { pastEditions } from "./recurring";
 
@@ -145,7 +146,8 @@ Rules:
           funder: p.funder,
           url: r!.url,
           deadline: p.deadline && /^\d{4}-\d{2}-\d{2}$/.test(p.deadline) && p.deadline >= today ? p.deadline : null,
-          amountEur: p.amountEur,
+          // Only an amount written in the snippet: it feeds the paid € per hour, so a misread total must not get through.
+          amountEur: p.amountEur != null && numberAppears(p.amountEur, r!.snippet) ? p.amountEur : null,
           fitReason: p.fitReason,
           recurring: null,
         };
@@ -160,7 +162,16 @@ Rules:
       if (c.deadline && c.deadline >= today) return;
       if (k && !needsPastEditions(k, today)) return;
       const tm = await withCap(pastEditions(c), 15_000);
-      if (tm) c.recurring = tm;
+      if (!tm) return;
+      // Time Machine finds the editions it happens to have copies of; keep the researched openings too, so CETP still
+      // reads "every year since 2022" and the expected date stays the researched one.
+      c.recurring = k?.openings
+        ? {
+            ...tm,
+            pastOpenings: [...new Set([...k.openings.dates, ...tm.pastOpenings])].sort(),
+            nextExpected: k.openings.nextExpected ?? tm.nextExpected,
+          }
+        : tm;
     }),
   );
 
@@ -190,12 +201,18 @@ function slug(s: string): string {
 }
 
 function saveCalls(calls: CallSummary[]): void {
-  const stmt = getDb().prepare(
+  const db = getDb();
+  const stmt = db.prepare(
     `INSERT INTO calls(id, title, funder, url, deadline, amount_eur, summary) VALUES (?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(id) DO UPDATE SET title=excluded.title, funder=excluded.funder, url=excluded.url,
        deadline=excluded.deadline, amount_eur=excluded.amount_eur, summary=excluded.summary`,
   );
+  const owner = db.prepare("SELECT id FROM calls WHERE url = ?");
   for (const c of calls) {
+    // An earlier scan may have saved this funder page under another id (ids come from titles). Reuse that id, so the
+    // call in this list is the one the verdict route can load; otherwise unlocking it fails and refunds.
+    const existing = owner.get(c.url) as { id: string } | undefined;
+    if (existing && existing.id !== c.id) c.id = existing.id;
     try {
       stmt.run(c.id, c.title, c.funder, c.url, c.deadline, c.amountEur, c.fitReason);
     } catch {

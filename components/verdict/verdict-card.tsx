@@ -64,7 +64,7 @@ export function VerdictCard({ call, v }: { call: CallSummary | null; v: Verdict 
     <article className="space-y-6 rounded-xl border border-zinc-900 bg-white p-5">
       <div>
         <div className="flex flex-wrap items-center gap-3">
-          <span className={`rounded-full border px-3 py-1 text-sm font-semibold ${badge.cls}`}>{badge.label}</span>
+          <span className={`rounded-full border px-3 py-1 text-sm font-semibold ${badge.cls}`}>{live.summary.label}</span>
           {v.eurPerHour != null && (
             <span className="text-sm text-zinc-600">
               ≈ <span className="font-semibold text-zinc-900">{eur(v.eurPerHour)}</span> per hour of writing <Derived />

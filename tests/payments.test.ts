@@ -326,7 +326,8 @@ test("buy and unlock: only a call page is kept as the way back; a paid checkout 
   const { checkoutId } = await (await start({ pack: "p10", next })).json();
   expect(creem.calls.at(-1)!.body).toMatchObject({ metadata: { next } });
   const confirm = () => confirmGET(new NextRequest(`http://localhost:3000/api/checkout/confirm?checkout_id=${checkoutId}`));
-  expect((await confirm()).headers.get("location")).toBe("https://demo.example.com/checkout/return?ok=0"); // pending: no way back yet
+  // pending: no way back yet, but the checkout id is kept so the return page's Refresh runs this check again
+  expect((await confirm()).headers.get("location")).toBe(`https://demo.example.com/checkout/return?ok=0&checkout_id=${checkoutId}`);
   expect(await balance("demo")).toBe(0);
   creem.complete(checkoutId);
   expect((await confirm()).headers.get("location")).toBe(`https://demo.example.com${next}`);
@@ -354,5 +355,5 @@ test("invoices: only the browser that paid opens the buyer's CREEM portal (share
 test("return page redirects to the public APP_URL, not the proxy's localhost origin", async () => {
   vi.stubEnv("APP_URL", "https://demo.example.com/");
   const res = await confirmGET(new NextRequest("http://localhost:3000/api/checkout/confirm?checkout_id=ch_missing"));
-  expect(res.headers.get("location")).toBe("https://demo.example.com/checkout/return?ok=0");
+  expect(res.headers.get("location")).toBe("https://demo.example.com/checkout/return?ok=0&checkout_id=ch_missing");
 });

@@ -141,7 +141,7 @@ export function CallView({ callId, companyUrl, autoUnlock = false }: { callId: s
         setState({ kind: "loading" });
         const next = await requestUnlock(callId, companyUrl);
         inFlight.current = false;
-        if (!cancelled) setState(next);
+        setState(next); // even if the effect re-ran meanwhile: otherwise the page stays on "Building the verdict…"
       })
       .catch(() => {});
     return () => {
@@ -218,7 +218,7 @@ export function CallView({ callId, companyUrl, autoUnlock = false }: { callId: s
             {state.kind === "no_credits" && <BuyAndUnlock callId={callId} companyUrl={companyUrl} />}
             {state.kind === "refunded" && (
               <p className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm text-sky-900">
-                We couldn&apos;t verify this verdict, so your credit was refunded. {state.reason}
+                {state.reason || "We couldn't verify this verdict, so your credit was refunded."}
               </p>
             )}
             {state.kind === "limit" && (
