@@ -109,7 +109,8 @@ function buildServer(): McpServer {
           { status: "limit_reached", used: data.used, limit: data.limit },
         );
       }
-      return { ...text(`Verdict failed: ${data.reason}. No credit was used (balance ${data.balance}).`), isError: true };
+      // The reason says what happened to the credit (none taken, refunded, or a refund still pending): don't claim more.
+      return { ...text(`Verdict failed: ${data.reason} (balance ${data.balance}).`), isError: true };
     },
   );
 

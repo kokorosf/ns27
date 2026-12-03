@@ -16,7 +16,7 @@ vi.mock("@/lib/data/live/verdict", () => ({
   },
 }));
 
-import { buildVerdict, dataMode, isSampleCompany, LiveLimitReached, resetLiveUsageForTests, scanCompany } from "@/lib/data";
+import { buildVerdict, dataMode, isSampleCompany, LiveLimitReached, resetLiveUsageForTests, SampleOnly, scanCompany } from "@/lib/data";
 import { POST as scanPOST } from "@/app/api/scan/route";
 
 const SAMPLE = "https://kokorosf.github.io/kaukovahti/";
@@ -88,4 +88,20 @@ test("hourly cap on live verdicts", async () => {
   vi.stubEnv("LIVE_VERDICTS_PER_HOUR", "1");
   await buildVerdict("cetp", "https://a.example");
   await expect(buildVerdict("cetp", "https://b.example")).rejects.toBeInstanceOf(LiveLimitReached);
+});
+
+test("offline (DEMO_OFFLINE=1): another website gets a clear answer, not the sample company's results as its own", async () => {
+  vi.stubEnv("DEMO_OFFLINE", "1");
+  vi.stubEnv("SAMPLE_COMPANY_URL", ""); // the cache knows its own company
+  expect((await scanCompany(SAMPLE)).company.url).toBe(SAMPLE);
+  expect((await scanCompany("https://www.kokorosf.github.io/kaukovahti/index.html")).company.url).toBe(SAMPLE);
+  await expect(scanCompany("https://www.carbonaide.com/")).rejects.toBeInstanceOf(SampleOnly);
+  await expect(buildVerdict("cetp", "https://www.carbonaide.com/")).rejects.toThrow(/sample company/);
+  expect((await buildVerdict("cetp", SAMPLE)).callId).toBe("cetp");
+  const res = await scanPOST(new Request("http://localhost/api/scan", { method: "POST", body: JSON.stringify({ url: "https://www.carbonaide.com/" }) }));
+  expect(res.status).toBe(422);
+  expect((await res.json()).error).toBe(
+    `This demo server replays one cached sample company, so it can't read www.carbonaide.com right now. Try the sample company: ${SAMPLE}`,
+  );
+  expect(live.scans).toEqual([]);
 });

@@ -20,6 +20,7 @@ export async function scanCompany(url: string): Promise<ScanResponse> {
     case "live":
       return (await import("./live/scan")).scanCompanyLive(url);
     case "offline":
+      await onlyTheCachedCompany(url);
       return (await import("./offline")).scanOffline();
     case "hybrid":
       if (isSampleCompany(url)) return (await import("./offline")).scanOffline();
@@ -36,6 +37,7 @@ export async function buildVerdict(callId: string, companyUrl: string): Promise<
     case "live":
       return (await import("./live/verdict")).buildVerdictLive(callId, companyUrl);
     case "offline":
+      await onlyTheCachedCompany(companyUrl);
       return (await import("./offline")).verdictOffline(callId);
     case "hybrid":
       if (isSampleCompany(companyUrl)) {
@@ -75,6 +77,29 @@ export function isSampleCompany(url: string): boolean {
   const host = n.slice(0, n.indexOf("/"));
   const appHost = normUrl(process.env.APP_URL || "http://localhost");
   return host === appHost.split("/")[0] || host === "localhost" || host.startsWith("localhost:") || host.startsWith("127.0.0.1");
+}
+
+/**
+ * Offline mode replays one cached company. Any other website is refused with this, instead of silently getting the
+ * sample company's results as if they were its own. The message is safe to show.
+ */
+export class SampleOnly extends Error {}
+
+async function onlyTheCachedCompany(url: string): Promise<void> {
+  if (isSampleCompany(url)) return;
+  const cached = await (await import("./offline"))
+    .scanOffline()
+    .then((s) => s.company.url)
+    .catch(() => null);
+  if (cached && normUrl(url) === normUrl(cached)) return; // the cache's own company, even without SAMPLE_COMPANY_URL
+  let host = url;
+  try {
+    host = new URL(url).hostname;
+  } catch {}
+  const sample = process.env.SAMPLE_COMPANY_URL || cached;
+  throw new SampleOnly(
+    `This demo server replays one cached sample company, so it can't read ${host} right now.` + (sample ? ` Try the sample company: ${sample}` : ""),
+  );
 }
 
 /** A live call refused because the hourly cap on the demo server is used up. The message is safe to show. */
