@@ -4,6 +4,7 @@ import { Ban, CircleCheck, Wrench } from "lucide-react";
 import { useMemo, useState } from "react";
 import { CountUp, Reveal } from "@/components/motion/count-up";
 import { applyAnswers, type TextJudgements } from "@/lib/data/answers";
+import { verdictSummary } from "@/lib/data/score";
 import { MOCK_SOURCE_URL, type CallSummary, type ClientAnswers, type CompanyFacts, type JudgeAnswerResponse, type Source, type Verdict } from "@/lib/types";
 import type { TextCheck } from "./client-question";
 import { daysUntil, eur, fmtDate } from "@/lib/ui/format";
@@ -114,7 +115,7 @@ export function VerdictCard({ call, v, aside }: { call: CallSummary | null; v: V
             {live.changed && (
               <p className="text-base text-white">
                 Updated from the client&apos;s answers ({answeredCount} answered). Before the answers:{" "}
-                <span className="font-semibold">{BADGE[v.recommendation].label}</span>.{" "}
+                <span className="font-semibold">{verdictSummary(v.rules).label}</span>.{" "}
                 <button
                   type="button"
                   onClick={() => {
@@ -128,7 +129,7 @@ export function VerdictCard({ call, v, aside }: { call: CallSummary | null; v: V
               </p>
             )}
             <span className="text-sm text-[#a3b9b9]">
-              1 credit paid · built {fmtDate(v.createdAt)} from the funder&apos;s own pages · every quote checked against its page
+              1 credit paid via CREEM · built {fmtDate(v.createdAt)} from the funder&apos;s own pages, read with Keenable · every quote checked against its page
             </span>
           </div>
         </section>
@@ -167,7 +168,7 @@ export function VerdictCard({ call, v, aside }: { call: CallSummary | null; v: V
               <EffortBox effort={v.effort} eurPerHour={v.eurPerHour} />
             </Reveal>
             <p className="text-[15px] text-ink-3">
-              Built {fmtDate(v.createdAt)} from the funder&apos;s own pages. Every quote was checked against the page it links to. Guidance, not
+              Built {fmtDate(v.createdAt)} from the funder&apos;s own pages, read with Keenable. Every quote was checked against the page it links to. Guidance, not
               legal advice: the official call documents prevail.
             </p>
           </div>

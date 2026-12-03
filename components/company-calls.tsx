@@ -11,7 +11,7 @@ import { callHref } from "@/lib/ui/session";
 // The company page's parts: the profile read from the website and the free list of calls that fit.
 
 export const SCAN_STEPS = [
-  "Reading the website…",
+  "Reading the website with Keenable…",
   "Working out what the company does…",
   "Searching the grant registries with Keenable…",
   "Checking each call's formal rules…",
@@ -68,7 +68,7 @@ export function CallsSection({ scan, onRecheck, busy }: { scan: ScanResponse; on
         {scan.checked != null && (
           <span className="text-lg text-ink-2">
             <CountUp value={scan.checked} className="font-mono font-bold text-ink" /> calls checked,{" "}
-            <CountUp value={scan.excluded ?? 0} className="font-mono font-bold text-ink" /> excluded by their rules
+            <CountUp value={scan.excluded ?? 0} className="font-mono font-bold text-ink" /> excluded by their rules · read with Keenable
           </span>
         )}
         {scan.scannedAt && (

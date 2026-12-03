@@ -59,7 +59,7 @@ export function SiteHeader() {
               <span>Credits unavailable</span>
             ) : (
               <>
-                Credits{" "}
+                CREEM credits{" "}
                 <span key={bump} className={`inline-block font-mono text-[17px] tabular-nums ${bump ? "animate-pop" : ""}`}>
                   {balance ?? "…"}
                 </span>

@@ -237,7 +237,7 @@ export function CallView({ callId, companyUrl, autoUnlock = false }: { callId: s
                 <div role="status" className="flex animate-rise gap-3 rounded-xl border border-brand/30 bg-brand-soft px-5 py-4 text-base text-ink">
                   <RotateCcw aria-hidden className="mt-0.5 size-5 shrink-0 animate-spin-back text-brand" />
                   <p>
-                    <b>Credit refunded.</b> {state.reason || "We couldn't verify this verdict, so your credit came back."}
+                    <b>Credit refunded by CREEM.</b> {state.reason || "We couldn't verify this verdict, so your credit came back."}
                   </p>
                 </div>
               )}

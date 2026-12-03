@@ -33,7 +33,7 @@ export function CallBadges({ call }: { call: CallSummary }) {
       {notOpen && (
         <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 text-[15px] font-medium text-brand-dark">
           <Clock aria-hidden className="size-4" />
-          not open yet, expected around {fmtDate(call.recurring!.nextExpected!)} (derived)
+          not open yet, expected around {fmtDate(call.recurring!.nextExpected!)} (derived from earlier editions, Keenable Time Machine)
         </span>
       )}
       {recurring && (

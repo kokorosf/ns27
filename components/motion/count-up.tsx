@@ -13,8 +13,8 @@ export function useInView<T extends Element>(rootMargin = "0px") {
     const el = ref.current;
     if (!el || seen) return;
     if (typeof IntersectionObserver === "undefined") {
-      setSeen(true);
-      return;
+      const raf = requestAnimationFrame(() => setSeen(true)); // in a callback, not in the effect body
+      return () => cancelAnimationFrame(raf);
     }
     const io = new IntersectionObserver(
       (entries) => {
@@ -51,11 +51,7 @@ export function CountUp({
   const [ref, seen] = useInView<HTMLSpanElement>();
   const [n, setN] = useState(0);
   useEffect(() => {
-    if (!seen) return;
-    if (reduced()) {
-      setN(value);
-      return;
-    }
+    if (!seen || reduced()) return; // reduced motion: the render shows the final value, no animation
     let raf = 0;
     const start = performance.now();
     const tick = (t: number) => {
@@ -68,7 +64,7 @@ export function CountUp({
   }, [seen, value, duration]);
   return (
     <span ref={ref} className={className}>
-      <span aria-hidden>{format(seen ? n : 0)}</span>
+      <span aria-hidden>{format(!seen ? 0 : reduced() ? value : n)}</span>
       <span className="sr-only">{format(value)}</span>
     </span>
   );
