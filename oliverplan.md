@@ -188,6 +188,23 @@ Details in `research/nordic-national-winners.md`.
 - **Closest real winner to our sample company:** Vinnova case 2025-01019, Umeå Energi + Umeå University, an **AI decision-support system that predicts boiler leaks** in combined heat and power plants, designed to meet the **EU AI Act's rules for high-risk AI in energy supply**. That gives the card a concrete tip: *"similar funded projects addressed AI Act compliance; say how you will"*.
 - **The same funding ladder shows up again:** Solstice Energy Storage (sand heat storage) got a Danish **Innofounder** grant in 2025–26, then won Startup 4 Climate 2026 and was an E-Prize finalist; Utilifeed went from a Vinnova grant to a CETP consortium.
 
+### Round 8 (about 11:35): market size and pricing proof
+
+**Consultants already sell this screening, at 100× our price:**
+- **Growflow** (Finnish grant consultancy) price list: "**EU Navigator – nopea esiselvitys**" (quick pre-study of EU funding options) **€490–990**; application support €490 / €990 / €1,990 per month depending on tier, typically 2–8 months, plus a success commission. https://growflow.fi/hinnasto
+- **Fundwiser** (Finnish EU-grants consultancy) sells "Kelpoisuusarviointi… **Go/no-go -päätös**" (eligibility assessment and go/no-go decision) and starts every client with a free 15-minute call. Its own figures: "50+ pages per application", "12% average success rate", "6-8 weeks without help". https://fundwiser.eu/fi
+- grants.fi offers "maksuton konsultointi" (free consultation) to win clients. (Alex already found CC Advisory: €120/hour, €2,850 per application, 3–5% success fee.)
+- **Pitch line:** *"Consultants charge €490–990 for a funding pre-study, or do it free to win the client. Our check gives them the sourced answer for €5."*
+
+**How many decisions a year (market size):**
+- **Business Finland 2024:** 4,947 applications, **2,075 rejected**, 3,318 funded projects, 2,413 companies; €875M requested, €610M granted (Results and Impact 2024 PDF). 2023: 7,453 applications, 4,435 funded.
+- **EIC Accelerator:** about 17,600 short proposals 2021–2026 (rasph.com / Reddit, unofficial); winners per year 227 (2022), 172 (2023), 139 (2024), 101 (2025) (strata.team, unofficial).
+- Rough sizing (our estimate): Finland alone has ~5,000 Business Finland applications a year; if a consultant screens 2–3 calls per applicant, that's 10,000–15,000 checks a year in one country, before EU calls.
+
+**Pain, from the Commission itself** (Horizon Europe interim evaluation, SWD(2025) 110, survey of 17,254 participants, as reported by upsmart.digital): **32%** find applying to Horizon Europe more burdensome than Horizon 2020; **48%** spend more than 10% of their project budget on administration. Use these on slides; the "44% say application costs are disproportionate" figure from round 6 is still unconfirmed.
+
+**New competitor-ish:** Fundwiser is a consultancy (human service), not software; it's a potential **customer**, not a rival.
+
 **What this means for the demo:** the second call should be **CETP (Heating and cooling module)**. It has a full funnel with real numbers, a module that fits our sample company, a Finnish funding route through Business Finland, and a Finnish lookalike winner (Polar Night Energy). It also has a rule our sample company **fails or can't confirm**: CETP needs a **transnational consortium**, which makes a good "don't apply yet: find partners first" verdict. The 2026 call closed on 8 October 2026 (see round 4), so the verdict becomes "opens again around June 2027: find partners now".
 
 ## Demo
