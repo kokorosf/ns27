@@ -62,6 +62,29 @@ For Koko (track C). Each answer is written to be **said in about 15 seconds**, f
 
 ---
 
+## Evidence: backtests and audits (Alex, 3 December, about 15:00)
+
+All re-runnable; reports in `research/`. Say the numbers as written.
+
+**"How do you know it works?"** ~15 s
+> "We backtested it with Keenable Time Machine, reading the web as it was before each decision. Before each of the last 9 EIC and DUT rounds, the odds our card would have shown were on average 2.3 points from what actually happened. On this autumn's EIC Accelerator, checked as of April, the card never blocked a winner and stopped most companies that couldn't qualify."
+- Odds: 9 rounds, mean gap **2.3 pts**, largest 4.4 (`backtest-odds.md`).
+- EIC as of 15 Apr 2026: **0 of 28 winners blocked**; **9 of 13 companies that couldn't qualify blocked** (Nokia, Fortum, Kone, Neste, Wärtsilä, Vestas, Accenture: not SMEs; Form Energy, Redwood: US). The 4 misses had websites that didn't state size or country (`backtest-eic-2026.md`).
+- No leak: all 45 pages read were Time Machine copies captured on or before 13 Apr 2026.
+
+**"What about companies that applied and lost?"** ~15 s
+> "Rejected applicants aren't published, but EIC 'Seal of Excellence' companies are: they applied, passed the jury's bar and weren't funded. The card treats them exactly like the winners, eligible with these odds. That's on purpose: it screens out the hopeless and shows the real odds. It doesn't pretend to predict the jury."
+- 8 Seal of Excellence companies, 0 blocked, same profile as winners (`backtest-seal.md`).
+
+**"Isn't it just an LLM guessing?"** ~10 s
+> "Every quote is checked word for word against the funder's page: 33 of 33. An independent model agrees with 94% of our rule calls, and the same check gives the same answer every time we run it."
+- Quotes **33/33**; independent Opus judge agrees with **31/33** (the card uses Sonnet) (`audit-rules.md`). Same recommendation in 3 of 3 runs for **6 of 6** pairs (`consistency.md`).
+
+**"Why is almost everything 'unclear'?"** ~10 s
+> "Websites don't say headcount or TRL. Each unclear rule is a fact to confirm, with the question to ask, or a condition to arrange. The badge says 'Eligible if 3 facts check out', and the consultant's first call settles it live on the card."
+
+Don't say: "it predicts winners"; "we tested losers" without saying they're Seal of Excellence near misses.
+
 ## Don't say
 
 - "Nobody shows past winners" (GrantMatcher does, for EU programmes).
