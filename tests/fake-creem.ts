@@ -13,6 +13,7 @@ export function fakeCreem() {
   const reversals = new Map<string, unknown>();
   const checkouts = new Map<string, Record<string, unknown>>();
   const calls: { method: string; path: string; body: unknown }[] = [];
+  let reverseFailures = 0;
 
   const bal = (acc: string) => txns.filter((t) => t.account === acc).reduce((s, t) => s + (t.side === "credit" ? t.amount : -t.amount), 0);
   const ok = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
@@ -51,6 +52,10 @@ export function fakeCreem() {
       if (op === "balance") return ok({ balance: String(bal(acc)) });
       if (op === "entries") return ok({ object: "list", data: txns.filter((t) => t.account === acc).map((t) => ({ ...txnRes(t).entries[0], id: `cce_${t.id}`, created_at: new Date().toISOString() })) });
       if (op === "reverse") {
+        if (reverseFailures > 0) {
+          reverseFailures--;
+          return err(503, "service_unavailable");
+        }
         const prev = reversals.get(body.transaction_id);
         if (prev) return ok(prev, 201);
         const orig = txns.find((t) => t.id === body.transaction_id);
@@ -88,6 +93,10 @@ export function fakeCreem() {
     fetch: fetchImpl,
     calls,
     checkouts,
+    /** The next n reverse calls fail with 503, like a CREEM outage. */
+    failReverse(n: number) {
+      reverseFailures = n;
+    },
     complete(checkoutId: string) {
       const c = checkouts.get(checkoutId);
       if (c) c.status = "completed";

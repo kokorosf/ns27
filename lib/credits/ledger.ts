@@ -150,6 +150,18 @@ export async function refund(userId: string, debitTxnId: string, reference: stri
   return { txnId: t.id };
 }
 
+/** Takes `amount` credits back, for a pack that was refunded or charged back at CREEM. Idempotent in CREEM. */
+export async function takeBack(userId: string, amount: number, idemKey: string, reference: string): Promise<{ txnId: string }> {
+  const acc = accountId(userId);
+  if (!acc) throw new CreemError(500, "no_account", "take back without a credit account");
+  const t = await creemFetch<{ id: string }>(`/v1/customer-credits/accounts/${acc}/debit`, {
+    method: "POST",
+    body: { amount: String(amount), reference, idempotency_key: idemKey },
+  });
+  log(t.id, userId, "clawback", amount, reference);
+  return { txnId: t.id };
+}
+
 /** History for the usage page: CREEM's entries, labelled with our local log. Newest first. */
 export async function entries(userId: string, limit = 50): Promise<CreditEntry[]> {
   const acc = accountId(userId);

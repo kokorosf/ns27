@@ -20,6 +20,7 @@ const KIND: Record<CreditEntry["kind"], { label: string; cls: string }> = {
   credit: { label: "Credit added", cls: "text-emerald-800" },
   debit: { label: "Verdict unlocked", cls: "text-zinc-900" },
   refund: { label: "Refunded", cls: "text-sky-800" },
+  clawback: { label: "Pack refunded", cls: "text-amber-800" },
 };
 
 /** "unlock:eic-challenge-smart-cities" → "eic-challenge-smart-cities"; leaves anything else as it is. */

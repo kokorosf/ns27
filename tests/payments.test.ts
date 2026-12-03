@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { resetDbForTests } from "@/lib/db";
 import { mockVerdict } from "@/lib/data/mock";
-import { balance, debit, ensureAccount, grant, InsufficientCredits, refund } from "@/lib/credits/ledger";
+import { balance, debit, ensureAccount, entries, grant, InsufficientCredits, refund } from "@/lib/credits/ledger";
 import { PAID_KEYS, type Verdict } from "@/lib/types";
 import { fakeCreem } from "./fake-creem";
 import { safeNext } from "@/lib/creem";
@@ -16,6 +16,7 @@ import { GET as verdictGET, POST as verdictPOST } from "@/app/api/calls/[id]/ver
 import { POST as webhookPOST } from "@/app/api/webhooks/creem/route";
 import { POST as checkoutPOST } from "@/app/api/checkout/route";
 import { GET as confirmGET } from "@/app/api/checkout/confirm/route";
+import { retryPendingRefunds } from "@/lib/credits/unlock";
 import { NextRequest } from "next/server";
 
 const SECRET = "whsec_test";
@@ -33,6 +34,7 @@ beforeEach(() => {
   vi.stubEnv("CREEM_PRODUCT_P10", "prod_p10");
   vi.stubEnv("CREEM_PRODUCT_P50", "prod_p50");
   vi.stubEnv("CHECKOUT_RETRY_MS", "1");
+  vi.stubEnv("REFUND_RETRY_MS", "1");
   h.impl = (callId, companyUrl) => mockVerdict(callId, companyUrl);
 });
 afterEach(() => {
@@ -153,6 +155,34 @@ test("GET check: locked with no paid keys before paying, the verdict after; neve
   expect(creem.calls.filter((c) => c.path.endsWith("/debit")).length).toBe(1);
 });
 
+test("CREEM fails the refund twice: retried, the credit comes back, and the user is told so", async () => {
+  await grant("demo", 1, "g", "g");
+  h.impl = async () => {
+    throw new Error("Keenable timed out");
+  };
+  creem.failReverse(2);
+  const body = await (await unlock()).json();
+  expect(body.reason).toContain("Your credit was refunded.");
+  expect(await balance("demo")).toBe(1);
+});
+
+test("CREEM keeps failing the refund: never reported as refunded, kept pending, done by the next sweep", async () => {
+  await grant("demo", 1, "g", "g");
+  h.impl = async () => {
+    throw new Error("Keenable timed out");
+  };
+  creem.failReverse(3);
+  const text = await (await unlock()).text();
+  expect(text).not.toContain("was refunded");
+  expect(JSON.parse(text).reason).toContain("retried automatically");
+  noPaidKeys(text);
+  expect(await balance("demo")).toBe(0);
+  expect(await retryPendingRefunds("demo")).toBe(1); // what the usage page and the next unlock run first
+  expect(await balance("demo")).toBe(1);
+  expect(await retryPendingRefunds("demo")).toBe(0); // done once
+  expect(await balance("demo")).toBe(1);
+});
+
 test("retry after a refund is charged again (not a free replay of the reversed debit)", async () => {
   await grant("demo", 2, "g", "g");
   h.impl = async () => {
@@ -190,6 +220,38 @@ test("checkout.completed → +10; same event twice → once; new event for the s
   await webhookPOST(signed(completed("evt_1", "ch_1")));
   await webhookPOST(signed(completed("evt_2", "ch_1")));
   expect(await balance("demo")).toBe(10);
+});
+
+const refunded = (eventId: string, refundId: string, checkoutId: string, cents: number, paid = 4000, type = "refund.created") => ({
+  id: eventId,
+  eventType: type,
+  object:
+    type === "refund.created"
+      ? { id: refundId, object: "refund", refund_amount: cents, transaction: { amount_paid: paid }, checkout: { id: checkoutId } }
+      : { id: refundId, object: "dispute", amount: cents, transaction: { amount_paid: paid }, checkout: { id: checkoutId } },
+});
+
+test("refund.created takes the pack's credits back once; a half refund takes half; usage page shows it", async () => {
+  await webhookPOST(signed(completed("evt_1", "ch_1")));
+  expect(await balance("demo")).toBe(10);
+  expect((await webhookPOST(signed(refunded("evt_r1", "ref_1", "ch_1", 2000)))).status).toBe(200);
+  expect(await balance("demo")).toBe(5);
+  await webhookPOST(signed(refunded("evt_r1", "ref_1", "ch_1", 2000))); // same event
+  await webhookPOST(signed(refunded("evt_r2", "ref_1", "ch_1", 2000))); // same refund, new event id
+  expect(await balance("demo")).toBe(5);
+  expect((await entries("demo")).find((e) => e.kind === "clawback")).toMatchObject({ amount: 5, reference: "refund:ch_1" });
+});
+
+test("a refund after spending takes back only what is left; unknown checkout → nothing; a dispute takes back too", async () => {
+  await webhookPOST(signed(completed("evt_1", "ch_1")));
+  for (const k of ["a", "b", "c"]) await debit("demo", k, "r");
+  await webhookPOST(signed(refunded("evt_r1", "ref_1", "ch_1", 4000)));
+  expect(await balance("demo")).toBe(0);
+  expect((await webhookPOST(signed(refunded("evt_r2", "ref_2", "ch_unknown", 4000)))).status).toBe(200);
+  await webhookPOST(signed(completed("evt_2", "ch_2")));
+  expect(await balance("demo")).toBe(10);
+  await webhookPOST(signed(refunded("evt_d1", "disp_1", "ch_2", 4000, 4000, "dispute.created")));
+  expect(await balance("demo")).toBe(0);
 });
 
 test("other event types → 200, no change", async () => {

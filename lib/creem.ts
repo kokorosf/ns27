@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { getDb } from "@/lib/db";
-import { creemFetch, grant } from "@/lib/credits/ledger";
+import { balance, creemFetch, grant, takeBack } from "@/lib/credits/ledger";
 import { PACKS, type Pack } from "@/lib/types";
 
 // CREEM checkout + webhook helpers (test mode). Docs: https://docs.creem.io/code/webhooks.md,
@@ -72,6 +72,45 @@ export function purchaseOf(c: CheckoutInfo): { userId: string; pack: Pack } | nu
   const pack = isPack(c.metadata?.pack) ? c.metadata.pack : packForProduct(product);
   if (!userId || !pack) return null;
   return { userId, pack };
+}
+
+/** The parts of a refund.created or dispute.created object we use (docs.creem.io/code/webhooks.md, checked 3 Dec). */
+export interface RefundInfo {
+  id?: string;
+  refund_amount?: number; // refund.created, in cents
+  amount?: number; // dispute.created, in cents
+  transaction?: { amount_paid?: number } | null;
+  order?: { amount_paid?: number } | null;
+  checkout?: { id?: string } | null;
+}
+
+/**
+ * A pack refunded (refund.created) or charged back (dispute.created) at CREEM: take back its credits that are still
+ * unspent, once per refund or dispute id. A partial refund takes back the same share of the pack, rounded down.
+ * Verdicts already opened stay opened, and the balance never goes below zero.
+ */
+export async function takeBackForRefund(obj: RefundInfo, kind: "refund" | "dispute"): Promise<{ taken: number }> {
+  const checkoutId = obj.checkout?.id;
+  if (!obj.id || !checkoutId) return { taken: 0 };
+  const db = getDb();
+  if (db.prepare("SELECT 1 FROM takebacks WHERE refund_id = ?").get(obj.id)) return { taken: 0 };
+  const g = db.prepare("SELECT user_id, credits FROM grants WHERE checkout_id = ?").get(checkoutId) as
+    | { user_id: string; credits: number }
+    | undefined;
+  if (!g) return { taken: 0 }; // not a pack we credited
+  const paid = obj.transaction?.amount_paid ?? obj.order?.amount_paid ?? 0;
+  const back = kind === "refund" ? obj.refund_amount : obj.amount;
+  const share = paid > 0 && typeof back === "number" ? Math.min(1, back / paid) : 1;
+  const take = Math.min(Math.floor(g.credits * share), await balance(g.user_id));
+  if (take > 0) await takeBack(g.user_id, take, `takeback:${obj.id}`, `${kind}:${checkoutId}`);
+  db.prepare("INSERT OR IGNORE INTO takebacks(refund_id, checkout_id, user_id, credits, created_at) VALUES (?, ?, ?, ?, ?)").run(
+    obj.id,
+    checkoutId,
+    g.user_id,
+    Math.max(take, 0),
+    new Date().toISOString(),
+  );
+  return { taken: Math.max(take, 0) };
 }
 
 /** creem-signature = HMAC-SHA256 hex of the raw body with the webhook secret. Constant-time compare. */

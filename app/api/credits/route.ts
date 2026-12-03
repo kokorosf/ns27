@@ -1,11 +1,13 @@
 import { connection } from "next/server";
 import { balance, entries } from "@/lib/credits/ledger";
+import { retryPendingRefunds } from "@/lib/credits/unlock";
 import { DEMO_USER_ID, type CreditsResponse } from "@/lib/types";
 
 // GET → CreditsResponse: balance and history from CREEM's Customer Credits API (Track B).
 export async function GET() {
   await connection(); // always answer at request time, never from a build-time copy
   try {
+    await retryPendingRefunds(DEMO_USER_ID).catch(() => 0); // a refund CREEM didn't confirm earlier goes through now
     const [b, e] = await Promise.all([balance(DEMO_USER_ID), entries(DEMO_USER_ID)]);
     return Response.json({ balance: b, entries: e } satisfies CreditsResponse);
   } catch (err) {

@@ -17,6 +17,8 @@ CREATE TABLE IF NOT EXISTS member_usage(debit_txn_id TEXT PRIMARY KEY, workspace
 CREATE TABLE IF NOT EXISTS credit_log(txn_id TEXT PRIMARY KEY, user_id TEXT, kind TEXT, amount INTEGER, reference TEXT, created_at TEXT);
 CREATE TABLE IF NOT EXISTS grants(checkout_id TEXT PRIMARY KEY, user_id TEXT, pack TEXT, credits INTEGER, created_at TEXT);
 CREATE TABLE IF NOT EXISTS refunds(debit_txn_id TEXT PRIMARY KEY, user_id TEXT, call_id TEXT, company_url TEXT, refund_txn_id TEXT, reason TEXT, created_at TEXT);
+-- A pack refunded or charged back at CREEM: the unspent credits taken back, once per refund or dispute id.
+CREATE TABLE IF NOT EXISTS takebacks(refund_id TEXT PRIMARY KEY, checkout_id TEXT, user_id TEXT, credits INTEGER, created_at TEXT);
 `;
 
 let db: Database.Database | null = null;

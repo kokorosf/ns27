@@ -40,14 +40,55 @@ function attempt(userId: string, callId: string, companyUrl: string): number {
   return r.n;
 }
 
-async function refundUnlock(userId: string, callId: string, companyUrl: string, debitTxnId: string, reason: string) {
+const REFUND_TRIES = 3;
+const refundRetryMs = () => Number(process.env.REFUND_RETRY_MS ?? 400);
+const PENDING = "The refund of your credit didn't go through yet; it is retried automatically.";
+
+/** Reverses the debit at CREEM and marks the refund done. Throws if CREEM doesn't answer. */
+async function reverseNow(userId: string, callId: string, debitTxnId: string): Promise<void> {
   const r = await refund(userId, debitTxnId, `refund:${callId}`);
   markRefunded(debitTxnId); // the member's usage this month no longer counts it
+  getDb().prepare("UPDATE refunds SET refund_txn_id = ? WHERE debit_txn_id = ?").run(r.txnId, debitTxnId);
+}
+
+/**
+ * Refunds an unlock's credit. The refund is recorded first (refund_txn_id NULL = pending), so a CREEM outage or a crash
+ * can't lose it; CREEM's reverse is idempotent, so it is tried a few times now and later by retryPendingRefunds.
+ * True when the credit is back.
+ */
+async function refundUnlock(userId: string, callId: string, companyUrl: string, debitTxnId: string, reason: string): Promise<boolean> {
   getDb()
     .prepare(
-      "INSERT OR IGNORE INTO refunds(debit_txn_id, user_id, call_id, company_url, refund_txn_id, reason, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      "INSERT OR IGNORE INTO refunds(debit_txn_id, user_id, call_id, company_url, refund_txn_id, reason, created_at) VALUES (?, ?, ?, ?, NULL, ?, ?)",
     )
-    .run(debitTxnId, userId, callId, companyUrl, r.txnId, reason, new Date().toISOString());
+    .run(debitTxnId, userId, callId, companyUrl, reason, new Date().toISOString());
+  for (let i = 0; i < REFUND_TRIES; i++) {
+    try {
+      await reverseNow(userId, callId, debitTxnId);
+      return true;
+    } catch {
+      if (i < REFUND_TRIES - 1) await new Promise((r) => setTimeout(r, refundRetryMs() * (i + 1)));
+    }
+  }
+  return false;
+}
+
+/** Refunds CREEM didn't confirm in time, tried again: on the next unlock and when the usage page loads. Returns how many went through. */
+export async function retryPendingRefunds(userId: string): Promise<number> {
+  const rows = getDb().prepare("SELECT debit_txn_id, call_id FROM refunds WHERE user_id = ? AND refund_txn_id IS NULL").all(userId) as {
+    debit_txn_id: string;
+    call_id: string;
+  }[];
+  let done = 0;
+  for (const row of rows) {
+    try {
+      await reverseNow(userId, row.call_id, row.debit_txn_id);
+      done++;
+    } catch {
+      // CREEM still down: next time
+    }
+  }
+  return done;
 }
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
@@ -70,10 +111,12 @@ export async function paidVerdict(
 /**
  * Debit one credit and return the verdict, or refund. One function for every caller, so the money rules can't drift:
  * already unlocked → free; no credits → 402; build fails → refund + 503; unverified → refund + "refunded".
+ * A refund CREEM doesn't confirm is never reported as done: it stays pending and is retried (retryPendingRefunds).
  */
 export async function unlockVerdict(userId: string, callId: string, rawCompanyUrl: string, memberId?: string): Promise<UnlockResult> {
   const companyUrl = typeof rawCompanyUrl === "string" ? rawCompanyUrl.trim() : "";
   if (!companyUrl) return json({ status: "error", reason: "companyUrl is required", balance: await safeBalance(userId) }, 400);
+  await retryPendingRefunds(userId).catch(() => 0);
 
   // 1. Already paid for this call + company: return it again for free.
   const stored = storedVerdict(userId, callId, companyUrl);
@@ -108,14 +151,15 @@ export async function unlockVerdict(userId: string, callId: string, rawCompanyUr
     verdict = await withTimeout(buildVerdict(callId, companyUrl), VERDICT_TIMEOUT_MS);
   } catch (err) {
     const reason = err instanceof Error ? err.message : "Verdict failed";
-    await refundUnlock(userId, callId, companyUrl, debitTxnId, reason).catch(() => {});
-    return json({ status: "error", reason: `${reason}. Your credit was refunded.`, balance: await safeBalance(userId) }, 503);
+    const back = await refundUnlock(userId, callId, companyUrl, debitTxnId, reason);
+    return json({ status: "error", reason: `${reason}. ${back ? "Your credit was refunded." : PENDING}`, balance: await safeBalance(userId) }, 503);
   }
 
   // 4. Not verified (no rules, or a rule without a source): refund, no paid fields.
   if (!isVerified(verdict)) {
+    const back = await refundUnlock(userId, callId, companyUrl, debitTxnId, "unverified");
+    if (!back) return json({ status: "error", reason: `We couldn't verify this verdict against the funder's pages. ${PENDING}`, balance: await safeBalance(userId) }, 503);
     const reason = "We couldn't verify this verdict against the funder's pages, so your credit was refunded.";
-    await refundUnlock(userId, callId, companyUrl, debitTxnId, "unverified").catch(() => {});
     return json({ status: "refunded", reason, balance: await safeBalance(userId) });
   }
 
