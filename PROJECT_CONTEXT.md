@@ -35,7 +35,8 @@ The user pastes a startup's website and gets a free list of open funding calls t
 
 ## Why it's different
 
-- The rules say who may apply; past winners show who actually gets picked. No European grant tool we found shows past winners next to an open call.
+- The rules say who may apply; past winners show who actually gets picked.
+- **Correction (3 December, 11:50):** GrantMatcher (https://grantmatcher.eu) already shows past winners and odds for **EU programmes**, with a €149/month consultant plan. It does **not** cover national calls outside Spain, Portugal, France and Germany, and gives no odds for national calls. See the competitor section in `oliverplan.md`. Don't claim "nobody shows past winners".
 - Competitors sell subscriptions, while we sell one check at a time. Granter's Grants Radar costs €100 a month, stops at 3 users and 3 projects, and names no sources.
 - Past-winner data only exists for the US so far: Instrumentl's peer prospecting, GrantWatch's recipient search and Granted's past-winner data all cover US nonprofits or US federal grants.
 - Matching, deadline alerts and AI drafting are standard everywhere, so don't lead with them.

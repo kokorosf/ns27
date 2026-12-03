@@ -36,17 +36,41 @@ Effort              ~120 h (short proposal, full proposal, pitch video, intervie
 
 € per hour = amount × success rate ÷ effort hours. For EIC: €2.5M × 35/453 ÷ 120 h ≈ €1,610. The rule quotes, dates and hours above are placeholders until we run the real pages.
 
-## The edge (updated with today's research)
+## The edge (revised at about 11:50 after finding GrantMatcher)
 
-1. **Past winners next to the open call, plus "winners like you".** None of the tools we checked (Granter, EUnita, Cleantech for Europe) names past winners of a call or compares them with your company. Alex found two tools that show past winners for Horizon projects only (Criteri, Spinbase).
-2. **Current odds by stage, sourced.** EUnita shows raw EIC counts on one call page; Cleantech for Europe shows success rates from 2014–2022. Nobody turns current numbers into odds on a decision card.
-3. **One number to decide with: € per hour of writing.** Nobody we checked estimates effort in hours or ranks calls by value.
-4. **Every claim has a link, and unverified claims are refunded.** That matches EUnita's bar (rules cited by page) and beats Granter's marketing pages, which show no sources.
-5. **Pay per check.** Granter is subscription only. *But EUnita already lists per-report credit packs (€3.78–5), so pricing alone is not our edge; the content of the card is.*
+> **Correction for the team:** our earlier claim "no European grant tool shows past winners next to an open call" is **false**. **GrantMatcher** (https://grantmatcher.eu, checked today) shows success odds from past rounds "adjusted for how closely you resemble past winners", "Similar funded projects per match", and "A source behind every number", with a €149/month plan for grant consultants. For **EU programmes** (Horizon Europe, EIC, LIFE, Innovation Fund…) it already does most of our card. Details below.
 
-What is **not** an edge: matching calls from a website (Granter's free QuickMatch does it), deadline alerts and AI drafting (standard everywhere), and "every claim has a source" on its own.
+What GrantMatcher says it **can't** do, in its own words (data-sources page):
+
+- "Not covered: **National and regional schemes in other countries**": everything outside Spain, Portugal, France and Germany. So no Business Finland, Vinnova, Innovation Norway, Danish Innovation Fund, Estonian EIS…
+- National calls: "No estimate", because applicant numbers are "**Not published by national sources**". *That's wrong for Finland:* Business Finland puts application counts in press releases (Alex found "78 applications asking ~€23M" in 2025 and "71 asking ~€14M" in 2026 for the creative-industries call), and publishes company-level funding decisions from 2010 to 2026.
+- Works from structured databases (CORDIS, Funding & Tenders Portal) only, so anything published only as a press release, a PDF or a funder's own page is out of reach.
+
+**So our edge, ranked:**
+
+1. **Nordic and national calls nobody else covers, read live from the web.** Keenable reads funders' pages, press releases and PDFs, so we get rules, odds and winners where no database exists. This is also the strongest Keenable story for the judges. (Alex's edge #1, now backed by GrantMatcher's own coverage page.)
+2. **Pay per check, and payable by AI agents.** GrantMatcher (€49–149/month), Granter (€100/month), grant.fund (€99–149/month) and Criteri (€24–29/month) are subscriptions. EUnita lists packs but can't sell them yet. Nobody sells a check an agent can buy through an API or MCP with CREEM credits.
+3. **Effort in hours and € per hour of writing.** No competitor we checked shows either.
+4. **Rules quoted word for word and checked against the page** (Alex's rule). GrantMatcher shows matching "passages"; EUnita paraphrases; Granter shows no sources.
+5. **Winners like you:** still a strong demo moment, but **not unique** for EU calls (GrantMatcher's fit adjustment). Unique only for national calls, using Business Finland's company-level decisions.
+
+What is **not** an edge: matching calls from a website (Granter's free QuickMatch), past winners and odds for EU programmes (GrantMatcher), deadline alerts and AI drafting (everywhere), and per-report pricing on its own (EUnita).
 
 ## Competitor research (checked 3 December 2026)
+
+### GrantMatcher: https://grantmatcher.eu (closest competitor, found with Keenable)
+
+- **What it does:** upload a business plan or fill a form → profile (country, SME size, NACE sector, estimated TRL, budget) → filter on hard eligibility → rank by topic fit and **past winners' project summaries from CORDIS** → success range.
+- **Odds model** (how-it-works page): base rate = funded ÷ submitted in past rounds; expected competition from budget and past applicant counts; a bounded "fit adjustment" (e.g. 0.6–1.6) for how closely you resemble past winners. Shown as a range; "No estimate where the data isn't published". EIC Accelerator odds at cut-off level.
+- **Price:** Explore €0 (5 searches/month, browse past funded projects), Match €49/month (success estimates with sources, similar funded projects), **Advisor €149/month "for grant consultants"** (25 client profiles, 5 users, weekly digest per client). Subscription only.
+- **Coverage:** all EU programmes on the Funding & Tenders Portal, plus national and regional calls for Spain, Portugal, France and Germany. **Not covered: national schemes in other countries, loans and equity via intermediaries, private foundations.**
+- **Not shown on their pages:** effort in hours, value per hour, word-for-word rule quotes, per-check pricing, API or agent access.
+
+### Other tools found with Keenable (checked 3 December, short)
+
+- **grant.fund:** "A decision system for founders of pre-seed and seed startups in Europe", 18-field company "Passport", screened against 4,095 EU, national and regional programmes. €149/month, or €99/month billed annually.
+- **Criteri (criteri.ai):** evaluates a **proposal draft** against Horizon Europe and Horizon 2020 history. €24–29/month for individuals, with a Pro plan for consultants; credits per evaluation (€1.20 overage).
+- **Spinbase (spinbase.eu, by Finnish Spinverse):** AI search across 38 EU programmes, pre-screens calls and partners, links each call to CORDIS projects. Used by VTT. EU programmes only.
 
 ### Granter Grants Radar: https://granter.ai/grants-radar
 
@@ -93,10 +117,27 @@ Full check with screenshots in `research/eunita-competitor-check.md`. Short vers
 - **CREEM credits:** the public docs only document credits through CREEM's Convex component; no REST credits endpoint found. Plan: our own SQLite ledger is the source of truth, and CREEM does products, checkout, webhook and checkout lookup. Ask CREEM staff whether a REST credits API exists.
 - **CREEM checkout:** `POST https://test-api.creem.io/v1/checkouts` with `product_id`, `request_id`, `success_url`, `metadata`; response has `checkout_url`. Webhook header `creem-signature` = HMAC-SHA256 hex of the raw body. Event `checkout.completed`.
 
+## Keenable research results (run today with Keenable's keyless public search and fetch)
+
+Keenable found every source below in 1–2 seconds per query, including a PDF and pages GrantMatcher can't reach. That itself is demo material.
+
+- **All 35 EIC Accelerator winners** (May–July 2026 cut-off, published 16 November): company, project, description, funding type, website, country, from the official PDF. Saved in `research/eic-accelerator-winners-2026-nov.md`. 6 Nordic winners, 1 Finnish (Carbonaide Oy); about 15 in climate, energy or circular tech. **Four rows in the official PDF have a wrong website** (`www.consumers-protection.org`), so the card must not trust funder data blindly.
+- **EIC effort, for the hours estimate:**
+  - Short proposal: Part B "max. 10 A4 pages" (Work Programme 2027 info day). The older FAQ says 12 pages, a 10-slide deck and a 3-minute video.
+  - Full proposal: "a 20 page form expanding on the short proposal template, pitch deck in PDF, implementation plan, financial information, Letters of Intent, FTO analysis & a 3 minutes" video (EIC page).
+  - Interview: a 10-minute pitch in a 45-minute jury interview (noxi.ai blog, unverified).
+  - 2027 cut-offs start 20 January 2027 (noxi.ai, matches Alex).
+- **Best EU call for our sample company: EIC Accelerator Challenge "Climate-Neutral and Smart Cities", €50M**, which supports "building retrofits and **district energy**, renewable integration, smart grids, **waste-heat use**…" (rasph.com summary; official page: https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator/eic-accelerator-challenges-2027/climate-neutral-and-smart-cities_en).
+- **Finnish calls for cleantech** (Business Finland, the national calls GrantMatcher doesn't cover):
+  - **Clean Energy Transition Partnership (CETP) 2026:** €5M for Finnish parties, €200k–800k per Finnish sub-consortium, consortium required.
+  - **Driving Urban Transitions (DUT) 2026:** cities' transition, which fits district heating.
+  - **EU Innovation Fund's first SME call** (Business Finland news, 17 November 2026): grants for clean-transition investments.
+  - Alex's creative-industries call (30 November 2026 – 1 March 2027, €9M) is real but doesn't fit a cleantech company.
+
 ## Demo
 
 - **Company:** a fictional sample startup with a Lovable site: Finnish, Espoo, seed stage, 8 people, AI that predicts failures in district heating networks, TRL 6, pilot with two utilities. Footer says it's a sample made for a hackathon. Calls, rules, odds and winners are real.
-- **Calls:** EIC Accelerator (453 → 88 → 35, next cut-off 20 January 2027 per Alex) and one Finnish call.
+- **Calls (revised):** (1) **EIC Accelerator Challenge: Climate-Neutral and Smart Cities** (EU; real winners and odds; also what GrantMatcher covers, so it's our "same quality" proof) and (2) **a Business Finland call (CETP or DUT)**, which nobody else covers. That's the "only we can do this" moment. Pick whichever has published applicant numbers.
 - **Flow:** paste URL → list of calls → open EIC → locked card → buy credits with a CREEM test card → unlock → card. Cached copy for bad wifi.
 
 ## Build plan
@@ -142,7 +183,8 @@ The detailed, task-by-task plan (shared types, endpoints, tests, owner per task)
 
 ## Open questions for the team
 
-1. Fictional sample company or real Finnish companies with register data?
-2. €5 or €10 per check?
-3. Does the free call list stay in the demo, or do we start from company + call like Alex?
-4. Who asks Keenable (Time Machine) and CREEM (REST credits, Agentic Marketplace) today?
+1. **Do we reposition around "Nordic and national calls, read live from the web"?** GrantMatcher already covers EU programmes with winners and odds. My vote: yes.
+2. Fictional sample company or real Finnish companies with register data?
+3. €5 or €10 per check? (GrantMatcher's consultant plan is €149/month for 25 clients, about €6 per client per month.)
+4. Does the free call list stay in the demo, or do we start from company + call like Alex?
+5. Who asks Keenable (Time Machine) and CREEM (REST credits, Agentic Marketplace) today?
