@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CallMeta } from "@/components/call-meta";
 import { Progress } from "@/components/progress";
+import { WatchCall } from "@/components/watch-call";
 import { Src } from "@/components/verdict/parts";
 import { VerdictCard } from "@/components/verdict/verdict-card";
 import type { Verdict, VerdictResponse } from "@/lib/types";
@@ -21,8 +22,10 @@ const VERDICT_STEPS = [
 const INSIDE = [
   ["Verdict", "apply, apply with fixes, or don't apply yet, with € per hour of writing"],
   ["Rules", "each one quoted from the funder's page, marked ✓ ✗ or ? for this company"],
+  ["Client questions", "for each rule the website can't settle, the question to ask the client; the answers update the verdict"],
   ["Odds", "last round's funnel, applied → interviewed → funded, with the rate at each stage"],
-  ["Winners like you", "the closest past winners and the path they took, with sources"],
+  ["Winners like you", "the closest past winners and the path they took, and what past winners sell and to whom, read from their own sites"],
+  ["What changed", "rule changes since the call's previous edition, quoted before and now"],
   ["Effort", "estimated hours with the working shown, and the effective deadline"],
 ] as const;
 
@@ -92,6 +95,8 @@ export function CallView({ callId, companyUrl }: { callId: string; companyUrl: s
         )}
         {!companyUrl && <p className="mt-2 text-sm text-red-700">No company given. Start from the scan on the first page.</p>}
       </section>
+
+      <WatchCall callId={callId} notOpenYet={Boolean(call?.recurring?.nextExpected && !call.deadline)} />
 
       {state.kind === "unlocked" ? (
         <VerdictCard call={call} v={state.verdict} />

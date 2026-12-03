@@ -1,10 +1,15 @@
-import type { CallSummary, CompanyFacts, Verdict } from "@/lib/types";
+"use client";
+
+import { useMemo, useState } from "react";
+import { applyAnswers } from "@/lib/data/answers";
+import type { CallSummary, ClientAnswers, CompanyFacts, Verdict } from "@/lib/types";
 import { daysUntil, eur, fmtDate } from "@/lib/ui/format";
 import { EffortBox } from "./effort-box";
 import { Lookalikes } from "./lookalikes";
 import { OddsFunnel } from "./odds-funnel";
 import { Block, Derived, Src } from "./parts";
 import { RulesList } from "./rules-list";
+import { ChangesBlock, WinnersTable } from "./winners-table";
 
 const BADGE = {
   apply: { label: "Apply", cls: "bg-emerald-100 text-emerald-900 border-emerald-300" },
@@ -18,9 +23,16 @@ function days(d: string) {
   return n < 0 ? ` (passed)` : ` (${n} days)`;
 }
 
-/** The unlocked card, top to bottom: verdict + € per hour, deadlines, rules, odds, winners like you, effort. */
+/**
+ * The unlocked card, top to bottom: verdict + € per hour, deadlines, rules (with questions for the client), changes since
+ * last round, odds, winners like you, the winners table, effort. The client's answers re-mark rules and the verdict here in
+ * the browser: free, no credit, nothing sent to the server.
+ */
 export function VerdictCard({ call, v }: { call: CallSummary | null; v: Verdict }) {
-  const badge = BADGE[v.recommendation];
+  const [answers, setAnswers] = useState<ClientAnswers>({});
+  const live = useMemo(() => applyAnswers(v, answers), [v, answers]);
+  const badge = BADGE[live.recommendation];
+  const answeredCount = live.rules.filter((r) => r.answered).length;
   const stated = call?.deadline ?? null;
   return (
     <article className="space-y-6 rounded-xl border border-zinc-900 bg-white p-5">
@@ -34,7 +46,18 @@ export function VerdictCard({ call, v }: { call: CallSummary | null; v: Verdict 
           )}
           <span className="ml-auto rounded-full bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600">1 credit ✓</span>
         </div>
-        <p className="mt-3 text-lg font-medium">{v.headline}</p>
+        {live.changed && (
+          <p className="mt-2 text-sm text-sky-900">
+            Updated from the client&apos;s answers ({answeredCount} answered). Before the answers: <span className="font-semibold">{BADGE[v.recommendation].label}</span>.{" "}
+            <button type="button" onClick={() => setAnswers({})} className="underline">
+              Clear answers
+            </button>
+          </p>
+        )}
+        <p className={`mt-3 text-lg font-medium ${live.changed ? "text-zinc-500" : ""}`}>
+          {v.headline}
+          {live.changed && <span className="ml-1 text-sm font-normal">(written before the answers)</span>}
+        </p>
 
         {(stated || v.effectiveDeadline) && (
           <div className="mt-3 space-y-1 rounded-lg bg-zinc-50 p-3 text-sm">
@@ -55,7 +78,8 @@ export function VerdictCard({ call, v }: { call: CallSummary | null; v: Verdict 
       </div>
 
       {v.companyFacts && <FactsBlock f={v.companyFacts} />}
-      <RulesList rules={v.rules} />
+      <RulesList rules={live.rules} answers={answers} onAnswer={(id, val) => setAnswers((a) => ({ ...a, [id]: val }))} />
+      {v.changes && <ChangesBlock changes={v.changes} />}
       {v.odds ? (
         <OddsFunnel odds={v.odds} callId={v.callId} />
       ) : (
@@ -64,6 +88,7 @@ export function VerdictCard({ call, v }: { call: CallSummary | null; v: Verdict 
         </Block>
       )}
       <Lookalikes lookalikes={v.lookalikes} winners={v.winners} />
+      {v.winnersTable && v.winnersTable.length > 0 && <WinnersTable rows={v.winnersTable} />}
       <EffortBox effort={v.effort} eurPerHour={v.eurPerHour} />
 
       <p className="border-t border-zinc-100 pt-3 text-xs text-zinc-500">
