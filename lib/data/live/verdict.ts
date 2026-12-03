@@ -167,7 +167,11 @@ ${numbered("CALL PAGE", rulesPages)}
 
 ${companyBlock}
 
-List between 4 and 8 of the call's eligibility rules and hard requirements, most decisive first. Go through each of these and include every one the CALL PAGES state:
+List between 4 and 8 of the call's eligibility rules and hard requirements, most decisive first.${
+        call.known?.keyRules?.length
+          ? `\nAlways include these rules when the CALL PAGES state them: ${call.known.keyRules.map((r) => `"${r}"`).join("; ")}.`
+          : ""
+      } Go through each of these and include every one the CALL PAGES state:
 - who may apply (legal form, single company or consortium, partners needed)
 - company size (SME, mid-cap, start-up age)
 - where the applicant must be established or registered

@@ -7,7 +7,7 @@
     "sector": "District heating / energy software",
     "teamSize": 8,
     "trl": 6,
-    "summary": "Kaukovahti is a fictional sample company (made up for a hackathon demo) based in Espoo, Finland, founded in 2025 as an Oy. It sells software to district-heating utilities that uses existing sensor and meter data (temperatures, pressures, flow, substation readings) to predict which pipe sections and substations are likely to fail within 90 days, so repairs can be done in summer rather than during winter outages. Features include failure forecasts, leak detection, and renewal planning with estimated heat-loss savings. It connects to existing SCADA and meter systems with no new sensors. The prototype is at TRL 6, with two pilots at Finnish municipal energy utilities that started in 2026. The team of 8 is funded by founders and angel investors. It sells as a yearly subscription priced by network length. Plans include paid deployments in 2027, heat-loss reduction, expansion to Sweden and Denmark, a seed extension and public R&D funding. It has no research or industrial consortium partners yet."
+    "summary": "Kaukovahti is a fictional sample company (made up for a hackathon demo; no real company behind the page), based in Espoo, Finland, founded in 2025 as an Oy. It makes software for district-heating utilities that reads existing network sensor and meter data (temperatures, pressures, flow, substation readings) and uses machine learning to rank pipe sections and substations by risk of failure in the next 90 days. It also detects small leaks and produces ranked renewal lists with estimated heat-loss savings. It connects to existing SCADA and meter systems without new sensors. The company is seed-stage, funded by founders and angel investors, with 8 full-time staff and TRL 6. Two pilots with Finnish municipal energy utilities started in 2026. It sells yearly subscriptions priced by network length. Plans: paid deployments with pilot utilities in 2027, heat-loss and CO₂ reduction, expansion to Sweden and Denmark, a seed extension and public R&D/innovation funding. No research or industrial consortium partners yet."
   },
   "calls": [
     {
@@ -17,7 +17,7 @@
       "url": "https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding",
       "deadline": null,
       "amountEur": 100000,
-      "fitReason": "Continuous grant for small Finnish companies pursuing international growth via R&D, matching Kaukovahti's planned Sweden/Denmark expansion and public R&D funding plans.",
+      "fitReason": "Continuous Business Finland R&D grant for small Finnish companies aiming at international growth, matching Kaukovahti's Sweden/Denmark expansion plans.",
       "recurring": null
     },
     {
@@ -27,7 +27,17 @@
       "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator/eic-accelerator-challenges-2027/climate-neutral-and-smart-cities_en",
       "deadline": "2027-01-20",
       "amountEur": 2500000,
-      "fitReason": "Challenge explicitly covers district energy and smart thermal networks, which is Kaukovahti's district-heating software.",
+      "fitReason": "Challenge covers district energy and smart thermal networks, which is Kaukovahti's ML-based district-heating network software.",
+      "recurring": null
+    },
+    {
+      "id": "eic-accelerator",
+      "title": "EIC Accelerator",
+      "funder": "European Innovation Council",
+      "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+      "deadline": "2027-01-20",
+      "amountEur": 2500000,
+      "fitReason": "Single SME deep-tech scale-up funding; Kaukovahti's ML software at TRL 6 for heat-loss and CO2 reduction could qualify.",
       "recurring": null
     },
     {
@@ -37,7 +47,7 @@
       "url": "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
       "deadline": null,
       "amountEur": null,
-      "fitReason": "Covers clean energy including heating and cooling; yearly call expected to reopen around June 2027.",
+      "fitReason": "Covers clean energy technologies including heating and cooling; it recurs yearly, with the next call expected around June 2027.",
       "recurring": {
         "pastOpenings": [
           "2023-09-20",
@@ -53,5 +63,5 @@
     }
   ],
   "checked": 37,
-  "excluded": 34
+  "excluded": 33
 }

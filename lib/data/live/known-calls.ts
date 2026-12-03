@@ -17,6 +17,8 @@ export interface KnownCall {
   winnersUrls: string[]; // past-round winners
   roundLabel: string | null; // which past round the numbers describe
   roundYear: number | null;
+  /** Rules the verdict must always check when the pages state them (keeps the deciding rule from going missing). */
+  keyRules?: string[];
   /** Past openings, for the "not open yet, expected …" badge. nextExpected is our derivation. */
   openings?: { dates: string[]; nextExpected: string | null; sourceUrl: string };
   note?: string; // shown in the verdict when relevant (e.g. "closed, reopens June 2027")
@@ -28,6 +30,7 @@ export const KNOWN_CALLS: KnownCall[] = [
     title: "EIC Accelerator",
     funder: "European Innovation Council",
     url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+    keyRules: ["who may apply: a single SME (or small mid-cap) established in an EU Member State or Associated Country", "technology maturity (TRL)"],
     deadline: "2027-01-20",
     amountEur: 2_500_000,
     summary: "EU grant up to €2.5M plus equity for single deep-tech SMEs scaling a breakthrough innovation.",
@@ -50,6 +53,7 @@ export const KNOWN_CALLS: KnownCall[] = [
     title: "EIC Accelerator Challenge 2027: Climate-Neutral and Smart Cities",
     funder: "European Innovation Council",
     url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator/eic-accelerator-challenges-2027/climate-neutral-and-smart-cities_en",
+    keyRules: ["who may apply: a single SME established in an EU Member State or Associated Country", "fit with the challenge priorities (energy and buildings, district energy, waste heat)", "the Mission-city letter of intent"],
     deadline: "2027-01-20",
     amountEur: 2_500_000,
     summary:
@@ -73,6 +77,7 @@ export const KNOWN_CALLS: KnownCall[] = [
     title: "Clean Energy Transition Partnership (CETP) joint call",
     funder: "CETPartnership, with Business Finland funding Finnish partners",
     url: "https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026",
+    keyRules: ["the transnational consortium: at least three funded partners from three different countries", "the Finnish SME project budget of at least EUR 100,000", "secured total financing for the project"],
     deadline: null,
     amountEur: null,
     summary:
@@ -106,6 +111,7 @@ export const KNOWN_CALLS: KnownCall[] = [
     title: "Driving Urban Transitions (DUT) partnership call",
     funder: "DUT Partnership, with Business Finland funding Finnish partners",
     url: "https://businessfinland.fi/en/services/funding/calls/2026/dut-funding-call-2026",
+    keyRules: ["the transnational consortium: at least three funded partners from three countries", "the Finnish applicant rules (Business Finland)"],
     deadline: null,
     amountEur: null,
     summary: "Transnational projects on urban transitions: positive energy districts, urban energy, mobility, circular cities.",
@@ -126,6 +132,7 @@ export const KNOWN_CALLS: KnownCall[] = [
     title: "Sprint Grant for small companies seeking rapid international growth",
     funder: "Business Finland",
     url: "https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding",
+    keyRules: ["small company: fewer than 50 staff and turnover or balance sheet up to EUR 10 million", "at least EUR 50,000 of equity financing on the balance sheet", "companies five or more years old need a significant innovation-based change of direction"],
     deadline: null,
     amountEur: 100_000,
     summary:
@@ -146,6 +153,7 @@ export const KNOWN_CALLS: KnownCall[] = [
     title: "Innovation Fund SME call (IF26)",
     funder: "European Commission (Innovation Fund)",
     url: "https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-sme-call_en",
+    keyRules: ["capital expenditure of the project between EUR 2.5 million and EUR 20 million", "all consortium members must be SMEs"],
     deadline: null,
     amountEur: null,
     summary:
