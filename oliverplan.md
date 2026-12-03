@@ -260,6 +260,29 @@ Details in `research/nordic-national-winners.md`.
 - **Polar Night Energy, confirmed on Business Finland's own case page:** Business Finland "has been backing the company since its early days", starting with **Tempo funding** ("designed to help startups under five years old prepare for international growth"); its current heat-to-power development "is supported by Business Finland" [checked: https://businessfinland.fi/en/services/Advice-and-market-information/data-bank/cases/2025/energy-stored-in-sand-polar-night-energy-builds-the-future]. The "€4.2M, half from Business Finland" figure is still only from the company's site and electricityinfo.org [unverified].
 - **Another funding ladder for the card:** Polar Night went **Tempo (early-stage Business Finland grant) → Business Finland R&D funding → industrial-scale projects**. Today's equivalent of Tempo looks like the **Sprint Grant** ("for small companies seeking rapid international growth", continuous since 1 September 2026) [our inference; checked that the Sprint call exists]. Card line for the sample company: *"Winners like you started with a small Business Finland grant: look at Sprint first."*
 
+### Round 13 (about 11:45): two more calls for the seed catalogue, and four kinds of verdict
+
+**Business Finland Sprint Grant** (continuous since 1 September 2026) [checked: https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding]
+- "Companies can apply for funding for a project with an estimated cost of **100,000–133,334 euros**. The Funding Agency's funding covers **75%**… a company can apply for funding of **75,000–100,000 euros**." De minimis grant, not repaid.
+- Rules to quote: "small company… fewer than 50 people and… annual turnover or balance sheet total not exceeding 10 million euros"; "must have at least **50,000 euros of equity financing** on its balance sheet"; "At least one person from the team must work full-time"; "Seventy percent of the funding is paid in advance if the beneficiary is less than five years old". Meet a Business Finland expert before applying.
+- Sample company (8 people, €1.2M seed, founded 2025) **passes every rule** → verdict **"Apply"**. This is also the "winners like you started here" step (Polar Night began with Tempo, Sprint's predecessor).
+
+**EU Innovation Fund SME call (IF26), published today, 3 December 2026** [checked: https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-sme-call_en and https://transition-pathways.europa.eu/adv-man/news/smes-can-start-preparing-first-innovation-fund-call-reserved-them]
+- "First Innovation Fund call reserved for" SMEs; **planned budget €200 million**; projects with "**capital expenditures between €2.5 million and €20 million**"; SMEs only (consortium members all SMEs); EU-27, Iceland, Norway.
+- Two rounds: deadlines **end of March 2027** and **end of September 2027**; online Info Day 10 December 2026; 25-minute orientation dialogues 7 December 2026 – 11 February 2027.
+- Design: "fewer documents", "a semi-automated tool to calculate greenhouse gas avoidance", "support for projects that may carry more risk".
+- The Innovation Fund overall "has so far committed more than **EUR 18 billion to around 380 projects**".
+- Sample company is AI software, no plant, so the €2.5M capex floor **fails** → verdict **"Don't apply: this call funds capital projects (≥ €2.5M capex)"**. Good demo moment: the tool saves a consultant from chasing today's headline call.
+
+**The free list for the sample company now shows four different verdicts** (each from a real call with quoted rules):
+
+| Call | Verdict | Why |
+|---|---|---|
+| Business Finland Sprint Grant | **Apply** | Passes every rule; €75–100k; "winners like you started here" |
+| EIC Accelerator Challenge: Smart Cities | **Apply, after one fix** | Mission-city letter of intent unclear; effective deadline 17 March 2027 |
+| CETPartnership Heating & cooling | **Not open yet: find partners** | Opens around June 2027; consortium required; winners joined research-institute-led consortia |
+| EU Innovation Fund SME call | **Don't apply** | Capex floor €2.5M; published today |
+
 **What this means for the demo:** the second call should be **CETP (Heating and cooling module)**. It has a full funnel with real numbers, a module that fits our sample company, a Finnish funding route through Business Finland, and a Finnish lookalike winner (Polar Night Energy). It also has a rule our sample company **fails or can't confirm**: CETP needs a **transnational consortium**, which makes a good "don't apply yet: find partners first" verdict. The 2026 call closed on 8 October 2026 (see round 4), so the verdict becomes "opens again around June 2027: find partners now".
 
 ## Demo
