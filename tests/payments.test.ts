@@ -265,6 +265,23 @@ test("a refund after spending takes back only what is left; unknown checkout →
   expect(await balance("demo")).toBe(0);
 });
 
+test("refunding exactly the unused credits takes back exactly those (no floating-point loss): 29 of 50 at €3", async () => {
+  await webhookPOST(signed(completed("evt_1", "ch_1", "p50")));
+  expect(await balance("demo")).toBe(50);
+  for (let i = 0; i < 21; i++) await debit("demo", `spend_${i}`, "r");
+  // €87 of €150 back = 29 credits; 8700 / 15000 * 50 is 28.999… in floating point
+  await webhookPOST(signed(refunded("evt_r1", "ref_1", "ch_1", 8700, 15000)));
+  expect(await balance("demo")).toBe(0);
+});
+
+test("a refund larger than the payment takes back at most the pack", async () => {
+  await webhookPOST(signed(completed("evt_1", "ch_1", "p50")));
+  await webhookPOST(signed(refunded("evt_r1", "ref_1", "ch_1", 24500, 15000)));
+  expect(await balance("demo")).toBe(0);
+  await webhookPOST(signed(completed("evt_2", "ch_2", "p10")));
+  expect(await balance("demo")).toBe(10); // the next pack is untouched
+});
+
 test("usage labels: the pack bought and the call's title, raw reference kept", async () => {
   await webhookPOST(signed(completed("evt_1", "ch_1")));
   await unlock("cetp");

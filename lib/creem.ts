@@ -103,8 +103,10 @@ export async function takeBackForRefund(obj: RefundInfo, kind: "refund" | "dispu
   if (!g) return { taken: 0 }; // not a pack we credited
   const paid = obj.transaction?.amount_paid ?? obj.order?.amount_paid ?? 0;
   const back = kind === "refund" ? obj.refund_amount : obj.amount;
-  const share = paid > 0 && typeof back === "number" ? Math.min(1, back / paid) : 1;
-  const take = Math.min(Math.floor(g.credits * share), await balance(g.user_id));
+  // The refunded share of the pack's credits, in whole numbers (multiply before dividing: 8700 / 15000 * 50 is 28.999…
+  // in floating point), never more than the pack, and never more than the balance left.
+  const owed = paid > 0 && typeof back === "number" ? Math.min(g.credits, Math.floor((g.credits * back) / paid)) : g.credits;
+  const take = Math.min(owed, await balance(g.user_id));
   if (take > 0) {
     try {
       await takeBack(g.user_id, take, `takeback:${obj.id}`, `${kind}:${checkoutId}`);
