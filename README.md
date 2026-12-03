@@ -12,6 +12,8 @@ A grant consultant pastes a startup's website and gets a free list of funding ca
 - **Effort:** the estimated hours with the working shown, the effective deadline and the expected € per hour of writing.
 - **What changed** since the call's previous edition.
 
+**Does it hold up?** Before each of 9 past EIC and DUT rounds, the odds the card would have shown were on average 2.3 percentage points from the actual result. Checked as of April 2026 with Keenable Time Machine, the card never stopped a later EIC winner, and it stopped most companies that couldn't qualify. See [`research/backtest-odds.md`](research/backtest-odds.md) and [`research/backtest-eic-2026.md`](research/backtest-eic-2026.md).
+
 If a verdict can't be verified against the funder's pages, the credit is refunded automatically. An AI agent can find calls, buy credits and open verdicts through the same API.
 
 Built at the Arctic Express Ground Hack on 3 December 2026 by Alex ([@AleksandrPolitov](https://github.com/AleksandrPolitov)), Koko ([@kokorosf](https://github.com/kokorosf)) and Oliver ([@oliraff](https://github.com/oliraff)).
@@ -28,7 +30,7 @@ Built at the Arctic Express Ground Hack on 3 December 2026 by Alex ([@AleksandrP
 | Buy credits | Packs of 1, 10 or 50 checks (€5, €40, €150, VAT included) through a CREEM hosted checkout. The signed `checkout.completed` webhook adds the credits once; the return page is a fallback that never adds them twice | CREEM checkouts and webhooks |
 | Usage page | Balance and history, read live from CREEM's credit ledger | CREEM Customer Credits |
 | Watch this call | A daily monitor on the call page, plus a search monitor for the call's next edition | Keenable Monitors |
-| Agent access | An MCP server at `/api/mcp` with the tools `find_calls`, `get_verdict` (1 credit), `buy_credits` and `get_balance` | CREEM, Keenable |
+| Agent access | An MCP server at `/api/mcp` with the tools `find_calls`, `get_verdict` (1 credit), `buy_credits`, `watch_call` and `get_balance` | CREEM, Keenable |
 | Hosting | A Verda CPU instance with Caddy (HTTPS) and pm2. See [`deploy/README.md`](deploy/README.md) | Verda |
 
 Paid fields never leave the server before a credit is taken. Every claim in a verdict carries a source URL, or it's marked unclear.
@@ -54,7 +56,7 @@ npm test                        # vitest: credit ledger, paywall, webhook, refun
 - [CREEM](https://creem.io): checkouts, webhooks and the Customer Credits API, in test mode.
 - [Verda](https://verda.com): CPU instance hosting.
 
-**Model:** [Claude](https://www.anthropic.com/claude) by Anthropic, through the Anthropic API (`@anthropic-ai/sdk`) or the Claude Code CLI. The hosted demo uses `claude-opus-5-5`.
+**Model:** [Claude](https://www.anthropic.com/claude) by Anthropic, through the Anthropic API (`@anthropic-ai/sdk`) or the Claude Code CLI. The default model is `claude-sonnet-5-5` (`ANTHROPIC_MODEL`); the cached verdicts the hosted demo serves were made with it through the Claude Code CLI.
 
 **Open-source libraries:** [Next.js](https://nextjs.org), [React](https://react.dev), [Tailwind CSS](https://tailwindcss.com), [shadcn/ui](https://ui.shadcn.com), [Base UI](https://base-ui.com), [Lucide](https://lucide.dev), [class-variance-authority](https://github.com/joe-bell/cva), [tw-animate-css](https://github.com/Wombosvideo/tw-animate-css), [cn](https://github.com/shadcn-ui/cn), [better-sqlite3](https://github.com/WiseLibs/better-sqlite3), [Zod](https://zod.dev), [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk), [tsx](https://tsx.is), [Vitest](https://vitest.dev), [TypeScript](https://www.typescriptlang.org) and [ESLint](https://eslint.org).
 
