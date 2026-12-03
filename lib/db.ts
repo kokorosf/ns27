@@ -21,6 +21,8 @@ CREATE TABLE IF NOT EXISTS refunds(debit_txn_id TEXT PRIMARY KEY, user_id TEXT, 
 -- Offline demo ledger (CREEM_OFFLINE=1, lib/credits/offline.ts): CREEM's credits endpoints answered locally.
 CREATE TABLE IF NOT EXISTS offline_txns(id TEXT PRIMARY KEY, account TEXT, side TEXT, amount INTEGER, idem_key TEXT, body TEXT, reversal_of TEXT, created_at TEXT);
 CREATE TABLE IF NOT EXISTS takebacks(refund_id TEXT PRIMARY KEY, checkout_id TEXT, user_id TEXT, credits INTEGER, created_at TEXT);
+CREATE TABLE IF NOT EXISTS agent_grants(grant_id TEXT PRIMARY KEY, user_id TEXT, key_hash TEXT UNIQUE, key_hint TEXT, test INTEGER, revoked_at TEXT, created_at TEXT);
+CREATE TABLE IF NOT EXISTS grant_answers(operation_id TEXT PRIMARY KEY, grant_id TEXT, action TEXT, answer TEXT, created_at TEXT);
 `;
 
 let db: Database.Database | null = null;

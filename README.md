@@ -30,7 +30,7 @@ Built at the Arctic Express Ground Hack on 3 December 2026 by Alex ([@AleksandrP
 | Buy credits | Packs of 1, 10 or 50 checks (€5, €40, €150, VAT included) through a CREEM hosted checkout. The signed `checkout.completed` webhook adds the credits once; the return page is a fallback that never adds them twice. With no credits, "Buy and unlock" brings the buyer back to the call and opens the verdict. A pack refunded or charged back at CREEM (`refund.created`, `dispute.created`) has its unspent credits taken back. "Invoices and receipts" on the usage page opens the buyer's CREEM customer portal, only from the browser that paid. | CREEM checkouts, webhooks, refunds and customer portal |
 | Usage page | Balance and history, read live from CREEM's credit ledger | CREEM Customer Credits |
 | Watch this call | A daily monitor on the call page, plus a search monitor for the call's next edition | Keenable Monitors |
-| Agent access | An MCP server at `/api/mcp` with the tools `find_calls`, `get_verdict` (1 credit), `buy_credits`, `watch_call` and `get_balance` | CREEM, Keenable |
+| Agent access | An MCP server at `/api/mcp` with the tools `find_calls`, `get_verdict` (1 credit), `buy_credits`, `watch_call` and `get_balance`. Agents that buy the pack in the Creem Marketplace get their own key and wallet ([deploy/marketplace.md](deploy/marketplace.md)) | CREEM (Customer Credits, Agentic Marketplace), Keenable |
 | Hosting | A Verda CPU instance with Caddy (HTTPS) and pm2. See [`deploy/README.md`](deploy/README.md) | Verda |
 
 Paid fields never leave the server before a credit is taken. Every claim in a verdict carries a source URL, or it's marked unclear.

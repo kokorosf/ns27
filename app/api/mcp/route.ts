@@ -5,9 +5,10 @@ import { createCheckout } from "@/lib/creem";
 import { balance } from "@/lib/credits/ledger";
 import { unlockVerdict } from "@/lib/credits/unlock";
 import { scanCompany } from "@/lib/data";
-import { DEMO_USER_ID, PACKS, type Verdict } from "@/lib/types";
+import { PACKS, type Verdict } from "@/lib/types";
 import { watchCall } from "@/lib/watch";
 import { agentId } from "@/lib/workspace";
+import { mcpCaller } from "@/lib/agents";
 import { verdictSummary } from "@/lib/data/score";
 
 // Agent access (track B6): an MCP server any AI assistant can connect to.
@@ -16,26 +17,23 @@ import { verdictSummary } from "@/lib/data/score";
 //   buy_credits  free     a CREEM checkout link the agent hands to its human owner
 //   get_balance  free     remaining credits
 // get_verdict calls unlockVerdict (lib/credits/unlock.ts), the same function as the web route, so the money rules
-// (free re-open, 402, refund when unverified or on error) can't drift. The agent spends the demo user's credits.
+// (free re-open, 402, refund when unverified or on error) can't drift. The agent spends the demo user's credits, or, with
+// a key bought in the Creem Marketplace (x-api-key: gv_…, lib/agents.ts), its own wallet.
 //
 // Connect: claude mcp add --transport http grant-verdict http://localhost:3000/api/mcp --header "x-api-key: $AGENT_API_KEY"
 // AGENT_API_KEY in .env.local protects the endpoint; without it the endpoint is open (local development only).
 
 export const maxDuration = 150;
 
-function authorized(req: Request): boolean {
-  const key = process.env.AGENT_API_KEY;
-  if (!key) return true;
-  const given = req.headers.get("x-api-key") ?? req.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  return given === key;
-}
+/** Who the tools act for: the demo workspace's AI agent member, or a marketplace agent with its own wallet. */
+type Caller = { userId: string; marketplace: boolean };
 
 const text = (t: string, structured?: Record<string, unknown>) => ({
   content: [{ type: "text" as const, text: t }],
   ...(structured ? { structuredContent: structured } : {}),
 });
 
-function buildServer(): McpServer {
+function buildServer(c: Caller): McpServer {
   const server = new McpServer({ name: "grant-verdict", version: "0.1.0" });
 
   server.registerTool(
@@ -84,15 +82,16 @@ function buildServer(): McpServer {
     async ({ call_id, website }) => {
       const companyUrl = normaliseUrl(website);
       if (!companyUrl) return { ...text("That doesn't look like a web address."), isError: true };
-      const { body: data } = await unlockVerdict(DEMO_USER_ID, call_id, companyUrl, agentId(DEMO_USER_ID));
+      const { body: data } = await unlockVerdict(c.userId, call_id, companyUrl, c.marketplace ? undefined : agentId(c.userId));
 
       if (data.status === "unlocked") {
         return text(formatVerdict(data.verdict, data.balance), { verdict: data.verdict, balance: data.balance });
       }
       if (data.status === "insufficient_credits") {
-        const co = await createCheckout("p10", DEMO_USER_ID).catch(() => ({ checkoutUrl: undefined }));
+        const co = await createCheckout("p10", c.userId).catch(() => ({ checkoutUrl: undefined }));
         return text(
-          `Payment required: no credits left (balance ${data.balance}). Ask your workspace manager to buy credits` +
+          `Payment required: no credits left (balance ${data.balance}). ` +
+            (c.marketplace ? "Buy another pack in the Creem Marketplace (it tops up this key), or ask your owner to pay" : "Ask your workspace manager to buy credits") +
             (co.checkoutUrl ? ` here: ${co.checkoutUrl} (10 credits for €${PACKS.p10.priceEur}, paid through CREEM)` : " with buy_credits") +
             `, then call get_verdict again.`,
           { status: "payment_required", balance: data.balance, checkoutUrl: co.checkoutUrl ?? null },
@@ -125,12 +124,12 @@ function buildServer(): McpServer {
     async ({ pack }) => {
       let data: { checkoutUrl: string };
       try {
-        data = await createCheckout(pack, DEMO_USER_ID);
+        data = await createCheckout(pack, c.userId);
       } catch (err) {
         return { ...text(`Checkout failed: ${err instanceof Error ? err.message : "CREEM unavailable"}`), isError: true };
       }
       const p = PACKS[pack];
-      return text(`Only the workspace manager can pay. Send them this link: ${data.checkoutUrl}\n${p.credits} credit${p.credits > 1 ? "s" : ""} for €${p.priceEur}.`, {
+      return text(`${c.marketplace ? "Your owner pays this link; the credits go on your key" : "Only the workspace manager can pay. Send them this link"}: ${data.checkoutUrl}\n${p.credits} credit${p.credits > 1 ? "s" : ""} for €${p.priceEur}.`, {
         checkoutUrl: data.checkoutUrl,
         pack,
       });
@@ -164,7 +163,7 @@ function buildServer(): McpServer {
     { title: "Credit balance", description: "Free. Returns how many verdict credits are left." },
     async () => {
       try {
-        const b = await balance(DEMO_USER_ID);
+        const b = await balance(c.userId);
         return text(`Balance: ${b} credit${b === 1 ? "" : "s"}.`, { balance: b });
       } catch (err) {
         return { ...text(`Couldn't read the balance: ${err instanceof Error ? err.message : "CREEM unavailable"}`), isError: true };
@@ -230,9 +229,10 @@ function formatVerdict(v: Verdict, credits: number): string {
 }
 
 async function handle(req: Request): Promise<Response> {
-  if (!authorized(req)) return Response.json({ error: "Missing or wrong x-api-key" }, { status: 401 });
+  const c = mcpCaller(req);
+  if (!c) return Response.json({ error: "Missing, wrong or revoked x-api-key" }, { status: 401 });
   // Stateless: a fresh server and transport per request.
-  const server = buildServer();
+  const server = buildServer(c);
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   await server.connect(transport);
   return transport.handleRequest(req);

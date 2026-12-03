@@ -651,7 +651,7 @@ grantForCheckout(checkoutId: string, userId: string, pack: Pack): { applied: boo
 ### Task B6 (stretch, after 14:30): agent access
 
 - [ ] Only if everything above works: `POST /api/v1/verdict` with header `x-api-key: <demo agent key>`, which debits the same CREEM credit account. If CREEM switched on the Agentic Marketplace, list the credit pack there (category `credits`) so agents can buy credits themselves. Otherwise keep it as a pitch line.
-- **Done differently (Alex, Track A):** agents use the MCP server at `/api/mcp` (`find_calls`, `get_verdict`, `buy_credits`, `get_balance`), which debits the same CREEM credit account through `lib/credits/unlock.ts`. The Agentic Marketplace is invitation-only: a pitch line, not built.
+- **Done differently (Alex, Track A):** agents use the MCP server at `/api/mcp` (`find_calls`, `get_verdict`, `buy_credits`, `get_balance`), which debits the same CREEM credit account through `lib/credits/unlock.ts`. The Agentic Marketplace is invitation-only. **Built anyway (Oliver, 3 Dec 15:30):** the `marketplace.grant.requested` handler (`lib/agents.ts`): an agent that buys the pack gets its own key and wallet on the MCP server; refunds revoke it. It passes CREEM's review test (`scripts/marketplace-review.ts`). It goes live when CREEM switches the Marketplace on for our store: steps and the listing card in `deploy/marketplace.md`.
 
 ---
 
