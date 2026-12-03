@@ -29,15 +29,25 @@ function appUrl(): string {
   return (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
 }
 
-/** Creates a hosted CREEM checkout for a credit pack. The browser goes to checkoutUrl. */
-export async function createCheckout(pack: Pack, userId: string): Promise<{ checkoutUrl: string; checkoutId: string }> {
+/**
+ * Where to send the buyer after paying, if not the generic return page: only a call page of this app
+ * (`/calls/<id>?…`, as callHref builds it), so a checkout can't be turned into an open redirect.
+ */
+export function safeNext(next: unknown): string | null {
+  if (typeof next !== "string" || next.length > 400) return null;
+  return /^\/calls\/[A-Za-z0-9%._~!*'()-]+(\?[A-Za-z0-9%._~!*'()=&+-]*)?$/.test(next) ? next : null;
+}
+
+/** Creates a hosted CREEM checkout for a credit pack. The browser goes to checkoutUrl. `next`: see safeNext. */
+export async function createCheckout(pack: Pack, userId: string, next?: string | null): Promise<{ checkoutUrl: string; checkoutId: string }> {
+  const back = safeNext(next);
   const c = await creemFetch<{ id: string; checkout_url: string }>("/v1/checkouts", {
     method: "POST",
     body: {
       product_id: productId(pack),
       request_id: `${userId}:${pack}:${Date.now()}`,
       success_url: `${appUrl()}/api/checkout/confirm`,
-      metadata: { userId, pack },
+      metadata: back ? { userId, pack, next: back } : { userId, pack },
     },
   });
   return { checkoutUrl: c.checkout_url, checkoutId: c.id };
@@ -46,7 +56,7 @@ export async function createCheckout(pack: Pack, userId: string): Promise<{ chec
 export interface CheckoutInfo {
   id: string;
   status: string;
-  metadata?: { userId?: string; pack?: string } | null;
+  metadata?: { userId?: string; pack?: string; next?: string } | null;
   product?: { id?: string } | string | null;
   order?: { product?: string } | null;
 }

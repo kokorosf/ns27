@@ -7,7 +7,7 @@ import { Progress } from "@/components/progress";
 import { WatchCall } from "@/components/watch-call";
 import { Src } from "@/components/verdict/parts";
 import { VerdictCard } from "@/components/verdict/verdict-card";
-import type { Verdict, VerdictCheckResponse, VerdictResponse } from "@/lib/types";
+import { PACKS, type Pack, type Verdict, type VerdictCheckResponse, type VerdictResponse } from "@/lib/types";
 import { announceBalance, callHref, saveLastCall, useStoredCall, useStoredScan } from "@/lib/ui/session";
 
 const VERDICT_STEPS = [
@@ -38,7 +38,75 @@ type State =
   | { kind: "limit"; member: string; used: number; limit: number }
   | { kind: "error"; reason: string };
 
-export function CallView({ callId, companyUrl }: { callId: string; companyUrl: string }) {
+/** POST the unlock (one credit, unless already paid) and map the answer to the card's state. */
+async function requestUnlock(callId: string, companyUrl: string): Promise<State> {
+  try {
+    const res = await fetch(`/api/calls/${encodeURIComponent(callId)}/verdict`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ companyUrl }),
+    });
+    const data = (await res.json()) as VerdictResponse;
+    if (typeof data.balance === "number") announceBalance(data.balance);
+    if (data.status === "unlocked") return { kind: "unlocked", verdict: data.verdict };
+    if (data.status === "insufficient_credits") return { kind: "no_credits" };
+    if (data.status === "refunded") return { kind: "refunded", reason: data.reason };
+    if (data.status === "limit_reached") return { kind: "limit", member: data.member, used: data.used, limit: data.limit };
+    return { kind: "error", reason: data.reason };
+  } catch {
+    return { kind: "error", reason: "We couldn't reach the server." };
+  }
+}
+
+/** "Buy and unlock": a CREEM checkout that comes back to this call page, which then unlocks it (see autoUnlock). */
+function BuyAndUnlock({ callId, companyUrl }: { callId: string; companyUrl: string }) {
+  const [buying, setBuying] = useState<Pack | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  async function buy(pack: Pack) {
+    setBuying(pack);
+    setErr(null);
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pack, next: `${callHref(callId, companyUrl)}&unlock=1` }),
+      });
+      const d = (await res.json()) as { checkoutUrl?: string; error?: string };
+      if (!res.ok || !d.checkoutUrl) throw new Error(d.error ?? "Could not start the checkout");
+      window.location.assign(d.checkoutUrl); // CREEM's hosted checkout; it comes back here and unlocks
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Could not start the checkout");
+      setBuying(null);
+    }
+  }
+  return (
+    <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+      <p>You have no credits left. Buy a pack: you come straight back here and this verdict opens.</p>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <button
+          onClick={() => buy("p10")}
+          disabled={buying !== null}
+          className="rounded-lg bg-zinc-900 px-3 py-1.5 font-medium text-white disabled:cursor-wait disabled:opacity-50"
+        >
+          {buying === "p10" ? "Opening checkout…" : `Buy ${PACKS.p10.credits} credits (€${PACKS.p10.priceEur}) and unlock`}
+        </button>
+        <button
+          onClick={() => buy("p1")}
+          disabled={buying !== null}
+          className="rounded-lg border border-amber-300 bg-white px-3 py-1.5 font-medium disabled:cursor-wait disabled:opacity-50"
+        >
+          {buying === "p1" ? "Opening checkout…" : `Buy 1 (€${PACKS.p1.priceEur}) and unlock`}
+        </button>
+        <Link href="/credits" className="underline">
+          All packs
+        </Link>
+      </div>
+      {err && <p className="mt-2 text-red-800">{err}</p>}
+    </div>
+  );
+}
+
+export function CallView({ callId, companyUrl, autoUnlock = false }: { callId: string; companyUrl: string; autoUnlock?: boolean }) {
   const call = useStoredCall(callId);
   const scan = useStoredScan();
   const companyName = scan && scan.company.url === companyUrl ? scan.company.name : null;
@@ -51,42 +119,40 @@ export function CallView({ callId, companyUrl }: { callId: string; companyUrl: s
   }, [callId, companyUrl]);
 
   // Already paid for this call + company? Open it straight away. The server checks; this never takes a credit.
+  // Back from "buy and unlock" (?unlock=1, only after a completed payment): unlock it once. A repeat is free on the
+  // server (already paid → stored verdict), and the flag is dropped from the address so a refresh doesn't ask again.
   useEffect(() => {
     if (!companyUrl) return;
     let cancelled = false;
     fetch(`/api/calls/${encodeURIComponent(callId)}/verdict?companyUrl=${encodeURIComponent(companyUrl)}`, { cache: "no-store" })
       .then((r) => r.json() as Promise<VerdictCheckResponse>)
-      .then((d) => {
-        if (!cancelled && d.status === "unlocked") setState((s) => (s.kind === "locked" ? { kind: "unlocked", verdict: d.verdict } : s));
+      .then(async (d) => {
+        if (cancelled) return;
+        if (d.status === "unlocked") {
+          setState((s) => (s.kind === "locked" ? { kind: "unlocked", verdict: d.verdict } : s));
+          return;
+        }
+        if (!autoUnlock || inFlight.current) return;
+        window.history.replaceState(null, "", callHref(callId, companyUrl));
+        inFlight.current = true;
+        setState({ kind: "loading" });
+        const next = await requestUnlock(callId, companyUrl);
+        inFlight.current = false;
+        if (!cancelled) setState(next);
       })
       .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [callId, companyUrl]);
+  }, [callId, companyUrl, autoUnlock]);
 
   async function unlock() {
     if (inFlight.current || !companyUrl) return; // one request at a time: a double click must not cost two credits
     inFlight.current = true;
     setState({ kind: "loading" });
-    try {
-      const res = await fetch(`/api/calls/${encodeURIComponent(callId)}/verdict`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ companyUrl }),
-      });
-      const data = (await res.json()) as VerdictResponse;
-      if (typeof data.balance === "number") announceBalance(data.balance);
-      if (data.status === "unlocked") setState({ kind: "unlocked", verdict: data.verdict });
-      else if (data.status === "insufficient_credits") setState({ kind: "no_credits" });
-      else if (data.status === "refunded") setState({ kind: "refunded", reason: data.reason });
-      else if (data.status === "limit_reached") setState({ kind: "limit", member: data.member, used: data.used, limit: data.limit });
-      else setState({ kind: "error", reason: data.reason });
-    } catch {
-      setState({ kind: "error", reason: "We couldn't reach the server." });
-    } finally {
-      inFlight.current = false;
-    }
+    const next = await requestUnlock(callId, companyUrl);
+    inFlight.current = false;
+    setState(next);
   }
 
   const busy = state.kind === "loading";
@@ -146,15 +212,7 @@ export function CallView({ callId, companyUrl }: { callId: string; companyUrl: s
 
           <div className="mt-4 space-y-3">
             <Progress steps={VERDICT_STEPS} active={busy} />
-            {state.kind === "no_credits" && (
-              <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-                You have no credits left.{" "}
-                <Link href="/credits" className="font-semibold underline">
-                  Buy credits
-                </Link>
-                , then come back to unlock this verdict.
-              </p>
-            )}
+            {state.kind === "no_credits" && <BuyAndUnlock callId={callId} companyUrl={companyUrl} />}
             {state.kind === "refunded" && (
               <p className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm text-sky-900">
                 We couldn&apos;t verify this verdict, so your credit was refunded. {state.reason}

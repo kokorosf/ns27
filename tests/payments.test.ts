@@ -5,6 +5,7 @@ import { mockVerdict } from "@/lib/data/mock";
 import { balance, debit, ensureAccount, grant, InsufficientCredits, refund } from "@/lib/credits/ledger";
 import { PAID_KEYS, type Verdict } from "@/lib/types";
 import { fakeCreem } from "./fake-creem";
+import { safeNext } from "@/lib/creem";
 
 // Money paths for Track B: ledger, paywalled verdict, checkout, webhook, return page.
 
@@ -31,6 +32,7 @@ beforeEach(() => {
   vi.stubEnv("CREEM_PRODUCT_P1", "prod_p1");
   vi.stubEnv("CREEM_PRODUCT_P10", "prod_p10");
   vi.stubEnv("CREEM_PRODUCT_P50", "prod_p50");
+  vi.stubEnv("CHECKOUT_RETRY_MS", "1");
   h.impl = (callId, companyUrl) => mockVerdict(callId, companyUrl);
 });
 afterEach(() => {
@@ -208,6 +210,28 @@ test("return page: completed → grant and ok=1; pending → ok=0; confirm after
   expect(await balance("demo")).toBe(10);
   res = await confirm();
   expect(res.headers.get("location")).toContain("ok=1");
+  expect(await balance("demo")).toBe(10);
+});
+
+test("buy and unlock: only a call page is kept as the way back; a paid checkout returns there, a pending one doesn't", async () => {
+  vi.stubEnv("APP_URL", "https://demo.example.com");
+  const next = "/calls/eic-challenge-smart-cities?company=https%3A%2F%2Fkokorosf.github.io%2Fkaukovahti%2F&unlock=1";
+  expect(safeNext(next)).toBe(next);
+  for (const bad of ["https://evil.example/calls/x", "//evil.example", "/calls/../admin", "/credits", "/calls/x?a=b/c", "/calls/x#y", 42]) {
+    expect(safeNext(bad)).toBeNull();
+  }
+  const start = (body: unknown) => checkoutPOST(new Request("http://localhost/api/checkout", { method: "POST", body: JSON.stringify(body) }));
+  await start({ pack: "p10", next: "https://evil.example/" });
+  expect(creem.calls.at(-1)!.body).toMatchObject({ metadata: { userId: "demo", pack: "p10" } });
+  expect((creem.calls.at(-1)!.body as { metadata: object }).metadata).not.toHaveProperty("next");
+
+  const { checkoutId } = await (await start({ pack: "p10", next })).json();
+  expect(creem.calls.at(-1)!.body).toMatchObject({ metadata: { next } });
+  const confirm = () => confirmGET(new NextRequest(`http://localhost:3000/api/checkout/confirm?checkout_id=${checkoutId}`));
+  expect((await confirm()).headers.get("location")).toBe("https://demo.example.com/checkout/return?ok=0"); // pending: no way back yet
+  expect(await balance("demo")).toBe(0);
+  creem.complete(checkoutId);
+  expect((await confirm()).headers.get("location")).toBe(`https://demo.example.com${next}`);
   expect(await balance("demo")).toBe(10);
 });
 

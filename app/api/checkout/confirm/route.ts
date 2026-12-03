@@ -1,8 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getCheckout, grantForCheckout, purchaseOf } from "@/lib/creem";
+import { getCheckout, grantForCheckout, purchaseOf, safeNext, type CheckoutInfo } from "@/lib/creem";
 
 // CREEM redirects here after payment (success_url) with ?checkout_id=… (Track B, B4).
 // Works without the webhook: look the checkout up at CREEM and grant its credits once.
+// "Buy and unlock": a paid checkout that carries metadata.next goes back to that call page, which unlocks it.
+
+const PENDING_RETRIES = 3; // CREEM can redirect a moment before the checkout reads "completed"
+const retryMs = () => Number(process.env.CHECKOUT_RETRY_MS ?? 700);
+
 export async function GET(req: NextRequest) {
   // Behind a reverse proxy (Caddy on Verda) req.nextUrl.origin is http://localhost:3000, so use the public APP_URL.
   const origin = process.env.APP_URL?.replace(/\/$/, "") || req.nextUrl.origin;
@@ -10,11 +15,16 @@ export async function GET(req: NextRequest) {
   const checkoutId = req.nextUrl.searchParams.get("checkout_id");
   if (!checkoutId) return back(false);
   try {
-    const c = await getCheckout(checkoutId);
+    let c: CheckoutInfo = await getCheckout(checkoutId);
+    for (let i = 0; i < PENDING_RETRIES && c.status !== "completed"; i++) {
+      await new Promise((r) => setTimeout(r, retryMs()));
+      c = await getCheckout(checkoutId);
+    }
     const p = purchaseOf(c);
     if (c.status !== "completed" || !p) return back(false);
     await grantForCheckout(c.id || checkoutId, p.userId, p.pack);
-    return back(true);
+    const next = safeNext(c.metadata?.next);
+    return next ? NextResponse.redirect(new URL(next, origin)) : back(true);
   } catch {
     return back(false);
   }
