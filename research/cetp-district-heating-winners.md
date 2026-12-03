@@ -6,7 +6,18 @@ Pulled on 3 December 2026, about 11:30, with Keenable (keyless `/v1/search` and 
 
 - **Joint Call 2025 funnel:** 378 pre-proposals → 121 invited to full proposal → 109 eligible → **50 funded**. "Heating and cooling technologies" is among the three modules with most funded projects. Source: https://cetpartnership.eu/news/cetpartnership-selects-projects-for-funding-under-joint-call-2025
 - **Business Finland in the Heating and cooling module (CM2025-06): €5,000,000.** Source: https://cetpartnership.eu/sites/default/files/documentation/CETP%20Joint%20Call%202025%20requirements%20and%20funding%20overview_DISCCO_251212.pdf
-- **Recurring:** yearly joint calls 2022–2026; the 2026 call (fifth) ran 8 June – 8 October 2026 (Business Finland page). Next expected around June 2027 (our inference from the pattern).
+- **Recurring: a call every year since 2022** (pre-proposal stage; checked against official call texts on 3 December):
+
+  | Joint Call | Pre-proposals open | Pre-proposal deadline | Source |
+  |---|---|---|---|
+  | 2022 | 14 Sep 2022 | 23 Nov 2022 | https://cetpartnership.eu/calls/joint-call-2022 |
+  | 2023 | 20 Sep 2023 | 22 Nov 2023 | https://cetpartnership.eu/calls/joint-call-2023 |
+  | 2024 | 19 Sep 2024 | 21 Nov 2024 | https://cetpartnership.eu/index.php/calls/joint-call-2024 |
+  | 2025 | 11 Jun 2025 | 9 Oct 2025 | call text v20250526; https://cetp-submission.mur.gov.it/cetp-call-2025 |
+  | 2026 | 8 Jun 2026 (Business Finland) | 8 Oct 2026 | https://businessfinland.fi/en/services/funding/calls/2026/cetp-funding-call-2026 |
+
+  The schedule **moved from September to June in 2025**. Next call expected **around June 2027** (our inference: two years on the new schedule). Card line: *"Not open. Opened every year since 2022; since 2025 it opens in June and closes in October. Expected next: June 2027 (derived)."*
+  **Source-quality note:** the CETP 2025 page says "Opening… 11 June **2026**", which contradicts the call text, the submission site and TACR (all 11 June 2025). Cross-check dates against at least two sources.
 - **Effort:** two stages. Pre-proposal: "max 10 pages… 11-pt Arial and single spacing" plus fields in the submission platform (pre-proposal template, https://cetpartnership.eu/wp-content/uploads/2026/06/CETP_JC2025_PROJECT-DESCRIPTION_PRE-PROPOSAL_template-v2_clean.pdf). Full proposal adds requirements per evaluation criterion, IPR and data management, gender and risk analysis (Joint Call 2026 Q&A, https://cetpartnership.eu/wp-content/uploads/2026/07/QA-Session-Joint-Call-2026-.pdf). Business Finland's own rules: SME project budget at least €100,000, financing secured for the whole project, maximum 36 months.
 
 ## Funded projects close to our sample company
