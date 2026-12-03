@@ -3,87 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kaukovahti: AI that predicts failures in district-heating networks</title>
+<title>Kaukovahti: predictive maintenance for district heating</title>
 <meta name="description" content="Kaukovahti is an Espoo startup whose software predicts pipe and substation failures in district-heating networks. Fictional sample company made for a hackathon demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#13222b; --muted:#536570; --line:#d9e2e6; --bg:#f6f9fa; --accent:#c2410c; --card:#fff; }
+  :root { --ink:#0b0d10; --paper:#f4f1ea; --line:#cfc8b8; --blue:#1f4fd1; --muted:#5d5a52; }
   * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
-  header, main, footer { max-width:880px; margin:0 auto; padding:0 20px; }
-  header { padding-top:28px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
-  .logo { font-weight:800; font-size:22px; letter-spacing:-.5px; }
-  .logo span { color:var(--accent); }
-  .tag { color:var(--muted); font-size:14px; }
-  .notice { background:#fff7ed; border:1px solid #fed7aa; color:#7c2d12; border-radius:8px; padding:8px 12px; font-size:14px; margin:18px 0 0; }
-  h1 { font-size:clamp(28px,5vw,42px); line-height:1.15; margin:40px 0 12px; letter-spacing:-.5px; }
-  h2 { font-size:22px; margin:44px 0 10px; }
-  .lead { font-size:19px; color:var(--muted); max-width:680px; }
-  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:28px 0 0; padding:0; list-style:none; }
-  .facts li { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
-  .facts b { display:block; font-size:18px; }
-  .facts small { color:var(--muted); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
-  .card h3 { margin:0 0 6px; font-size:17px; }
-  .card p { margin:0; color:var(--muted); font-size:15px; }
-  ul.plain { padding-left:20px; }
-  footer { border-top:1px solid var(--line); margin-top:56px; padding-top:18px; padding-bottom:40px; color:var(--muted); font-size:14px; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 "Inter Tight",system-ui,sans-serif; }
+  .mono { font-family:"JetBrains Mono",ui-monospace,monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 24px; }
+  .bar { border-bottom:1px solid var(--ink); }
+  .bar .wrap { display:flex; justify-content:space-between; align-items:center; height:56px; gap:16px; }
+  .brand { font-weight:800; font-size:20px; letter-spacing:-.02em; }
+  .bar nav { display:flex; gap:22px; }
+  .bar nav span { color:var(--muted); }
+  .notice { background:var(--ink); color:var(--paper); text-align:center; padding:7px 16px; }
+  .hero { display:grid; grid-template-columns:1.25fr 1fr; border-bottom:1px solid var(--ink); }
+  .hero > div { padding:56px 24px 48px 0; }
+  .hero > figure { margin:0; border-left:1px solid var(--ink); display:flex; align-items:center; justify-content:center; padding:24px; }
+  h1 { font-size:clamp(44px,7.4vw,104px); line-height:.92; letter-spacing:-.045em; font-weight:800; margin:18px 0 28px; }
+  .lead { font-size:19px; max-width:520px; color:#2a2925; }
+  .ledger { display:grid; grid-template-columns:repeat(6,1fr); border-bottom:1px solid var(--ink); }
+  .ledger div { padding:18px 16px; border-right:1px solid var(--line); }
+  .ledger div:last-child { border-right:0; }
+  .ledger b { display:block; font-size:28px; letter-spacing:-.03em; margin-top:6px; }
+  section { border-bottom:1px solid var(--ink); }
+  .row { display:grid; grid-template-columns:260px 1fr; }
+  .row > .mono { padding:28px 24px 28px 0; border-right:1px solid var(--line); }
+  .row > .body { padding:28px 0 32px 28px; }
+  h2 { font-size:clamp(28px,3.6vw,44px); letter-spacing:-.035em; line-height:1.02; margin:0 0 14px; font-weight:700; }
+  .cols { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); margin-top:22px; }
+  .cols div { padding:18px 18px 4px 0; border-right:1px solid var(--line); margin-right:18px; }
+  .cols div:last-child { border-right:0; }
+  .cols h3 { font-size:17px; margin:10px 0 6px; }
+  .cols p { margin:0; color:var(--muted); font-size:15px; }
+  ol.steps { list-style:none; padding:0; margin:0; }
+  ol.steps li { display:grid; grid-template-columns:80px 1fr; padding:12px 0; border-top:1px solid var(--line); }
+  ol.steps li:first-child { border-top:0; }
+  ol.steps .mono { color:var(--blue); padding-top:4px; }
+  footer { padding:28px 0 48px; color:var(--muted); font-size:14px; }
+  svg .l { stroke:var(--blue); stroke-width:1.4; fill:none; }
+  svg .n { fill:var(--paper); stroke:var(--blue); stroke-width:1.4; }
+  svg .hot { fill:var(--blue); }
+  svg text { font:500 10px "JetBrains Mono",monospace; fill:var(--blue); letter-spacing:.06em; }
+  @media (max-width:860px) {
+    .hero { grid-template-columns:1fr; } .hero > figure { border-left:0; border-top:1px solid var(--ink); }
+    .ledger { grid-template-columns:repeat(2,1fr); } .ledger div:nth-child(2n) { border-right:0; } .ledger div { border-bottom:1px solid var(--line); }
+    .row { grid-template-columns:1fr; } .row > .mono { border-right:0; padding-bottom:0; } .row > .body { padding-left:0; }
+    .cols { grid-template-columns:1fr 1fr; } .bar nav { display:none; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">Kauko<span>vahti</span></div>
-  <div class="tag">Predictive maintenance for district heating · Espoo, Finland</div>
-</header>
+<div class="notice mono">Sample company · Kaukovahti is fictional and was made up for a hackathon demo</div>
+<header class="bar"><div class="wrap">
+  <div class="brand">KAUKOVAHTI</div>
+  <nav class="mono"><span>Product</span><span>Pilots</span><span>Company</span></nav>
+  <div class="mono">Espoo · FI</div>
+</div></header>
 
-<main>
-  <p class="notice"><strong>Sample company.</strong> Kaukovahti is fictional. It was made up for a hackathon demo, and no real company, people or customers are behind this page.</p>
-
-  <h1>We spot district-heating failures weeks before they happen</h1>
-  <p class="lead">Kaukovahti is software for district-heating utilities. It reads the sensor data a network already collects (supply and return temperatures, pressures, flow and substation meter readings) and predicts which pipe sections and customer substations are likely to fail, so crews can fix them in summer instead of during a January outage.</p>
-
-  <ul class="facts">
-    <li><b>Espoo, Finland</b><small>Headquarters</small></li>
-    <li><b>Founded 2025</b><small>Finnish limited company (Oy)</small></li>
-    <li><b>8 people</b><small>Full-time team</small></li>
-    <li><b>Seed stage</b><small>Funded by founders and angel investors</small></li>
-    <li><b>TRL 6</b><small>Prototype demonstrated in real networks</small></li>
-    <li><b>2 pilots</b><small>With Finnish municipal energy utilities</small></li>
-  </ul>
-
-  <h2>The problem</h2>
-  <p>Much of Europe's district-heating pipe was laid between the 1960s and the 1980s. Leaks and substation faults waste heat and water, and most utilities still find them only after something breaks. Replacing pipe is expensive, so utilities need to know which few kilometres to fix first.</p>
-
-  <h2>What the product does</h2>
-  <div class="grid">
-    <div class="card"><h3>Failure forecasts</h3><p>A machine-learning model ranks pipe sections and substations by their risk of failing in the next 90 days.</p></div>
-    <div class="card"><h3>Leak detection</h3><p>Spots the pressure and temperature patterns of small leaks before they show on the surface.</p></div>
-    <div class="card"><h3>Renewal planning</h3><p>Turns the risk scores into a ranked renewal list with an estimate of the heat loss each fix saves.</p></div>
-    <div class="card"><h3>Works with existing data</h3><p>Connects to the utility's SCADA and meter systems. No new sensors are needed to start.</p></div>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="mono">Predictive maintenance · District heating</div>
+      <h1>Know which pipe breaks next.</h1>
+      <p class="lead">Kaukovahti is software for district-heating utilities. It reads the sensor data a network already collects (supply and return temperatures, pressures, flow and substation meter readings) and predicts which pipe sections and customer substations are likely to fail, so crews fix them in summer instead of during a January outage.</p>
+    </div>
+    <figure aria-label="Line drawing of a district-heating network with one pipe section flagged">
+      <svg viewBox="0 0 360 300" width="100%" style="max-width:420px">
+        <rect class="l" x="20" y="40" width="70" height="90"/><path class="l" d="M35 40v-24h14v24M60 40v-16h14v16"/>
+        <text x="20" y="150">PLANT</text>
+        <path class="l" d="M90 85h80v-40h150M170 85v120h150M170 205h-80v60M245 45v-20M245 205v40M300 45v60h30"/>
+        <path class="l" d="M90 95h70v-40h160M160 95v100h160" opacity=".35"/>
+        <circle class="n" cx="245" cy="25" r="6"/><circle class="n" cx="330" cy="105" r="6"/><circle class="n" cx="320" cy="205" r="6"/><circle class="n" cx="245" cy="245" r="6"/><circle class="n" cx="90" cy="265" r="6"/><circle class="n" cx="320" cy="45" r="6"/>
+        <circle class="hot" cx="208" cy="205" r="7"/><circle cx="208" cy="205" r="15" class="l"/>
+        <text x="180" y="234">SECTION 14 · RISK 0.81</text>
+        <text x="236" y="290">EXAMPLE VIEW</text>
+      </svg>
+    </figure>
   </div>
 
-  <h2>Where we are</h2>
-  <ul class="plain">
-    <li>The software runs at technology readiness level 6: the prototype has been demonstrated in the operating networks of our pilot customers.</li>
-    <li>Two pilots are running with Finnish municipal energy utilities, one in a city network and one in a smaller town network. Both started in 2026.</li>
-    <li>The team of 8 covers data science, energy engineering and software. Everyone works from our Espoo office.</li>
-    <li>We sell to utilities as a yearly software subscription, priced by network length.</li>
-  </ul>
+  <div class="ledger">
+    <div><span class="mono">Headquarters</span><b>Espoo</b></div>
+    <div><span class="mono">Founded</span><b>2025</b></div>
+    <div><span class="mono">Team</span><b>8 people</b></div>
+    <div><span class="mono">Stage</span><b>Seed</b></div>
+    <div><span class="mono">Readiness</span><b>TRL 6</b></div>
+    <div><span class="mono">Pilots</span><b>2 utilities</b></div>
+  </div>
 
-  <h2>What's next</h2>
-  <ul class="plain">
-    <li>Move from pilots to paid deployments with both pilot utilities in 2027.</li>
-    <li>Grow the model from failure forecasting to heat-loss reduction, which cuts the fuel a network burns and its CO₂ emissions.</li>
-    <li>Start selling to district-heating utilities in Sweden and Denmark.</li>
-    <li>Raise a seed extension and look for public R&amp;D and innovation funding for the next development phase.</li>
-  </ul>
+  <section><div class="row">
+    <div class="mono">01 · The problem</div>
+    <div class="body">
+      <h2>Old pipe, found too late.</h2>
+      <p>Much of Europe's district-heating pipe was laid between the 1960s and the 1980s. Leaks and substation faults waste heat and water, and most utilities still find them only after something breaks. Replacing pipe is expensive, so utilities need to know which few kilometres to fix first.</p>
+    </div>
+  </div></section>
 
-  <h2>Partners</h2>
-  <p>Kaukovahti works directly with its pilot utilities. We have no research or industrial consortium partners yet.</p>
+  <section><div class="row">
+    <div class="mono">02 · Product</div>
+    <div class="body">
+      <h2>Four things it does.</h2>
+      <div class="cols">
+        <div><span class="mono">A</span><h3>Failure forecasts</h3><p>A machine-learning model ranks pipe sections and substations by their risk of failing in the next 90 days.</p></div>
+        <div><span class="mono">B</span><h3>Leak detection</h3><p>Spots the pressure and temperature patterns of small leaks before they show on the surface.</p></div>
+        <div><span class="mono">C</span><h3>Renewal planning</h3><p>Turns the risk scores into a ranked renewal list with an estimate of the heat loss each fix saves.</p></div>
+        <div><span class="mono">D</span><h3>Existing data</h3><p>Connects to the utility's SCADA and meter systems. No new sensors are needed to start.</p></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section><div class="row">
+    <div class="mono">03 · Where we are</div>
+    <div class="body"><ol class="steps">
+      <li><span class="mono">TRL 6</span><span>The software runs at technology readiness level 6: the prototype has been demonstrated in the operating networks of our pilot customers.</span></li>
+      <li><span class="mono">2026</span><span>Two pilots are running with Finnish municipal energy utilities, one in a city network and one in a smaller town network. Both started in 2026.</span></li>
+      <li><span class="mono">Team</span><span>The team of 8 covers data science, energy engineering and software. Everyone works from our Espoo office.</span></li>
+      <li><span class="mono">Model</span><span>We sell to utilities as a yearly software subscription, priced by network length.</span></li>
+    </ol></div>
+  </div></section>
+
+  <section><div class="row">
+    <div class="mono">04 · Next</div>
+    <div class="body"><ol class="steps">
+      <li><span class="mono">2027</span><span>Move from pilots to paid deployments with both pilot utilities in 2027.</span></li>
+      <li><span class="mono">CO₂</span><span>Grow the model from failure forecasting to heat-loss reduction, which cuts the fuel a network burns and its CO₂ emissions.</span></li>
+      <li><span class="mono">SE · DK</span><span>Start selling to district-heating utilities in Sweden and Denmark.</span></li>
+      <li><span class="mono">Funding</span><span>Raise a seed extension and look for public R&amp;D and innovation funding for the next development phase.</span></li>
+    </ol></div>
+  </div></section>
+
+  <section><div class="row">
+    <div class="mono">05 · Partners</div>
+    <div class="body"><p>Kaukovahti works directly with its pilot utilities. We have no research or industrial consortium partners yet.</p></div>
+  </div></section>
+
+  <footer><strong>This is a fictional sample company made for a hackathon demo.</strong> Kaukovahti does not exist. The page has no business ID, real people, real customers or contact details, and nothing on it describes a real organisation.</footer>
 </main>
-
-<footer>
-  <p><strong>This is a fictional sample company made for a hackathon demo.</strong> Kaukovahti does not exist. The page has no business ID, real people, real customers or contact details, and nothing on it describes a real organisation.</p>
-</footer>
 </body>
 </html>
