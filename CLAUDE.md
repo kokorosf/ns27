@@ -1,0 +1,35 @@
+# CLAUDE.md
+
+Shared instructions for every coding agent working on this repo (Claude Code, Kiro, Lovable, anything else).
+
+**Read `PROJECT_CONTEXT.md` first.** It holds the product, the customer, the sponsor tools, the demo flow and the team split. If this file and that one disagree, `PROJECT_CONTEXT.md` wins. If either disagrees with the team, the team wins: ask.
+
+## Situation
+
+- Arctic Express Ground Hack, **Thursday 3 December 2026**. Submission deadline **18:00 Helsinki time (EET)**, first-round pitch 18:15.
+- Three people build in parallel on separate laptops and push to `https://github.com/kokorosf/ns27` (`main`). **The repo is public:** anyone can read what you push.
+- MCP servers for Keenable and CREEM are set up in `.mcp.json`. Export `KEENABLE_API_KEY` in your shell; CREEM signs in through the browser (choose test mode). CREEM's Claude skill: `/plugin marketplace add armitage-labs/creem-skills`, then install `creem-api`.
+- Judged on five criteria, 20 points each: technical execution, CREEM + Keenable integration, business logic, creativity, demo. **The demo running end to end matters more than anything else.**
+
+## Hard rules
+
+1. **Nothing written before the event.** No code copied from older private projects. Credit every open-source library, API and model in `README.md`.
+2. **Secrets never go in git.** Keys live in `.env.local` (or `.env`) only. Keep `.env.example` up to date with variable names and no values.
+3. **CREEM test mode only** (sandbox keys, test cards) until the team says otherwise.
+4. **Paid fields never leave the server unpaid.** Deduct the credit first, then return the verdict. If the verdict can't be verified (no source found for the rules), refund the credit.
+5. **Webhooks:** verify the signature, store each event id, and process each event only once.
+6. **Every claim in a verdict carries a source URL.** If there is no source, mark it `unclear`. Never invent a rule, a winner or an odds figure.
+7. **Check sponsor API details against the live docs** before relying on them: `https://docs.keenable.ai/llms.txt`, `https://docs.creem.io/llms.txt`, `https://docs.verda.com`.
+8. **Keep the offline fallback working:** a cached result for one startup URL and one call, so the demo survives bad wifi or a failed API.
+
+## How to work today
+
+- Speed over polish. Add tests only where a bug would cost money or break the demo: the credit ledger, the webhook handler and refunds.
+- Build against the shared schema and mock data first, then swap in the real APIs.
+- Small commits, pull before you push, and never force-push `main`.
+- Don't add features after 16:00. From then on, only fixes, the video and the pitch.
+- Don't build anything on the "Dropped ideas" list in `PROJECT_CONTEXT.md`.
+
+## Commands
+
+_Fill in once the app is scaffolded (install, dev, test, seed demo data, run with the offline fallback)._
