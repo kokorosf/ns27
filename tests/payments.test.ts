@@ -1,0 +1,190 @@
+import crypto from "node:crypto";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { resetDbForTests } from "@/lib/db";
+import { mockVerdict } from "@/lib/data/mock";
+import { balance, debit, ensureAccount, grant, InsufficientCredits, refund } from "@/lib/credits/ledger";
+import { PAID_KEYS, type Verdict } from "@/lib/types";
+import { fakeCreem } from "./fake-creem";
+
+// Money paths for Track B: ledger, paywalled verdict, checkout, webhook, return page.
+
+const h = vi.hoisted(() => ({ impl: null as null | ((callId: string, companyUrl: string) => Promise<unknown>) }));
+vi.mock("@/lib/data", () => ({ buildVerdict: (callId: string, companyUrl: string) => h.impl!(callId, companyUrl) }));
+
+import { POST as verdictPOST } from "@/app/api/calls/[id]/verdict/route";
+import { POST as webhookPOST } from "@/app/api/webhooks/creem/route";
+import { POST as checkoutPOST } from "@/app/api/checkout/route";
+import { GET as confirmGET } from "@/app/api/checkout/confirm/route";
+import { NextRequest } from "next/server";
+
+const SECRET = "whsec_test";
+const URL_ = "https://sample.example";
+let creem: ReturnType<typeof fakeCreem>;
+
+beforeEach(() => {
+  resetDbForTests();
+  creem = fakeCreem();
+  vi.stubGlobal("fetch", creem.fetch);
+  vi.stubEnv("CREEM_API_KEY", "creem_test_fake");
+  vi.stubEnv("CREEM_API_BASE", "https://test-api.creem.io");
+  vi.stubEnv("CREEM_WEBHOOK_SECRET", SECRET);
+  vi.stubEnv("CREEM_PRODUCT_P1", "prod_p1");
+  vi.stubEnv("CREEM_PRODUCT_P10", "prod_p10");
+  vi.stubEnv("CREEM_PRODUCT_P50", "prod_p50");
+  h.impl = (callId, companyUrl) => mockVerdict(callId, companyUrl);
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+});
+
+const unlock = (callId = "eic-challenge-smart-cities") =>
+  verdictPOST(new Request(`http://localhost/api/calls/${callId}/verdict`, { method: "POST", body: JSON.stringify({ companyUrl: URL_ }) }), {
+    params: Promise.resolve({ id: callId }),
+  });
+const noPaidKeys = (text: string) => {
+  for (const k of PAID_KEYS) expect(text).not.toContain(`"${k}"`);
+};
+const signed = (event: unknown) => {
+  const raw = JSON.stringify(event);
+  const sig = crypto.createHmac("sha256", SECRET).update(raw).digest("hex");
+  return new Request("http://localhost/api/webhooks/creem", { method: "POST", body: raw, headers: { "creem-signature": sig } });
+};
+const completed = (eventId: string, checkoutId: string, pack = "p10") => ({
+  id: eventId,
+  eventType: "checkout.completed",
+  object: { id: checkoutId, status: "completed", metadata: { userId: "demo", pack }, product: { id: `prod_${pack}` } },
+});
+
+// ---- ledger ----
+
+test("balance is 0 without an account, and debit without an account is InsufficientCredits", async () => {
+  expect(await balance("demo")).toBe(0);
+  await expect(debit("demo", "k", "r")).rejects.toBeInstanceOf(InsufficientCredits);
+});
+
+test("grant sends amount as a string with an idempotency key, and the same key twice adds once", async () => {
+  await grant("demo", 10, "grant:ch_1", "ch_1");
+  await grant("demo", 10, "grant:ch_1", "ch_1");
+  expect(await balance("demo")).toBe(10);
+  const credit = creem.calls.find((c) => c.path.endsWith("/credit"))!;
+  expect(credit.body).toMatchObject({ amount: "10", idempotency_key: "grant:ch_1", reference: "ch_1" });
+});
+
+test("debit maps insufficient_balance to InsufficientCredits; refund restores the balance", async () => {
+  await ensureAccount("demo");
+  await expect(debit("demo", "k0", "r")).rejects.toBeInstanceOf(InsufficientCredits);
+  await grant("demo", 1, "g", "g");
+  const d = await debit("demo", "k1", "r");
+  expect(await balance("demo")).toBe(0);
+  await refund("demo", d.txnId, "r");
+  await refund("demo", d.txnId, "r"); // idempotent
+  expect(await balance("demo")).toBe(1);
+});
+
+// ---- paywalled verdict ----
+
+test("no credits → 402 insufficient_credits with no paid keys", async () => {
+  const res = await unlock();
+  expect(res.status).toBe(402);
+  const text = await res.text();
+  expect(JSON.parse(text).status).toBe("insufficient_credits");
+  noPaidKeys(text);
+});
+
+test("one credit + verified verdict → 200 unlocked, balance 0; second unlock of the same call is free", async () => {
+  await grant("demo", 1, "g", "g");
+  const r1 = await unlock();
+  expect(r1.status).toBe(200);
+  const b1 = await r1.json();
+  expect(b1.status).toBe("unlocked");
+  expect(b1.verdict.rules.length).toBeGreaterThan(0);
+  expect(b1.balance).toBe(0);
+  const r2 = await unlock();
+  const b2 = await r2.json();
+  expect(b2.status).toBe("unlocked");
+  expect(b2.balance).toBe(0);
+  expect(creem.calls.filter((c) => c.path.endsWith("/debit")).length).toBe(1);
+});
+
+test("unverified verdict → refunded, balance restored, no paid keys", async () => {
+  await grant("demo", 1, "g", "g");
+  h.impl = async (callId, companyUrl) => ({ ...(await mockVerdict(callId, companyUrl)), rules: [] }) as Verdict;
+  const res = await unlock();
+  expect(res.status).toBe(200);
+  const text = await res.text();
+  expect(JSON.parse(text)).toMatchObject({ status: "refunded", balance: 1 });
+  noPaidKeys(text);
+});
+
+test("buildVerdict throws → 503 error, credit refunded, no paid keys", async () => {
+  await grant("demo", 1, "g", "g");
+  h.impl = async () => {
+    throw new Error("Keenable timed out");
+  };
+  const res = await unlock();
+  expect(res.status).toBe(503);
+  const text = await res.text();
+  expect(JSON.parse(text)).toMatchObject({ status: "error", balance: 1 });
+  noPaidKeys(text);
+});
+
+test("retry after a refund is charged again (not a free replay of the reversed debit)", async () => {
+  await grant("demo", 2, "g", "g");
+  h.impl = async () => {
+    throw new Error("down");
+  };
+  await unlock();
+  expect(await balance("demo")).toBe(2);
+  h.impl = (callId, companyUrl) => mockVerdict(callId, companyUrl);
+  const res = await unlock();
+  expect((await res.json()).status).toBe("unlocked");
+  expect(await balance("demo")).toBe(1);
+});
+
+// ---- checkout + webhook + return page ----
+
+test("checkout returns CREEM's checkout url and sends metadata", async () => {
+  const res = await checkoutPOST(new Request("http://localhost/api/checkout", { method: "POST", body: JSON.stringify({ pack: "p10" }) }));
+  expect(res.status).toBe(200);
+  expect((await res.json()).checkoutUrl).toContain("creem.io");
+  expect(creem.calls.find((c) => c.path === "/v1/checkouts")!.body).toMatchObject({ product_id: "prod_p10", metadata: { userId: "demo", pack: "p10" } });
+  const bad = await checkoutPOST(new Request("http://localhost/api/checkout", { method: "POST", body: JSON.stringify({ pack: "p7" }) }));
+  expect(bad.status).toBe(400);
+});
+
+test("bad signature → 401, balance unchanged", async () => {
+  const req = signed(completed("evt_1", "ch_1"));
+  const forged = new Request(req.url, { method: "POST", body: await req.text(), headers: { "creem-signature": "00" } });
+  expect((await webhookPOST(forged)).status).toBe(401);
+  expect(await balance("demo")).toBe(0);
+});
+
+test("checkout.completed → +10; same event twice → once; new event for the same checkout → once", async () => {
+  expect((await webhookPOST(signed(completed("evt_1", "ch_1")))).status).toBe(200);
+  expect(await balance("demo")).toBe(10);
+  await webhookPOST(signed(completed("evt_1", "ch_1")));
+  await webhookPOST(signed(completed("evt_2", "ch_1")));
+  expect(await balance("demo")).toBe(10);
+});
+
+test("other event types → 200, no change", async () => {
+  const res = await webhookPOST(signed({ id: "evt_9", eventType: "subscription.paid", object: { id: "sub_1" } }));
+  expect(res.status).toBe(200);
+  expect(await balance("demo")).toBe(0);
+});
+
+test("return page: completed → grant and ok=1; pending → ok=0; confirm after webhook adds nothing", async () => {
+  const start = await checkoutPOST(new Request("http://localhost/api/checkout", { method: "POST", body: JSON.stringify({ pack: "p10" }) }));
+  const { checkoutId } = await start.json();
+  const confirm = () => confirmGET(new NextRequest(`http://localhost/api/checkout/confirm?checkout_id=${checkoutId}`));
+  let res = await confirm();
+  expect(res.headers.get("location")).toContain("ok=0");
+  expect(await balance("demo")).toBe(0);
+  creem.complete(checkoutId);
+  await webhookPOST(signed(completed("evt_5", checkoutId)));
+  expect(await balance("demo")).toBe(10);
+  res = await confirm();
+  expect(res.headers.get("location")).toContain("ok=1");
+  expect(await balance("demo")).toBe(10);
+});

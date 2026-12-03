@@ -11,6 +11,10 @@ CREATE TABLE IF NOT EXISTS winners(id INTEGER PRIMARY KEY, call_id TEXT, company
 CREATE TABLE IF NOT EXISTS creem_accounts(user_id TEXT PRIMARY KEY, creem_customer_id TEXT, creem_account_id TEXT);
 CREATE TABLE IF NOT EXISTS unlocks(user_id TEXT, call_id TEXT, company_url TEXT, debit_txn_id TEXT, created_at TEXT, PRIMARY KEY(user_id, call_id, company_url));
 CREATE TABLE IF NOT EXISTS webhook_events(id TEXT PRIMARY KEY, processed_at TEXT);
+-- Track B: local labels for CREEM credit transactions (CREEM entries carry no reference), one grant per checkout, refunds per unlock attempt.
+CREATE TABLE IF NOT EXISTS credit_log(txn_id TEXT PRIMARY KEY, user_id TEXT, kind TEXT, amount INTEGER, reference TEXT, created_at TEXT);
+CREATE TABLE IF NOT EXISTS grants(checkout_id TEXT PRIMARY KEY, user_id TEXT, pack TEXT, credits INTEGER, created_at TEXT);
+CREATE TABLE IF NOT EXISTS refunds(debit_txn_id TEXT PRIMARY KEY, user_id TEXT, call_id TEXT, company_url TEXT, refund_txn_id TEXT, reason TEXT, created_at TEXT);
 `;
 
 let db: Database.Database | null = null;

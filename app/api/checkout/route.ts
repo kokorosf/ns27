@@ -1,11 +1,15 @@
-import { PACKS, type Pack } from "@/lib/types";
+import { createCheckout, isPack } from "@/lib/creem";
+import { DEMO_USER_ID } from "@/lib/types";
 
-// STUB (Task 0). Track B, task B3 replaces this with a real CREEM checkout.
+// POST {pack} → {checkoutUrl}: a hosted CREEM checkout for a credit pack (Track B, B3).
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => ({}))) as { pack?: string };
-  if (!body.pack || !(body.pack in PACKS)) {
-    return Response.json({ error: "pack must be one of p1, p10, p50" }, { status: 400 });
+  const body = (await req.json().catch(() => ({}))) as { pack?: unknown };
+  if (!isPack(body.pack)) return Response.json({ error: "pack must be one of p1, p10, p50" }, { status: 400 });
+  try {
+    const { checkoutUrl, checkoutId } = await createCheckout(body.pack, DEMO_USER_ID);
+    return Response.json({ checkoutUrl, checkoutId });
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : "Checkout failed";
+    return Response.json({ error: `Could not start the CREEM checkout: ${reason}` }, { status: 503 });
   }
-  const pack = body.pack as Pack;
-  return Response.json({ checkoutUrl: `/checkout/return?ok=1&pack=${pack}` });
 }

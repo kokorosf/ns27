@@ -71,5 +71,14 @@ export const PACKS: Record<Pack, { credits: number; priceEur: number }> = {
 };
 export const DEMO_USER_ID = "demo";
 
+/** One line on the usage page: CREEM's credit entry, labelled with what it was for. Newest first. */
+export interface CreditEntry {
+  id: string; transactionId: string;
+  kind: "grant" | "debit" | "refund" | "credit"; // grant = pack bought, debit = verdict unlocked, refund = debit reversed
+  side: "credit" | "debit"; amount: number; reference: string | null; createdAt: string;
+}
+/** GET /api/credits */
+export interface CreditsResponse { balance: number; entries: CreditEntry[] }
+
 /** Marks mock values that nobody has verified, so they cannot be mistaken for real data. */
 export const MOCK_SOURCE_URL = "https://example.invalid/mock";
