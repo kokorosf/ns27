@@ -1,2 +1,63 @@
-# ns27
-project for arctic express hackathon | iterate | ns27
+# Grant Verdict
+
+**Eligibility tells you if you can apply. Past winners tell you if you should.**
+
+A grant consultant pastes a startup's website and gets a free list of funding calls that fit, open now or expected to reopen. One CREEM credit (about €5) opens the **verdict card** for one call:
+
+- **Verdict:** apply, apply with fixes, or don't apply yet.
+- **Rules:** each eligibility rule quoted word for word from the funder's page and marked pass, fail or unclear for this company. Each rule links to its source.
+- **Ask your client:** for every rule the website can't settle, the question to ask. The answers update the verdict live.
+- **Odds:** last round's funnel (applied → interviewed → funded).
+- **Winners like you:** the closest past winners, with sources.
+- **Effort:** the estimated hours with the working shown, the effective deadline and the expected € per hour of writing.
+- **What changed** since the call's previous edition.
+
+If a verdict can't be verified against the funder's pages, the credit is refunded automatically. An AI agent can find calls, buy credits and open verdicts through the same API.
+
+Built at the Arctic Express Ground Hack on 3 December 2026 by Alex ([@AleksandrPolitov](https://github.com/AleksandrPolitov)), Koko ([@kokorosf](https://github.com/kokorosf)) and Oliver ([@oliraff](https://github.com/oliraff)).
+
+- **Live demo:** https://95-216-229-241.sslip.io. CREEM runs in test mode: pay with test card `4111 1111 1111 1111`, any future expiry date and any CVC.
+- **Sample company:** [Kaukovahti](https://kokorosf.github.io/kaukovahti/). It's fictional, made for this demo.
+
+## How it works
+
+| Step | What happens | Sponsor tools |
+|---|---|---|
+| Scan (free) | Reads the company website, searches funders' own pages for matching calls, and drops calls whose rules exclude the company | Keenable search and fetch, Claude |
+| Verdict (1 credit) | Takes one credit, then reads the call's rules, last round's results and past winners. It checks every quote against the page it links to and refunds the credit if the verdict can't be verified | CREEM Customer Credits (debit, reverse), Keenable search, fetch and Time Machine, Claude. Past winners' profiles come from a table built ahead with Keenable SELECT (`scripts/winners-table.ts`) |
+| Buy credits | Packs of 1, 10 or 50 checks (€5, €40, €150, VAT included) through a CREEM hosted checkout. The signed `checkout.completed` webhook adds the credits once; the return page is a fallback that never adds them twice | CREEM checkouts and webhooks |
+| Usage page | Balance and history, read live from CREEM's credit ledger | CREEM Customer Credits |
+| Watch this call | A daily monitor on the call page, plus a search monitor for the call's next edition | Keenable Monitors |
+| Agent access | An MCP server at `/api/mcp` with the tools `find_calls`, `get_verdict` (1 credit), `buy_credits` and `get_balance` | CREEM, Keenable |
+| Hosting | A Verda CPU instance with Caddy (HTTPS) and pm2. See [`deploy/README.md`](deploy/README.md) | Verda |
+
+Paid fields never leave the server before a credit is taken. Every claim in a verdict carries a source URL, or it's marked unclear.
+
+## Run it locally
+
+```sh
+npm install                     # Node 22
+cp .env.example .env.local      # fill in the keys you have
+npm run dev                     # http://localhost:3000
+npm test                        # vitest: credit ledger, paywall, webhook, refunds
+```
+
+- `DATA_MODE=mock` (the default) runs on built-in mock data, with no keys.
+- `DEMO_OFFLINE=1` replays the cached results for the sample company from `data/cache/`, with no network.
+- `DATA_MODE=live` reads the web live. It needs `KEENABLE_API_KEY` and either `ANTHROPIC_API_KEY` or a local Claude CLI.
+- Payments need the CREEM test-mode keys and product ids listed in `.env.example`. To receive webhooks on localhost, run `creem listen --forward-to http://localhost:3000/api/webhooks/creem`.
+
+## Credits
+
+**Sponsor APIs:**
+- [Keenable](https://keenable.ai): search, fetch, SELECT, Time Machine and Monitors.
+- [CREEM](https://creem.io): checkouts, webhooks and the Customer Credits API, in test mode.
+- [Verda](https://verda.com): CPU instance hosting.
+
+**Model:** [Claude](https://www.anthropic.com/claude) by Anthropic, through the Anthropic API (`@anthropic-ai/sdk`) or the Claude Code CLI. The hosted demo uses `claude-opus-5-5`.
+
+**Open-source libraries:** [Next.js](https://nextjs.org), [React](https://react.dev), [Tailwind CSS](https://tailwindcss.com), [shadcn/ui](https://ui.shadcn.com), [Base UI](https://base-ui.com), [Lucide](https://lucide.dev), [class-variance-authority](https://github.com/joe-bell/cva), [tw-animate-css](https://github.com/Wombosvideo/tw-animate-css), [cn](https://github.com/shadcn-ui/cn), [better-sqlite3](https://github.com/WiseLibs/better-sqlite3), [Zod](https://zod.dev), [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk), [tsx](https://tsx.is), [Vitest](https://vitest.dev), [TypeScript](https://www.typescriptlang.org) and [ESLint](https://eslint.org).
+
+**On the server:** [Caddy](https://caddyserver.com), [pm2](https://pm2.keymetrics.io) and [sslip.io](https://sslip.io).
+
+**Data:** funders' public web pages (for example the EIC, Business Finland, CETP and DUT), read through Keenable. Each claim links to the page it came from. Grant Verdict is guidance, not legal advice: the official call documents prevail.
