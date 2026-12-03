@@ -78,7 +78,7 @@ export const KNOWN_CALLS: KnownCall[] = [
     winnersUrls: ["https://cetpartnership.eu/news/cetpartnership-selects-projects-for-funding-under-joint-call-2025"],
     roundLabel: "Joint Call 2025",
     roundYear: 2025,
-    note: "The 2026 call closed on 8 October 2026. The call has opened every June, so expect the next one around June 2027.",
+    note: "The 2026 call closed on 8 October 2026. It opens every year; since 2025 in June, so expect the next one around June 2027.",
   },
   {
     id: "dut",
@@ -93,7 +93,7 @@ export const KNOWN_CALLS: KnownCall[] = [
     winnersUrls: ["https://dutpartnership.eu/news/39-projects-suggested-funding-dut-call-2025"],
     roundLabel: "DUT Call 2025",
     roundYear: 2025,
-    note: "The 2026 call closed for pre-proposals on 17 November 2026. Expect the next call around September 2027 (derived from the 2025 and 2026 calls).",
+    note: "The 2026 call closed to new applicants on 17 November 2026; expect the next one around September 2027.",
   },
   {
     id: "bf-sprint-grant",
@@ -105,11 +105,15 @@ export const KNOWN_CALLS: KnownCall[] = [
     summary:
       "Continuous Business Finland grant (since 1 Sep 2026) for small Finnish companies: 75% of a €100,000–133,334 R&D project for international growth, so €75,000–100,000.",
     rulesUrls: ["https://businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding"],
-    resultsUrls: [],
-    winnersUrls: [],
-    roundLabel: null,
-    roundYear: null,
-    note: "Continuous call: apply any time after registering in My Business Finland and meeting a Business Finland expert. No per-call results are published.",
+    // No per-call statistics exist. The news page gives Business Finland's overall approval share (no counts, so no funnel);
+    // the case page shows a past recipient's path (Polar Night Energy, Tempo funding first).
+    resultsUrls: ["https://businessfinland.fi/ajankohtaista/uutiset/2026/tutkimus--ja-kehitystoiminnan-rahoituksen-kysynta-on-ennatysvilkasta"],
+    winnersUrls: [
+      "https://businessfinland.fi/en/services/Advice-and-market-information/data-bank/cases/2025/energy-stored-in-sand-polar-night-energy-builds-the-future",
+    ],
+    roundLabel: "Business Finland R&D funding overall (no per-call figures published)",
+    roundYear: 2026,
+    note: "Continuous call. Register in My Business Finland and meet a Business Finland expert before applying.",
   },
   {
     id: "if26-sme",
@@ -120,12 +124,15 @@ export const KNOWN_CALLS: KnownCall[] = [
     amountEur: null,
     summary:
       "First Innovation Fund call only for SMEs, €200M in total, for small-scale clean-tech projects with capital expenditure between €2.5M and €20M.",
-    rulesUrls: ["https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-sme-call_en"],
+    rulesUrls: [
+      "https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-sme-call_en",
+      "https://transition-pathways.europa.eu/adv-man/news/smes-can-start-preparing-first-innovation-fund-call-reserved-them",
+    ],
     resultsUrls: [],
     winnersUrls: [],
     roundLabel: null,
     roundYear: null,
-    note: "First edition: there is no previous round. Deadlines are planned for the end of March and the end of September 2027.",
+    note: "Published 3 December 2026. Two rounds: deadlines at the end of March 2027 and the end of September 2027. First edition, so no past odds or winners.",
   },
   {
     id: "bf-creative-rd",
