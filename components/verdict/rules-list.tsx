@@ -2,7 +2,7 @@
 
 import type { AnsweredRule } from "@/lib/data/answers";
 import type { ClientAnswers, RuleStatus } from "@/lib/types";
-import { ClientQuestionInput } from "./client-question";
+import { ClientQuestionInput, type TextCheck } from "./client-question";
 import { Block, Src } from "./parts";
 
 const MARK = {
@@ -19,10 +19,14 @@ export function RulesList({
   rules,
   answers,
   onAnswer,
+  checks = {},
+  onCheck,
 }: {
   rules: AnsweredRule[];
   answers: ClientAnswers;
   onAnswer: (id: string, v: ClientAnswers[string]) => void;
+  checks?: Record<string, TextCheck>;
+  onCheck?: (id: string) => void;
 }) {
   const n = (s: RuleStatus) => rules.filter((r) => r.status === s).length;
   const asked = rules.filter((r) => r.ask).length;
@@ -59,7 +63,15 @@ export function RulesList({
                 <div className="mt-1 text-zinc-600">
                   {r.why} <Src href={r.source.url} />
                 </div>
-                {r.ask && <ClientQuestionInput ask={r.ask} value={answers[r.ask.id]} onChange={(v) => onAnswer(r.ask!.id, v)} />}
+                {r.ask && (
+                  <ClientQuestionInput
+                    ask={r.ask}
+                    value={answers[r.ask.id]}
+                    onChange={(v) => onAnswer(r.ask!.id, v)}
+                    check={checks[r.ask.id]}
+                    onCheck={onCheck ? () => onCheck(r.ask!.id) : undefined}
+                  />
+                )}
               </div>
             </li>
           );

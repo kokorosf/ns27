@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { applyAnswers } from "@/lib/data/answers";
-import type { CallSummary, ClientAnswers, CompanyFacts, Verdict } from "@/lib/types";
+import { applyAnswers, type TextJudgements } from "@/lib/data/answers";
+import type { CallSummary, ClientAnswers, CompanyFacts, JudgeAnswerResponse, Verdict } from "@/lib/types";
+import type { TextCheck } from "./client-question";
 import { daysUntil, eur, fmtDate } from "@/lib/ui/format";
 import { EffortBox } from "./effort-box";
 import { Lookalikes } from "./lookalikes";
@@ -26,11 +27,36 @@ function days(d: string) {
 /**
  * The unlocked card, top to bottom: verdict + € per hour, deadlines, rules (with questions for the client), changes since
  * last round, odds, winners like you, the winners table, effort. The client's answers re-mark rules and the verdict here in
- * the browser: free, no credit, nothing sent to the server.
+ * the browser: free, no credit. Only a written answer goes to the server, where Claude Opus judges it (still no credit).
  */
 export function VerdictCard({ call, v }: { call: CallSummary | null; v: Verdict }) {
   const [answers, setAnswers] = useState<ClientAnswers>({});
-  const live = useMemo(() => applyAnswers(v, answers), [v, answers]);
+  const [checks, setChecks] = useState<Record<string, TextCheck>>({});
+  const judged = useMemo(() => {
+    const j: TextJudgements = {};
+    for (const [id, c] of Object.entries(checks)) if (c.judged) j[id] = c.judged;
+    return j;
+  }, [checks]);
+  const live = useMemo(() => applyAnswers(v, answers, judged), [v, answers, judged]);
+
+  async function checkAnswer(askId: string) {
+    const answer = typeof answers[askId] === "string" ? (answers[askId] as string).trim() : "";
+    if (!answer || checks[askId]?.state === "busy") return;
+    const set = (c: TextCheck) => setChecks((all) => ({ ...all, [askId]: c }));
+    set({ ...checks[askId], state: "busy" });
+    try {
+      const res = await fetch(`/api/calls/${encodeURIComponent(v.callId)}/answer`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ companyUrl: v.companyUrl, askId, answer }),
+      });
+      const body = (await res.json()) as JudgeAnswerResponse;
+      if ("judgement" in body) set({ judged: { ...body.judgement, answer } });
+      else set({ judged: checks[askId]?.judged, state: { error: body.error } });
+    } catch {
+      set({ judged: checks[askId]?.judged, state: { error: "Couldn't reach the server. The answer is kept as a note." } });
+    }
+  }
   const badge = BADGE[live.recommendation];
   const answeredCount = live.rules.filter((r) => r.answered).length;
   const stated = call?.deadline ?? null;
@@ -49,7 +75,14 @@ export function VerdictCard({ call, v }: { call: CallSummary | null; v: Verdict 
         {live.changed && (
           <p className="mt-2 text-sm text-sky-900">
             Updated from the client&apos;s answers ({answeredCount} answered). Before the answers: <span className="font-semibold">{BADGE[v.recommendation].label}</span>.{" "}
-            <button type="button" onClick={() => setAnswers({})} className="underline">
+            <button
+              type="button"
+              onClick={() => {
+                setAnswers({});
+                setChecks({});
+              }}
+              className="underline"
+            >
               Clear answers
             </button>
           </p>
@@ -78,7 +111,13 @@ export function VerdictCard({ call, v }: { call: CallSummary | null; v: Verdict 
       </div>
 
       {v.companyFacts && <FactsBlock f={v.companyFacts} />}
-      <RulesList rules={live.rules} answers={answers} onAnswer={(id, val) => setAnswers((a) => ({ ...a, [id]: val }))} />
+      <RulesList
+        rules={live.rules}
+        answers={answers}
+        onAnswer={(id, val) => setAnswers((a) => ({ ...a, [id]: val }))}
+        checks={checks}
+        onCheck={checkAnswer}
+      />
       {v.changes && <ChangesBlock changes={v.changes} />}
       {v.odds ? (
         <OddsFunnel odds={v.odds} callId={v.callId} />

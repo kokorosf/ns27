@@ -24,7 +24,7 @@ async function safeBalance(userId: string): Promise<number> {
   return balance(userId).catch(() => 0);
 }
 
-function storedVerdict(userId: string, callId: string, companyUrl: string): Verdict | null {
+export function storedVerdict(userId: string, callId: string, companyUrl: string): Verdict | null {
   const db = getDb();
   const unlocked = db.prepare("SELECT 1 FROM unlocks WHERE user_id = ? AND call_id = ? AND company_url = ?").get(userId, callId, companyUrl);
   if (!unlocked) return null;

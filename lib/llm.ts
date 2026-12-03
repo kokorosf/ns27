@@ -20,6 +20,8 @@ export class LlmRefusal extends Error {
 }
 
 export interface ExtractOptions {
+  /** Model for this call only (e.g. Opus for a judgement); every other call keeps modelId(). */
+  model?: string;
   system?: string;
   effort?: "low" | "medium" | "high";
   maxTokens?: number;
@@ -53,7 +55,7 @@ async function extractViaApi<S extends z.ZodType>(prompt: string, schema: S, opt
   // Server-side fallback ("default") reruns a declined request on a fallback model inside the same call.
   const response = await client.beta.messages.parse(
     {
-      model: modelId(),
+      model: opts.model ?? modelId(),
       max_tokens: opts.maxTokens ?? 16_000,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
@@ -102,7 +104,7 @@ async function extractViaCli<S extends z.ZodType>(prompt: string, schema: S, opt
     "-p",
     "--output-format", "json",
     "--json-schema", JSON.stringify(jsonSchema),
-    "--model", modelId(),
+    "--model", opts.model ?? modelId(),
     "--effort", opts.effort ?? "medium",
     "--system-prompt", opts.system ?? DEFAULT_SYSTEM,
     "--tools", "",
