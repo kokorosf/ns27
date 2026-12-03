@@ -8,6 +8,7 @@ import { effectiveDeadlineFor } from "../deadline";
 import { eurPerHour, recommendationFor } from "../score";
 import { normalizeForMatch, numberAppears, quoteAppears } from "../verify";
 import { knownCall, type KnownCall } from "./known-calls";
+import { loadWinnersTable } from "./winners-table";
 
 // Live verdict for one company and one call. Claude reads the pages Keenable fetched;
 // then every quote, number and winner name is checked against those pages in code.
@@ -131,6 +132,15 @@ export async function buildVerdictLive(callId: string, companyUrl: string, opts:
   const registry = opts.asOf ? null : await lookupFinnishCompany(companyUrl, company.title).catch(() => null);
   const financials = registry ? await findPublicFinancials(registry).catch(() => null) : null;
 
+  // Past winners profiled from their own sites (Keenable SELECT, precomputed). Not in a backtest: it's today's data.
+  const winnersTable = opts.asOf ? null : loadWinnersTable(callId);
+  const profilesBlock = winnersTable?.length
+    ? `WINNER PROFILES (from each winner's own website, read with Keenable SELECT)\n` +
+      winnersTable
+        .map((w) => `- ${w.company}${w.country ? ` (${w.country})` : ""}: ${w.product ?? "?"}; customers: ${w.customers ?? "?"}; stage: ${w.stage ?? "?"}`)
+        .join("\n")
+    : "";
+
   const companyBlock =
     `COMPANY WEBSITE ${company.finalUrl}\n"""\n${company.content}\n"""\n\n` +
     extra.map((p) => `COMPANY PAGE ${p.finalUrl}\n"""\n${p.content.slice(0, 8_000)}\n"""\n\n`).join("") +
@@ -176,6 +186,8 @@ PREVIOUS ROUND (for the odds): ${sources.roundLabel ?? "the most recent round on
 ${numbered("RESULTS PAGE", resultsPages)}
 
 ${numbered("WINNERS PAGE", winnersPages)}
+
+${profilesBlock}
 
 ${companyBlock}
 
@@ -270,6 +282,7 @@ ${companyBlock}
     createdAt: new Date().toISOString(),
     companyFacts,
     effectiveDeadline: opts.asOf ? null : effectiveDeadlineFor(callId),
+    winnersTable,
   };
   if (!opts.asOf) saveVerdict(verdict);
   return verdict;

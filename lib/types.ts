@@ -49,6 +49,13 @@ export interface Winner {
   company: string; country: string | null; year: number; amountEur: number | null; source: Source;
   whySimilar?: string;
 }
+/** A past winner profiled from its own website with Keenable SELECT (precomputed per call; see scripts/winners-table.ts). */
+export interface WinnerProfile {
+  company: string; country: string | null; website: string | null;
+  product: string | null; customers: string | null; stage: string | null;
+  evidence: { field: string; quote: string }[]; // verbatim quotes SELECT checked against the page
+  sourceUrl: string;
+}
 /** summary reads like "3 of 35 were Nordic seed-stage cleantech". */
 export interface Lookalikes { summary: string; closest: Winner[] }
 export interface Effort { hours: number; drivers: string[] }
@@ -73,8 +80,9 @@ export interface Verdict {
   effort: Effort; eurPerHour: number | null; createdAt: string;
   companyFacts?: CompanyFacts | null; // optional: absent in mocks and for companies outside the Finnish register
   effectiveDeadline?: EffectiveDeadline | null; // optional: only where we can derive it (EIC)
+  winnersTable?: WinnerProfile[] | null; // optional: past winners profiled from their own sites (SELECT), where precomputed
 }
-export const PAID_KEYS = ["recommendation", "headline", "rules", "odds", "winners", "lookalikes", "effort", "eurPerHour", "companyFacts", "effectiveDeadline"] as const;
+export const PAID_KEYS = ["recommendation", "headline", "rules", "odds", "winners", "lookalikes", "effort", "eurPerHour", "companyFacts", "effectiveDeadline", "winnersTable"] as const;
 
 // API responses
 export type VerdictResponse =

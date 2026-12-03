@@ -1,0 +1,762 @@
+[
+  {
+    "company": "RheaVita",
+    "country": "Belgium",
+    "website": "https://www.rheavita.com/",
+    "product": "RheaLyo™ freeze-drying technology (controlled, continuous GMP-ready freeze-drying solutions for biologics)",
+    "customers": "developers of drugs and vaccines (pharma and biopharma companies)",
+    "stage": "commercially available",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "Accelerate the development of your drug or vaccine with the RheaLyo™ freeze-drying technology."
+      },
+      {
+        "field": "product",
+        "quote": "The only commercially available controlled, continuous GMP-ready freeze-drying solution for precious biologics."
+      },
+      {
+        "field": "customers",
+        "quote": "Accelerate the development of your drug or vaccine with the RheaLyo™ freeze-drying technology."
+      },
+      {
+        "field": "stage",
+        "quote": "The only commercially available controlled, continuous GMP-ready freeze-drying solution for precious biologics."
+      }
+    ],
+    "sourceUrl": "https://www.rheavita.com/"
+  },
+  {
+    "company": "Neumirna",
+    "country": "Denmark",
+    "website": "https://www.neumirna.com/",
+    "product": "miRNA-based therapies for neurological diseases",
+    "customers": "patients with neurological diseases such as Epilepsy and Parkinson’s",
+    "stage": null,
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "miRNA-based therapies for neurological diseases.*"
+      },
+      {
+        "field": "product",
+        "quote": "We are committed to unlocking the full potential of miRNA therapy as a new frontier in the treatment of neurological diseases."
+      },
+      {
+        "field": "customers",
+        "quote": "Working towards a future *where all patients with neurological diseases* *are effectively treated*"
+      },
+      {
+        "field": "customers",
+        "quote": "With diligence and creativity, we advance promising therapies that harness the power of miRNA biology to effectively treat diseases such as Epilepsy and Parkinson’s."
+      }
+    ],
+    "sourceUrl": "https://www.neumirna.com/"
+  },
+  {
+    "company": "Nordic Salt Cycle",
+    "country": "Denmark",
+    "website": "https://nordicsaltcycle.io/",
+    "product": "molten salt processing of black mass into high-grade Ni-Co and lithium mineral products",
+    "customers": null,
+    "stage": null,
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "We make critical minerals available by industrialising molten salt processing at a cost and scale that secures Europe’s mineral independence."
+      },
+      {
+        "field": "product",
+        "quote": "Battery Recycling\n\nWe take all types of black mass, and our process is highly tolerant to complex feeds."
+      }
+    ],
+    "sourceUrl": "https://nordicsaltcycle.io/"
+  },
+  {
+    "company": "Carbonaide",
+    "country": "Finland",
+    "website": "https://carbonaide.com/",
+    "product": "CO2 curing solution for concrete",
+    "customers": "concrete manufacturers",
+    "stage": "operating in industrial production",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "With the Carbonaide CO2 curing solution, concrete manufacturers can utilise carbon dioxide to improve their production and store carbon at the same time."
+      },
+      {
+        "field": "product",
+        "quote": "Carbonaide CO2 curing system"
+      },
+      {
+        "field": "customers",
+        "quote": "With the Carbonaide CO2 curing solution, concrete manufacturers can utilise carbon dioxide to improve their production and store carbon at the same time."
+      },
+      {
+        "field": "customers",
+        "quote": "Explore our virtual factory tour and see how concrete manufacturers can reduce emissions, lower cement use and permanently store carbon dioxide."
+      },
+      {
+        "field": "stage",
+        "quote": "Carbonaide technology is already operating in industrial production."
+      },
+      {
+        "field": "stage",
+        "quote": "Experience a CO₂ Concrete Factory"
+      }
+    ],
+    "sourceUrl": "https://carbonaide.com/"
+  },
+  {
+    "company": "Cosma",
+    "country": null,
+    "website": null,
+    "product": "seabed survey services and seabed intelligence data using autonomous underwater drones and AI",
+    "customers": "subsea projects in infrastructures, security, and biodiversity — science, industry, and policy",
+    "stage": null,
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "Cosma designs and operates swarm of autonomous underwater drones, the world’s lightest and most affordable detailed seabed survey solution."
+      },
+      {
+        "field": "product",
+        "quote": "Once raw data reaches the shore, our scalable workflow creates a living map of the seabed.Through AI-driven reconstruction and interpretation, Cosma provides transparent and actionnable seabed intelligence."
+      },
+      {
+        "field": "customers",
+        "quote": "We make the ocean transparent —\n**for infrastructures, security, and biodiversity**."
+      },
+      {
+        "field": "customers",
+        "quote": "The ultimate ocean insights for subsea projects"
+      }
+    ],
+    "sourceUrl": "https://cosma.tech/"
+  },
+  {
+    "company": "Surge",
+    "country": "France",
+    "website": "https://www.surge.care/",
+    "product": "PreCyte, a blood test that scores surgical site infection risk within 24 hours of surgery",
+    "customers": "surgical teams and clinicians",
+    "stage": "in development (pre-market)",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "PreCyte, our flagship product, is designed to measure a patient's immune response from a single blood draw to give surgical teams an objective infection risk score on day one after surgery."
+      },
+      {
+        "field": "product",
+        "quote": "With PreCyte, we are developing the first blood test to score surgical site infection risk within 24 hours of surgery."
+      },
+      {
+        "field": "customers",
+        "quote": "PreCyte, our flagship product, is designed to measure a patient's immune response from a single blood draw to give surgical teams an objective infection risk score on day one after surgery."
+      },
+      {
+        "field": "customers",
+        "quote": "With PreCyte, we aim to help surgical teams personalize postoperative care for each patient."
+      },
+      {
+        "field": "stage",
+        "quote": "With PreCyte, we are developing the first blood test to score surgical site infection risk within 24 hours of surgery."
+      }
+    ],
+    "sourceUrl": "https://www.surge.care/"
+  },
+  {
+    "company": "Theremia",
+    "country": "France",
+    "website": "https://www.theremia.health/",
+    "product": "AI models that adjust treatment dosage, frequency and formulation to each patient's pharmacological profile",
+    "customers": "drug developers and biotech companies",
+    "stage": null,
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "We integrate patient and drug pharmacological characteristics to transform how treatments are developed and prescribed"
+      },
+      {
+        "field": "product",
+        "quote": "Our AI models adjust dosage, frequency and formulation to match each patient's unique pharmacological profile."
+      },
+      {
+        "field": "customers",
+        "quote": "We help drug developers demonstrate the value of their treatments on specific patient populations, supporting regulatory approval and expanding therapeutic applications in Parkinson's, depression, Alzheimer's and multiple sclerosis."
+      },
+      {
+        "field": "customers",
+        "quote": "Theremia works closely with biotech pioneers to bring precision medicine into every stage of treatment development."
+      }
+    ],
+    "sourceUrl": "https://www.theremia.health/"
+  },
+  {
+    "company": "Univity",
+    "country": "France",
+    "website": "https://www.univity.global/",
+    "product": "shared, neutral satellite space infrastructure for 5G networks (broadband via terminals and Direct-to-Device)",
+    "customers": "telecom operators (mobile network operators), serving their end users in remote communities, enterprise sites, backhaul and land mobility",
+    "stage": "planned — constellation planned in very low Earth orbit, not yet in service",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "Univity is building shared, neutral space infrastructure designed to work inside your 5G network You reach further and add resilience, while your brand, your services and your customers stay yours."
+      },
+      {
+        "field": "product",
+        "quote": "Two services, one shared infrastructure: Broadband through terminals, and Direct-to-Device straight to compatible phones. For remote communities, enterprise sites, backhaul and land mobility."
+      },
+      {
+        "field": "customers",
+        "quote": "One shared space layer. Multiple operators. Each in control of their own customers."
+      },
+      {
+        "field": "customers",
+        "quote": "Two services, one shared infrastructure: Broadband through terminals, and Direct-to-Device straight to compatible phones. For remote communities, enterprise sites, backhaul and land mobility."
+      },
+      {
+        "field": "stage",
+        "quote": "Built on 5G NTN that lets satellites work as part of a 5G network. Designed to use operator spectrum where applicable. Planned in very low Earth orbit (VLEO), closer to users and designed to deorbit faster at end of life."
+      },
+      {
+        "field": "stage",
+        "quote": "A space layer that speaks 5G"
+      }
+    ],
+    "sourceUrl": "https://www.univity.global/"
+  },
+  {
+    "company": "Greenlyte",
+    "country": "Germany",
+    "website": "https://www.greenlyte.tech/",
+    "product": "LiquidSolar™, a fully electrified, modular platform producing carbon and hydrogen feedstocks for synthetic fuels",
+    "customers": null,
+    "stage": "scaling to commercial stage: first commercial carbon capture facility deploying in 2026, ahead of schedule",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "LiquidSolar™ is Greenlyte’s fully electrified, modular platform producing the carbon and hydrogen that synthetic fuels depend on."
+      },
+      {
+        "field": "product",
+        "quote": "By liquefying air, sun, and water into 99% pure fuel feedstocks, we enable synthetic fuels that reach cost parity with fossil fuels, unlocking a future of energy independence, resilience, and scalable decarbonization."
+      },
+      {
+        "field": "stage",
+        "quote": "Latest news from the field"
+      },
+      {
+        "field": "stage",
+        "quote": "Greenlyte Accelerates to Commercial Scale: 2026 Deployment Ahead of Schedule"
+      }
+    ],
+    "sourceUrl": "https://www.greenlyte.tech/"
+  },
+  {
+    "company": "Pulsetrain",
+    "country": "Germany",
+    "website": "https://www.pulsetrain.com/",
+    "product": "software-defined in-battery power electronics combining BMS, inverter and charger for electric powertrains",
+    "customers": null,
+    "stage": null,
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "At Pulsetrain we are reinventing electric powertrains for next generation mobility."
+      },
+      {
+        "field": "product",
+        "quote": "We consolidate the Battery Management System (BMS), inverter, and charger into a single software-defined unit."
+      }
+    ],
+    "sourceUrl": "https://www.pulsetrain.com/"
+  },
+  {
+    "company": "SilOriX",
+    "country": "Germany",
+    "website": null,
+    "product": "electro-optic modulators based on silicon-organic hybrid photonics for high-speed data transmission",
+    "customers": null,
+    "stage": "start-up",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "Enhancing silicon photonics with advanced organic materials."
+      },
+      {
+        "field": "product",
+        "quote": "High-speed electro-optical interconnects for a digital tomorrow"
+      },
+      {
+        "field": "stage",
+        "quote": "SilOriX is a high-tech start-up with the focus to scale-up and commercialize efficient solutions for high speed data transmission."
+      }
+    ],
+    "sourceUrl": "https://www.silorix.com/"
+  },
+  {
+    "company": "Copprint",
+    "country": "Israel",
+    "website": "https://www.copprint.com/",
+    "product": "Nano Copper Inks for printed electronics",
+    "customers": null,
+    "stage": null,
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "Nano Copper Inks that outperform silver. Anything you can print with silver, copper can do better."
+      },
+      {
+        "field": "product",
+        "quote": "Copper vs. Silver for Printed Electronics"
+      }
+    ],
+    "sourceUrl": "https://www.copprint.com/"
+  },
+  {
+    "company": "Pangea",
+    "country": "Israel",
+    "website": "https://www.pangeabiomed.com/",
+    "product": "ENLIGHT, a tumor intelligence platform for precision oncology",
+    "customers": "medical institutions and research labs",
+    "stage": null,
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "ENLIGHT is Pangea’s proprietary tumor intelligence platform"
+      },
+      {
+        "field": "product",
+        "quote": "Enabling deeper understanding of how a tumor would respond to therapy. ENLIGHT looks beyond actionable genomic abnormalities by examining the molecular context in which targeted therapies operate."
+      },
+      {
+        "field": "customers",
+        "quote": "Pangea is trusted by and engages with some of the most advanced and innovative medical institutions and research labs."
+      }
+    ],
+    "sourceUrl": "https://www.pangeabiomed.com/"
+  },
+  {
+    "company": "identifAI",
+    "country": "Italy",
+    "website": "https://identifai.net/",
+    "product": "real-time deepfake detection of AI-generated images, video and synthetic voice",
+    "customers": "enterprises and security-conscious organisations, including developers, finance, government and KYC/fraud-prevention use cases",
+    "stage": null,
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "The Enterprise Standard for Deepfake Detection"
+      },
+      {
+        "field": "product",
+        "quote": "Real-time detection of AI-generated images, video and synthetic voice. Deepfake detection is a foundational infrastructure tool for the web."
+      },
+      {
+        "field": "customers",
+        "quote": "Why the world's most security-conscious organisations choose identifAI"
+      },
+      {
+        "field": "customers",
+        "quote": "API\n\nAll Verticals - Developers"
+      }
+    ],
+    "sourceUrl": "https://identifai.net/"
+  },
+  {
+    "company": "Planckian",
+    "country": "Italy",
+    "website": "https://www.planckian.co/",
+    "product": "quantum processors for large-scale quantum computers",
+    "customers": null,
+    "stage": null,
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "Planckian is building the foundational technology for large-scale quantum computers."
+      },
+      {
+        "field": "product",
+        "quote": "Our quantum processor integrates the established reliability of superconducting circuits with a groundbreaking approach to qubit control, enabling the development of highly scalable quantum computers."
+      }
+    ],
+    "sourceUrl": "https://www.planckian.co/"
+  },
+  {
+    "company": "Plantvoice",
+    "country": "Italy",
+    "website": null,
+    "product": "a sensor and app platform that monitors plant health through patented real-time sap analysis",
+    "customers": "farmers and growers, especially fruit and vineyard growers (orchards, vineyards, nurseries)",
+    "stage": "startup with a €500k funding round and active pilot collaborations with growers and research institutions",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "The first agronomic platform with patented sap analysis technology, integrating physiological, weather, and soil data."
+      },
+      {
+        "field": "product",
+        "quote": "Sensor & Device PLANTVOICE®\n the APP for diagnosing plant diseases**"
+      },
+      {
+        "field": "customers",
+        "quote": "PLANTVOICE® is the made in alps technology that helps farmers predict the quality of agricultural production and maximize crop yields:"
+      },
+      {
+        "field": "customers",
+        "quote": "Read what growers who’ve already chosen us have to say"
+      },
+      {
+        "field": "stage",
+        "quote": "Agritech Plantvoice secures a €500k round from La Gemma Venture, Creazione Impresa and Finispo (Salvi Vivai)"
+      },
+      {
+        "field": "stage",
+        "quote": "Funds bet on Planeat and Plantvoice"
+      }
+    ],
+    "sourceUrl": "https://plantvoice.farm/"
+  },
+  {
+    "company": "Cellbox Labs",
+    "country": "Latvia",
+    "website": "https://www.cellboxlabs.com/",
+    "product": "organ-on-chip technology",
+    "customers": null,
+    "stage": "secured up to €6.5 million in EIC Accelerator funding",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "Industrial Organ on Chip Technology"
+      },
+      {
+        "field": "product",
+        "quote": "Cellbox Labs brings automation to organ-on-chip technology, simplifying adoption while reducing costs, saving time, and eliminating setup complexity."
+      },
+      {
+        "field": "stage",
+        "quote": "Cellbox Labs Secures Up to €6.5 Million in EIC Accelerator Funding to Develop AI-Powered Organ on Chip Platform"
+      },
+      {
+        "field": "stage",
+        "quote": "Updates from Cellbox Labs"
+      }
+    ],
+    "sourceUrl": "https://www.cellboxlabs.com/"
+  },
+  {
+    "company": "CYSEC",
+    "country": "Luxembourg",
+    "website": "https://www.cysec.com/",
+    "product": "European cybersecurity for satellites, space infrastructure, and trusted ground compute",
+    "customers": "organizations operating at the extreme edge of infrastructure, from cloud and on-premises enterprises to satellite operators",
+    "stage": null,
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "European cybersecurity for satellites, space infrastructure, and trusted ground compute. Sovereign products built around ARCA Trusted OS, SATLINK and SATCOM."
+      },
+      {
+        "field": "product",
+        "quote": "CYSEC delivers the foundational security layer for critical workloads and links, ensuring mission critical protection across on premises environments, hyperscale clouds, and orbital assets."
+      },
+      {
+        "field": "customers",
+        "quote": "We secure the assets of organizations operating at the extreme edge of infrastructure from the ground to the orbital frontier, ensuring peak performance through AI optimization and future proofing through Post Quantum Cryptography (PQC)."
+      },
+      {
+        "field": "customers",
+        "quote": "Purpose-built for organizations that cannot afford ambiguity in their security architecture."
+      }
+    ],
+    "sourceUrl": "https://www.cysec.com/"
+  },
+  {
+    "company": "Back to Battery",
+    "country": "Netherlands",
+    "website": "https://www.back-to-battery.nl/",
+    "product": "patent-pending, closed-loop hydrometallurgical technology for high-purity CRM recovery",
+    "customers": null,
+    "stage": "validated pilot plant operations, following lab-scale validation",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "Successful Concept & Lab Validation"
+      },
+      {
+        "field": "product",
+        "quote": "We have successfully developed and validated our unique hydrometallurgical process at lab-scale. This phase confirmed the technical feasibility of our patent-pending, closed-loop technology for high-purity CRM recovery with zero waste."
+      },
+      {
+        "field": "stage",
+        "quote": "Successful Concept & Lab Validation"
+      },
+      {
+        "field": "stage",
+        "quote": "We have successfully developed and validated our unique hydrometallurgical process at lab-scale. This phase confirmed the technical feasibility of our patent-pending, closed-loop technology for high-purity CRM recovery with zero waste."
+      }
+    ],
+    "sourceUrl": "https://www.back-to-battery.nl/"
+  },
+  {
+    "company": "LeydenJar",
+    "country": "Netherlands",
+    "website": "https://www.leyden-jar.com/",
+    "product": "Silyte™ pure silicon anodes for Li-ion batteries",
+    "customers": "consumer electronics and mobility companies, including Fortune500 companies",
+    "stage": "deep tech scale-up company growing fast",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "With Silyte™ – LeydenJar’s pure silicon anodes"
+      },
+      {
+        "field": "product",
+        "quote": "LeydenJar creates Silyte™, the world’s most energy dense anode, enabling you to benefit from Li-ion batteries that are extremely powerful, small, and fast charging."
+      },
+      {
+        "field": "customers",
+        "quote": "Are you excited to help shape the future of battery technology while leading the way to the new age of consumer electronics and mobility? Do you want to work with an ambitious and entrepreneurial team and innovate with Fortune500 companies?"
+      },
+      {
+        "field": "stage",
+        "quote": "Join our deep tech scale-up company where you have the opportunity to directly contribute to a future full of energy."
+      },
+      {
+        "field": "stage",
+        "quote": "Our company grows fast. We welcome brilliant minds that are eager to disrupt the market."
+      }
+    ],
+    "sourceUrl": "https://www.leyden-jar.com/"
+  },
+  {
+    "company": "EcoBean",
+    "country": "Poland",
+    "website": "https://www.ecobean.pl/",
+    "product": "bio-based ingredients made from spent coffee grounds",
+    "customers": "the coffee industry and companies in sectors like beauty, food, and packaging",
+    "stage": null,
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "At EcoBean, we fully valorize spent coffee grounds, transforming waste into high-value, bio-based ingredients."
+      },
+      {
+        "field": "product",
+        "quote": "We turn coffee waste into **sustainable** chemicals."
+      },
+      {
+        "field": "customers",
+        "quote": "These go on to power products in sectors like beauty, food, packaging, and more."
+      },
+      {
+        "field": "customers",
+        "quote": "Use EcoBean solution to cut waste and turn Spent Coffee Grounds into in-demand, high-value ingredients that unlock new revenue streams."
+      }
+    ],
+    "sourceUrl": "https://www.ecobean.pl/"
+  },
+  {
+    "company": "Seamoretech",
+    "country": "Portugal",
+    "website": "https://www.seamoretech.com/",
+    "product": "technology that turns desalination brine into freshwater and Critical Raw Materials",
+    "customers": "industries worldwide",
+    "stage": "pilot projects",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "Seamoretech turns desalination brine into freshwater and Critical Raw Materials, transforming a costly liability into a strategic resource for industries worldwide."
+      },
+      {
+        "field": "customers",
+        "quote": "Seamoretech turns desalination brine into freshwater and Critical Raw Materials, transforming a costly liability into a strategic resource for industries worldwide."
+      },
+      {
+        "field": "customers",
+        "quote": "We supply minerals that are strategic across a wide range of sectors, and can tailor their purity and characteristics to your industry's exact requirements."
+      },
+      {
+        "field": "stage",
+        "quote": "Follow our progress across mineral recovery, desalination, pilot projects, research partnerships and industrial deployment."
+      }
+    ],
+    "sourceUrl": "https://www.seamoretech.com/"
+  },
+  {
+    "company": "Matteco",
+    "country": "Spain",
+    "website": "https://matteco.com/",
+    "product": "next generation catalysts and electrodes for green hydrogen production",
+    "customers": "global industrial customers",
+    "stage": "production — operates a Modular Advanced Materials Factory ready to scale up volumes as demand grows",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "Next generation catalysts  \n& electrodes for green  \nhydrogen production"
+      },
+      {
+        "field": "product",
+        "quote": "We are at the forefront of pioneering next generation catalysts and electrodes for  \ngreen hydrogen production,  \nin a path towards accelerating decarbonization of the  \nglobal economy."
+      },
+      {
+        "field": "customers",
+        "quote": "Here, the company is rapidly expanding its cutting-edge green hydrogen technology to meet the growing demand of its global industrial customers."
+      },
+      {
+        "field": "customers",
+        "quote": "Modular facilities powering global green hydrogen expansion"
+      },
+      {
+        "field": "stage",
+        "quote": "Located in Valencia (Spain), Matteco’s Modular Advanced Materials Factory extends over 10,000 square meters and is ready to scale up in volumes and product sizes as demand grows."
+      },
+      {
+        "field": "stage",
+        "quote": "Here, the company is rapidly expanding its cutting-edge green hydrogen technology to meet the growing demand of its global industrial customers."
+      }
+    ],
+    "sourceUrl": "https://matteco.com/"
+  },
+  {
+    "company": "AlixLabs",
+    "country": "Sweden",
+    "website": "https://www.alixlabs.com/",
+    "product": "ALE (Atomic Layer Etch) equipment for next-generation semiconductor manufacturing",
+    "customers": "makers of leading-edge chips",
+    "stage": "beta phase",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "We are the world's only pure-play ALE (Atomic Layer Etch) company, developing breakthrough equipment for next-generation semiconductor manufacturing and the hardware to bring it to industrial scale."
+      },
+      {
+        "field": "product",
+        "quote": "At the heart of APS™ sits our very own tool - the Sax Forma."
+      },
+      {
+        "field": "customers",
+        "quote": "Our ALE-based Atomic Pitch Splitting technology (APS™) replaces multiple patterning steps with one process, cutting costs by up to 50%. This helps both boost yield as well as lowering production costs of leading-edge chips."
+      },
+      {
+        "field": "stage",
+        "quote": "At the heart of APS™ sits our very own tool - the Sax Forma. The tool is currently in its beta phase, with a mass-production ready gamma design slated for 2028."
+      }
+    ],
+    "sourceUrl": "https://www.alixlabs.com/"
+  },
+  {
+    "company": "Asgard Therapeutics",
+    "country": "Sweden",
+    "website": "https://www.asgardthx.com/",
+    "product": "direct cell reprogramming technologies to develop cancer immunotherapies",
+    "customers": null,
+    "stage": null,
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "Asgard Therapeutics is a Swedish private biotech company exploring direct cell reprogramming technologies to develop ground-breaking cancer immunotherapies."
+      },
+      {
+        "field": "product",
+        "quote": "Incorporated as a spin-off from Lund University, Asgard is pioneering gene therapy approaches with the proprietary lead program AT-108, designed to set in motion immune responses mediated by the biological properties of professional antigen presenting cells."
+      }
+    ],
+    "sourceUrl": "https://www.asgardthx.com/"
+  },
+  {
+    "company": "Modvion",
+    "country": "Sweden",
+    "website": "https://www.modvion.com/",
+    "product": "wooden wind turbine towers",
+    "customers": "energy producers and wind power companies",
+    "stage": "commercial installation; signed a grant agreement with the European Commission under the EU Innovation Fund for up to €39.1 million",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "Wooden wind turbine towers are the solution to near future problems."
+      },
+      {
+        "field": "product",
+        "quote": "Modvion towers are built from laminated veneer lumber, an engineered wood that is strong and light."
+      },
+      {
+        "field": "customers",
+        "quote": "The extra height squeezes the margins to the point that energy producers end up choosing shorter, less-efficient, towers."
+      },
+      {
+        "field": "customers",
+        "quote": "We have bold ambitions to scale this concept globally. The wind energy market is huge, and it’s just the beginning."
+      },
+      {
+        "field": "stage",
+        "quote": "Explore our commercial installation: An ordinary wind turbine tower – on the outside."
+      },
+      {
+        "field": "stage",
+        "quote": "Modvion has signed a grant agreement with the European Commission under the EU Innovation Fund for up to €39.1 million. The funding is to scale..."
+      }
+    ],
+    "sourceUrl": "https://www.modvion.com/"
+  },
+  {
+    "company": "Oxyle",
+    "country": "Switzerland",
+    "website": null,
+    "product": "PFAS destruction systems that permanently eliminate PFAS from water",
+    "customers": "industrial and remediation operators",
+    "stage": "pilot units deployed in the field with customer trials",
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "We engineer PFAS destruction systems that permanently eliminate PFAS from water, including the short- and ultra-short-chain compounds that most technologies don’t address."
+      },
+      {
+        "field": "product",
+        "quote": "Tailored PFAS destruction systems, engineered to permanently eliminate the most challenging PFAS from your water."
+      },
+      {
+        "field": "customers",
+        "quote": "For industrial and remediation operators who want future-ready PFAS management."
+      },
+      {
+        "field": "customers",
+        "quote": "Oxyle’s systems are designed for contaminated groundwater and industrial wastewater, especially where short- and ultra-short-chain PFAS are present. We work across sectors including chemicals, pharmaceuticals, agrochemicals, plastics, semiconductor manufacturing, waste management, construction, remediation of groundwater and AFFF sites and more."
+      },
+      {
+        "field": "stage",
+        "quote": "Containerized pilot unit interior."
+      },
+      {
+        "field": "stage",
+        "quote": "Proven PerformanceField validated"
+      }
+    ],
+    "sourceUrl": "https://oxyle.com/"
+  },
+  {
+    "company": "Unbound Potential",
+    "country": "Switzerland",
+    "website": "https://unbound-potential.com/",
+    "product": "membrane-less redox flow battery",
+    "customers": "renewable energy / stationary storage",
+    "stage": null,
+    "evidence": [
+      {
+        "field": "product",
+        "quote": "We built it: a membrane-less redox flow battery with significantly lower stack costs, organic electrolytes, designed for high speed manufacturing."
+      },
+      {
+        "field": "product",
+        "quote": "We built it: a membrane-less redox flow battery with 50% lower stack costs, organic electrolytes, designed for high speed manufacturing."
+      },
+      {
+        "field": "customers",
+        "quote": "Renewables need storage that scales - fast."
+      }
+    ],
+    "sourceUrl": "https://unbound-potential.com/"
+  }
+]
