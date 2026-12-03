@@ -40,7 +40,11 @@ Shared instructions for every coding agent working on this repo (Claude Code, Ki
 - Tests: `npm test` (vitest; uses mock data and an in-memory database).
 - Type check: `npx next typegen && npx tsc --noEmit`.
 - Data source: `DATA_MODE=mock` (default), `DATA_MODE=live` (Keenable + Claude), or `DEMO_OFFLINE=1` (reads `data/cache/`).
-- Agent access (MCP): with the dev server running, `claude mcp add --transport http grant-verdict http://localhost:3000/api/mcp` (add `--header "x-api-key: $AGENT_API_KEY"` if `AGENT_API_KEY` is set). Tools: `find_calls`, `get_verdict` (1 credit), `buy_credits`, `get_balance`.
+- Agent access (MCP): with the dev server running, `claude mcp add --transport http grant-verdict http://localhost:3000/api/mcp` (add `--header "x-api-key: $AGENT_API_KEY"` if `AGENT_API_KEY` is set). Tools: `find_calls`, `get_verdict` (1 credit), `buy_credits`, `watch_call`, `get_balance`.
+- Claude backend: `LLM_BACKEND=cli` uses the local Claude Code login (development), `LLM_BACKEND=api` uses `ANTHROPIC_API_KEY` (hosting). Empty = api when the key is set, else cli.
+- Offline cache for the demo company: `npm run cache:demo -- https://kokorosf.github.io/kaukovahti/` (writes `data/cache/`).
+- Backtests (need Keenable Time Machine): `npx tsx --env-file=.env.local scripts/backtest-odds.ts` (odds shown before a round vs actual) and `scripts/backtest.ts` (EIC winners vs should-not-qualify, as of 15 April 2026). Reports in `research/backtest-*.md`.
+- Winners table (Keenable SELECT, about 1 minute per call): `npx tsx --env-file=.env.local scripts/winners-table.ts <callId>` (writes `data/winners/`).
 
 ## Stack notes
 
