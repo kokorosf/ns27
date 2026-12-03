@@ -243,3 +243,6 @@ CLAUDE.local.md
 *.db-wal
 *.db-shm
 /coverage
+
+# Playwright MCP snapshots and logs (local only)
+.playwright-mcp/
