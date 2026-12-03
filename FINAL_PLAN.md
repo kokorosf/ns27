@@ -351,6 +351,9 @@ Task-by-task detail for coding agents: shared types, endpoints, tests and the ow
 3. **Keenable or Claude errors or times out mid-verdict.** Expected: credit refunded, 503, the UI offers a retry, and the balance is unchanged. Pinned in B2 (`buildVerdict throws → refund`).
 4. **A 402 or refund response accidentally includes paid fields, or the free scan leaks them.** Expected: those bodies contain none of the paid keys. Pinned in B2 and A2 (`no paid keys`).
 5. **A bad URL is pasted (no scheme, not http(s), unreachable).** Expected: 400 with a readable message, no crash. Pinned in A2 (`rejects invalid url`).
+6. **CREEM fails the refund of an unverified or failed verdict.** Expected: retried; the user is told "refunded" only if CREEM confirmed it, otherwise that it is pending; the pending refund completes on the next unlock or usage-page load. Pinned in `tests/payments.test.ts` (`CREEM keeps failing the refund`).
+7. **A pack is refunded or charged back at CREEM.** Expected: its unspent credits are taken back once per refund id (a partial refund takes the same share), never below zero, shown as "Pack refunded". Pinned in `tests/payments.test.ts` (`refund.created takes the pack's credits back once`); checked with a real test-mode refund on 3 December.
+8. **Someone else on the shared demo wallet opens "Invoices and receipts".** Expected: 404; only the browser that paid (httpOnly cookie from the return page) reaches the buyer's CREEM portal. Pinned in `tests/payments.test.ts` (`only the browser that paid`).
 
 ## Credits live in CREEM (corrected about 11:20)
 
