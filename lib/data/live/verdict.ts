@@ -26,7 +26,7 @@ const RulesSchema = z.object({
         .enum(["fact", "condition"])
         .nullable()
         .describe(
-          'unclear rules only: "fact" = a fact about the company that one question settles (size, country, legal form, TRL, revenue, age, earlier funding); "condition" = something the company must arrange or do (partners, a letter of intent, financing, a budget plan). null for pass or fail',
+          'unclear rules only: "fact" = a fact about the company that one question settles (size, country, legal form, TRL, revenue, age, earlier funding, other pending applications); "condition" = something the company must obtain or arrange with others (partners, a letter of intent, secured co-financing). Grant caps, project cost ranges and durations are neither: leave those rules out. null for pass or fail',
         ),
       why: z
         .string()
@@ -188,7 +188,7 @@ List between 4 and 8 of the call's eligibility rules and hard requirements, most
 - exclusions (companies in difficulty, previous winners, sectors not funded)
 For each rule, quote the funder's exact words from a CALL PAGE: one sentence or list item, copied character for character. Do not paraphrase, translate, shorten mid-sentence or fix typos. If you cannot quote a rule, leave it out.
 Status: pass if the website, the official register or the public financials show the company meets it; fail if they show it doesn't; unclear if they don't say. In "why", name which of these you used.
-Requirements about the application itself (how and where to submit, page limits, project duration, which module or topic to choose, documents to attach) are not facts about the company: never mark them pass. Leave them out, or mark them unclear and say what the applicant must do.
+Requirements about the application itself (how and where to submit, page limits, project duration, which module or topic to choose, documents to attach) and the funding's own design (maximum or minimum grant, equity ranges, funding rates, project cost ranges) are not facts about the company: never mark them pass, and leave them out of the list. Mention them under effort if they matter.
 A mandatory requirement the company must already have in place to apply (a consortium with partners in other countries, a co-applicant) is fail when the website names no such partners: say what is missing and how to get it. Something only encouraged or recommended is never fail, at most unclear.
 Effort: break the hours down by part of the work, and label them as estimates.
 For every fail or unclear rule, add "ask": the one question a consultant would ask the client on the first call to settle it. If the NOTE says the call has closed, ask about preparing for the next edition (partners, budget, documents), never about the closed round's deadlines or submissions. Pick the input that fits the answer: yesno for a yes/no fact (set passIf); number for a count or amount with a limit in the rule (staff, budget in EUR, TRL; set op and threshold, and min/max when a slider makes sense); choice for 2-4 distinct answers that lead to different outcomes; text only when nothing else fits.
