@@ -151,6 +151,16 @@ Keenable found every source below in 1–2 seconds per query, including a PDF an
 - **EIC 2027 dates and budget** (EIC Work Programme 2027 info day PDF): Accelerator €578M, full-proposal cut-offs **20 January, 17 March, 1 September, 4 November 2027**; the four Challenges share €150M (Smart Cities €50M). Grant below €2.5M, generally 70% of eligible costs, plus optional equity €1–10M (evolutioneurope.eu).
 - **Business Finland demand** (news, 22 June 2026): a record **"over €800 million"** applied for in the first half of 2026, almost as much as all of 2025; **"about 60% of companies' funding applications" got a positive decision**; some approvals pushed to January 2027; the 2027 budget rises to almost €1 billion. Pitch line: *more money and more applicants, so choosing the right call matters more.*
 
+### Round 5 (11:30): real "winners like you" for the CETP card
+
+Details and links in `research/cetp-district-heating-winners.md`.
+
+- **Three funded CETP projects in district heating:** TRAINING (2022, NTNU-led, Norway, Sweden and Germany, €1.63M), **REBUILT (2023, led by VTT Finland**, Finland, Norway and Germany, €2.15M), NewHeatIntegrated (2022, Fraunhofer-led, with a Finnish partner, €1.28M). DUT's PEDPower (2025, VTT-led) is also about district heating and waste heat.
+- **The closest company to our sample: Utilifeed (Sweden)**, an "AI-powered digital twin" for district heating. It was a **partner** in TRAINING; earlier it had a **Vinnova grant of SEK 300,000 (2017–18)**.
+- **The insight the card can show:** winners like you **joined a research-institute-led consortium** (NTNU, VTT, Fraunhofer) with 3 countries, and got a **small national grant first**. Verdict line: *"Don't apply alone: join a VTT-led consortium, start partner talks now for the June 2027 call."* This turns "winners like you" from a list into advice, which GrantMatcher's odds adjustment doesn't do.
+- **Business Finland money in this module:** €5M (CETP 2025 funding overview). **Effort:** pre-proposal max 10 pages, then a full proposal with IPR, data management, gender and risk sections.
+- **National data beyond Finland:** Vinnova publishes funded projects (coordinator, amount, dates) on its own pages, which Keenable reads. Same "national data nobody else shows" edge for Sweden.
+
 **What this means for the demo:** the second call should be **CETP (Heating and cooling module)**. It has a full funnel with real numbers, a module that fits our sample company, a Finnish funding route through Business Finland, and a Finnish lookalike winner (Polar Night Energy). It also has a rule our sample company **fails or can't confirm**: CETP needs a **transnational consortium**, which makes a good "don't apply yet: find partners first" verdict. The 2026 call closed on 8 October 2026 (see round 4), so the verdict becomes "opens again around June 2027: find partners now".
 
 ## Demo
