@@ -36,7 +36,7 @@ Effort              ~120 h (short proposal, full proposal, pitch video, intervie
 
 € per hour = amount × success rate ÷ effort hours. For EIC: €2.5M × 35/453 ÷ 120 h ≈ €1,610. The rule quotes, dates and hours above are placeholders until we run the real pages.
 
-## The edge (revised at about 11:50 after finding GrantMatcher)
+## The edge (revised at about 11:10 after finding GrantMatcher)
 
 > **Correction for the team:** our earlier claim "no European grant tool shows past winners next to an open call" is **false**. **GrantMatcher** (https://grantmatcher.eu, checked today) shows success odds from past rounds "adjusted for how closely you resemble past winners", "Similar funded projects per match", and "A source behind every number", with a €149/month plan for grant consultants. For **EU programmes** (Horizon Europe, EIC, LIFE, Innovation Fund…) it already does most of our card. Details below.
 
@@ -114,7 +114,7 @@ Full check with screenshots in `research/eunita-competitor-check.md`. Short vers
 - **Keenable Time Machine** is Early Access and must be switched on per organisation; until then every call returns 403 "Feature not enabled" (Alex confirmed the 403 with our key). Endpoints `/v1/time-machine/search`, `/fetch`, `/versions`, parameter `as_of` (RFC 3339). Ask at the 11:30 workshop.
 - Normal `/v1/search` has `query_time`, which only hides pages found after a date. **It is not Time Machine.**
 - **Keenable SELECT** is MCP only, at `https://select.keenable.ai/mcp`, about $0.10 per query. No REST endpoint, so the server calls it as an MCP client. Alex's test: 10 of 11 winners profiled in 26 s for $0.10.
-- **CREEM credits (corrected about 12:20):** CREEM **has** a REST Customer Credits API, so CREEM holds the balance. Create an account per customer, then `credit` / `debit` with a required `idempotency_key` (debit below zero → `insufficient_balance`), `reverse` a debit to refund it, and `entries` for the full history (a usage page for free). Exact calls are in `PROJECT_CONTEXT.md` under CREEM. My earlier "no REST credits API" note was wrong.
+- **CREEM credits (corrected about 11:20):** CREEM **has** a REST Customer Credits API, so CREEM holds the balance. Create an account per customer, then `credit` / `debit` with a required `idempotency_key` (debit below zero → `insufficient_balance`), `reverse` a debit to refund it, and `entries` for the full history (a usage page for free). Exact calls are in `PROJECT_CONTEXT.md` under CREEM. My earlier "no REST credits API" note was wrong.
 - **CREEM Agentic Marketplace:** agents search listings and buy; invitation only. A credit-pack product with the customer-credits add-on puts credits on the buyer's CREEM account, and our API debits them. **This is the "agent that sells to agents" story with no extra payment code. Ask CREEM staff to switch it on for our test store.**
 - **CREEM checkout:** `POST https://test-api.creem.io/v1/checkouts` with `product_id`, `request_id`, `success_url`, `metadata`; response has `checkout_url`. Webhook header `creem-signature` = HMAC-SHA256 hex of the raw body. Event `checkout.completed`.
 
@@ -135,7 +135,7 @@ Keenable found every source below in 1–2 seconds per query, including a PDF an
   - **EU Innovation Fund's first SME call** (Business Finland news, 17 November 2026): grants for clean-transition investments.
   - Alex's creative-industries call (30 November 2026 – 1 March 2027, €9M) is real but doesn't fit a cleantech company.
 
-### Round 3 (about 12:00): national and partnership calls have published numbers
+### Round 3 (about 11:15): national and partnership calls have published numbers
 
 - **CETPartnership Joint Call 2025** (official news, 2 July 2026): **378 pre-proposals → 121 invited → 109 eligible → 50 funded** (about 13% from the first stage, 46% of eligible full proposals). "Call Module 6 (**Heating and cooling technologies**)" is one of the three modules with the most funded projects. Each funded project has its own page with its call module on https://cetpartnership.eu/projects, so a winners table can be built with SELECT. Business Finland funds the Finnish partners (2026 call: €5M for Finnish parties, €200k–800k each). Source: https://cetpartnership.eu/news/cetpartnership-selects-projects-for-funding-under-joint-call-2025
 - **DUT Call 2025** (official news, July 2026): **244 applications asking ~€278M → 102 invited → 39 funded (~€46M)**, about 16%. All 39 project names are listed on the page. Source: https://dutpartnership.eu/news/39-projects-suggested-funding-dut-call-2025
@@ -143,7 +143,7 @@ Keenable found every source below in 1–2 seconds per query, including a PDF an
 - **A real Finnish "winner like you" for a district-heating company: Polar Night Energy** (sand-battery heat storage for district heating networks, e.g. with Lahti Energia). It ran a **€4.2M R&D project, half covered by a Business Finland grant** (polarnightenergy.com, electricityinfo.org), and took part in **NewSETS**, funded through ERA-Net SES, the programme that came before CETP. Business Finland also features it as a case study (21 May 2025).
 - **Business Finland funding database** (https://tietopankki.businessfinland.fi/anonymous/extensions/projectfunding/projectfunding.html): every funding decision 2016–2026 at project level, filterable by sector and region, with **XLS and CSV export**. It's an interactive app that Keenable can't read, so the plan is to **download the CSV once** (energy and cleantech sectors), load it into SQLite, and use it for "Winners like you" on Finnish calls. Nobody else uses this data next to a call.
 
-### Round 4 (about 12:20): call status, rules and demand
+### Round 4 (about 11:20): call status, rules and demand
 
 - **CETP 2026 call has closed** (8 June – 8 October 2026, Business Finland page). It's the partnership's **fifth yearly call** and opened in June both in 2025 and 2026. So for our sample company the verdict is **"Opens again around June 2027: find partners now"**. That shows "calls that aren't open yet" from published pages, without Time Machine. Business Finland rules for Finnish companies in CETP: "for SMEs, at least EUR 100,000" project budget, "has secured total financing for the duration of the project", maximum 36 months, consortium required.
 - **DUT Call 2026** opened 1 September 2026 (fifth DUT call; tacr.gov.cz, errin.eu). Deadline still to check.
@@ -151,7 +151,7 @@ Keenable found every source below in 1–2 seconds per query, including a PDF an
 - **EIC 2027 dates and budget** (EIC Work Programme 2027 info day PDF): Accelerator €578M, full-proposal cut-offs **20 January, 17 March, 1 September, 4 November 2027**; the four Challenges share €150M (Smart Cities €50M). Grant below €2.5M, generally 70% of eligible costs, plus optional equity €1–10M (evolutioneurope.eu).
 - **Business Finland demand** (news, 22 June 2026): a record **"over €800 million"** applied for in the first half of 2026, almost as much as all of 2025; **"about 60% of companies' funding applications" got a positive decision**; some approvals pushed to January 2027; the 2027 budget rises to almost €1 billion. Pitch line: *more money and more applicants, so choosing the right call matters more.*
 
-### Round 5 (11:30): real "winners like you" for the CETP card
+### Round 5 (about 11:25): real "winners like you" for the CETP card
 
 Details and links in `research/cetp-district-heating-winners.md`.
 
@@ -161,7 +161,7 @@ Details and links in `research/cetp-district-heating-winners.md`.
 - **Business Finland money in this module:** €5M (CETP 2025 funding overview). **Effort:** pre-proposal max 10 pages, then a full proposal with IPR, data management, gender and risk sections.
 - **National data beyond Finland:** Vinnova publishes funded projects (coordinator, amount, dates) on its own pages, which Keenable reads. Same "national data nobody else shows" edge for Sweden.
 
-### Round 6 (11:45): effective deadline and hours, for Koko's ideas 2 and 4
+### Round 6 (about 11:30): effective deadline and hours, for Koko's ideas 2 and 4
 
 **Effective deadline for EIC (Koko's idea 4), with real dates:**
 - Rules (EIC Work Programme 2027 info day PDF): short proposals "submitted anytime (batches every month - reply within 4-6 weeks of batching date)"; full proposals at the cut-offs 20 January, 17 March, 1 September, 4 November 2027, and only "with a GO in hand" (EUnita's 2027 analysis). The last short-proposal batch was **1 December 2026** (EUnita).

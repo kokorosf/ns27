@@ -42,7 +42,7 @@
 4. **A 402 or refund response accidentally includes paid fields, or the free scan leaks them.** Expected: those bodies contain none of the paid keys. Pinned in B2 and A2 (`no paid keys`).
 5. **A bad URL is pasted (no scheme, not http(s), unreachable).** Expected: 400 with a readable message, no crash. Pinned in A2 (`rejects invalid url`).
 
-## Credits live in CREEM (corrected about 12:20)
+## Credits live in CREEM (corrected about 11:20)
 
 CREEM has a REST Customer Credits API (exact calls in `PROJECT_CONTEXT.md` under CREEM). **CREEM's credit account is the source of truth for the balance.** `lib/credits/ledger.ts` is a thin wrapper over it. SQLite only maps our user to the CREEM customer and credit account, and records which verdicts were unlocked. Idempotency comes from CREEM's required `idempotency_key`; refunds use CREEM's `reverse`.
 

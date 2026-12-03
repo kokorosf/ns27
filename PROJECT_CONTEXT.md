@@ -36,7 +36,7 @@ The user pastes a startup's website and gets a free list of open funding calls t
 ## Why it's different
 
 - The rules say who may apply; past winners show who actually gets picked.
-- **Correction (3 December, 11:50):** GrantMatcher (https://grantmatcher.eu) already shows past winners and odds for **EU programmes**, with a €149/month consultant plan. It does **not** cover national calls outside Spain, Portugal, France and Germany, and gives no odds for national calls. See the competitor section in `oliverplan.md`. Don't claim "nobody shows past winners".
+- **Correction (3 December, about 11:10):** GrantMatcher (https://grantmatcher.eu) already shows past winners and odds for **EU programmes**, with a €149/month consultant plan. It does **not** cover national calls outside Spain, Portugal, France and Germany, and gives no odds for national calls. See the competitor section in `oliverplan.md`. Don't claim "nobody shows past winners".
 - Competitors sell subscriptions, while we sell one check at a time. Granter's Grants Radar costs €100 a month, stops at 3 users and 3 projects, and names no sources.
 - Past-winner data only exists for the US so far: Instrumentl's peer prospecting, GrantWatch's recipient search and Granted's past-winner data all cover US nonprofits or US federal grants.
 - Matching, deadline alerts and AI drafting are standard everywhere, so don't lead with them.
@@ -64,7 +64,7 @@ Grant consultants who work on success fees come first, then incubators. Every cl
 - Customers buy prepaid credits at a hosted checkout. One verdict check costs one credit, about €5.
 - The credit is refunded automatically if we can't verify the verdict, for example when no source is found for the rules.
 - An AI assistant can call the same check through the API or an MCP tool and pay with the same credits.
-- **Credits (corrected 3 December, about 12:20, after reading the docs):** CREEM **does** have a REST Customer Credits API, so **CREEM holds the credit balance** (an earlier note here said it didn't; that was wrong). Docs: https://docs.creem.io/features/customer-credits/introduction.md, `/accounts.md`, `/transactions.md`. Test mode base URL `https://test-api.creem.io`.
+- **Credits (corrected 3 December, about 11:20, after reading the docs):** CREEM **does** have a REST Customer Credits API, so **CREEM holds the credit balance** (an earlier note here said it didn't; that was wrong). Docs: https://docs.creem.io/features/customer-credits/introduction.md, `/accounts.md`, `/transactions.md`. Test mode base URL `https://test-api.creem.io`.
   - `POST /v1/customer-credits/accounts` `{customer_id, name?, unit_label?, initial_balance?}` → `{id: "cca_…"}`. Needs a CREEM `customer_id` (from the first `checkout.completed`).
   - `POST /v1/customer-credits/accounts/{id}/credit` and `/debit` `{amount: "1", reference, idempotency_key}` (all three required; amount is a string). A debit below zero returns `insufficient_balance`. Same key + same body = original result (`X-Idempotent-Replay: true`); same key + different body = 409.
   - `POST /v1/customer-credits/accounts/{id}/reverse` `{transaction_id}`: refund a debit. Idempotent.
