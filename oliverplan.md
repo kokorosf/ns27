@@ -151,6 +151,35 @@ Keenable found every source below in 1–2 seconds per query, including a PDF an
 - **EIC 2027 dates and budget** (EIC Work Programme 2027 info day PDF): Accelerator €578M, full-proposal cut-offs **20 January, 17 March, 1 September, 4 November 2027**; the four Challenges share €150M (Smart Cities €50M). Grant below €2.5M, generally 70% of eligible costs, plus optional equity €1–10M (evolutioneurope.eu).
 - **Business Finland demand** (news, 22 June 2026): a record **"over €800 million"** applied for in the first half of 2026, almost as much as all of 2025; **"about 60% of companies' funding applications" got a positive decision**; some approvals pushed to January 2027; the 2027 budget rises to almost €1 billion. Pitch line: *more money and more applicants, so choosing the right call matters more.*
 
+### Round 5 (11:30): real "winners like you" for the CETP card
+
+Details and links in `research/cetp-district-heating-winners.md`.
+
+- **Three funded CETP projects in district heating:** TRAINING (2022, NTNU-led, Norway, Sweden and Germany, €1.63M), **REBUILT (2023, led by VTT Finland**, Finland, Norway and Germany, €2.15M), NewHeatIntegrated (2022, Fraunhofer-led, with a Finnish partner, €1.28M). DUT's PEDPower (2025, VTT-led) is also about district heating and waste heat.
+- **The closest company to our sample: Utilifeed (Sweden)**, an "AI-powered digital twin" for district heating. It was a **partner** in TRAINING; earlier it had a **Vinnova grant of SEK 300,000 (2017–18)**.
+- **The insight the card can show:** winners like you **joined a research-institute-led consortium** (NTNU, VTT, Fraunhofer) with 3 countries, and got a **small national grant first**. Verdict line: *"Don't apply alone: join a VTT-led consortium, start partner talks now for the June 2027 call."* This turns "winners like you" from a list into advice, which GrantMatcher's odds adjustment doesn't do.
+- **Business Finland money in this module:** €5M (CETP 2025 funding overview). **Effort:** pre-proposal max 10 pages, then a full proposal with IPR, data management, gender and risk sections.
+- **National data beyond Finland:** Vinnova publishes funded projects (coordinator, amount, dates) on its own pages, which Keenable reads. Same "national data nobody else shows" edge for Sweden.
+
+### Round 6 (11:45): effective deadline and hours, for Koko's ideas 2 and 4
+
+**Effective deadline for EIC (Koko's idea 4), with real dates:**
+- Rules (EIC Work Programme 2027 info day PDF): short proposals "submitted anytime (batches every month - reply within 4-6 weeks of batching date)"; full proposals at the cut-offs 20 January, 17 March, 1 September, 4 November 2027, and only "with a GO in hand" (EUnita's 2027 analysis). The last short-proposal batch was **1 December 2026** (EUnita).
+- **Our calculation:** a company starting today (3 December) misses the 1 December batch. The next batch is 1 January 2027, with a reply between about 29 January and 12 February, which is after 20 January. So **20 January is already out of reach**; the realistic target is **17 March 2027**, with the short proposal in **before the 1 January batch (29 days from today)**.
+- Card line: *"Stated deadline: 20 Jan 2027 (48 days). Effective: 17 Mar 2027, short proposal due before 1 Jan (29 days)."* Mark it "(derived)", as Koko suggests.
+
+**Effort in hours (Koko's idea 2):** published estimates vary widely, so the card should show a range and the working.
+- EIC Accelerator: "can easily consume **300-500 hours**" (grantalist.com, first-person article); "**120 to 200 founder hours** per serious proposal… an estimate, not a published figure" (startupik.com); "6 weeks could be considered a minimum" for a 30-page EIC document (emdesk.com). Consultant quotes around **€20,000** (LinkedIn article by a founder who declined).
+- EIC documents to price per item: short proposal (Part B max 10 pages, 10 slides, 3-minute video), full proposal (20-page form, pitch deck, implementation plan, financial template, lump-sum budget table, Freedom to Operate analysis, letters of intent, CVs), jury interview in Brussels (travel not reimbursed). Sources: EIC page, ipernovation.eu (a verified EIC evaluator).
+- Extra costs the EIC never pays back: a consultant's success fee "is not an eligible cost"; jury travel isn't reimbursed (ipernovation.eu citing the EIC Board and the Guide for Applicants).
+- CETP: pre-proposal max 10 pages, then a full proposal; consortium work adds time.
+- Business Finland: "one to three months from first conversation to a submission-ready application" (brnsftcapital.com, a Finnish grant consultancy for AI projects).
+- **€ per hour, recalculated with a 250-hour midpoint:** €2.5M × 7.7% ÷ 250 h ≈ **€770 per hour of writing** (my earlier 120 h gave ~€1,600; show the range).
+
+**Pain signal for the pitch:** the European Commission's interim evaluation of Horizon Europe found that **44% of applicants consider their application costs disproportionate** (Science|Business "Data Corner", from the search snippet; the article itself didn't load, so recheck before it goes on a slide).
+
+**A possible first customer:** brnsftcapital.com is a Finnish consultancy that writes Business Finland applications for AI projects and blogs about whether consultants are "worth the fee", exactly the people who screen prospects before taking them on.
+
 **What this means for the demo:** the second call should be **CETP (Heating and cooling module)**. It has a full funnel with real numbers, a module that fits our sample company, a Finnish funding route through Business Finland, and a Finnish lookalike winner (Polar Night Energy). It also has a rule our sample company **fails or can't confirm**: CETP needs a **transnational consortium**, which makes a good "don't apply yet: find partners first" verdict. The 2026 call closed on 8 October 2026 (see round 4), so the verdict becomes "opens again around June 2027: find partners now".
 
 ## Demo
