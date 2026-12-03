@@ -134,10 +134,22 @@ Keenable found every source below in 1–2 seconds per query, including a PDF an
   - **EU Innovation Fund's first SME call** (Business Finland news, 17 November 2026): grants for clean-transition investments.
   - Alex's creative-industries call (30 November 2026 – 1 March 2027, €9M) is real but doesn't fit a cleantech company.
 
+### Round 3 (about 12:00): national and partnership calls have published numbers
+
+- **CETPartnership Joint Call 2025** (official news, 2 July 2026): **378 pre-proposals → 121 invited → 109 eligible → 50 funded** (about 13% from the first stage, 46% of eligible full proposals). "Call Module 6 (**Heating and cooling technologies**)" is one of the three modules with the most funded projects. Each funded project has its own page with its call module on https://cetpartnership.eu/projects, so a winners table can be built with SELECT. Business Finland funds the Finnish partners (2026 call: €5M for Finnish parties, €200k–800k each). Source: https://cetpartnership.eu/news/cetpartnership-selects-projects-for-funding-under-joint-call-2025
+- **DUT Call 2025** (official news, July 2026): **244 applications asking ~€278M → 102 invited → 39 funded (~€46M)**, about 16%. All 39 project names are listed on the page. Source: https://dutpartnership.eu/news/39-projects-suggested-funding-dut-call-2025
+- Both partnerships publish on their own sites, not as standard Funding & Tenders Portal topics, so GrantMatcher probably doesn't cover them. *Unverified: check GrantMatcher's search before claiming it.*
+- **A real Finnish "winner like you" for a district-heating company: Polar Night Energy** (sand-battery heat storage for district heating networks, e.g. with Lahti Energia). It ran a **€4.2M R&D project, half covered by a Business Finland grant** (polarnightenergy.com, electricityinfo.org), and took part in **NewSETS**, funded through ERA-Net SES, the programme that came before CETP. Business Finland also features it as a case study (21 May 2025).
+- **Business Finland funding database** (https://tietopankki.businessfinland.fi/anonymous/extensions/projectfunding/projectfunding.html): every funding decision 2016–2026 at project level, filterable by sector and region, with **XLS and CSV export**. It's an interactive app that Keenable can't read, so the plan is to **download the CSV once** (energy and cleantech sectors), load it into SQLite, and use it for "Winners like you" on Finnish calls. Nobody else uses this data next to a call.
+
+**What this means for the demo:** the second call should be **CETP (Heating and cooling module)**. It has a full funnel with real numbers, a module that fits our sample company, a Finnish funding route through Business Finland, and a Finnish lookalike winner (Polar Night Energy). It also has a rule our sample company **fails or can't confirm**: CETP needs a **transnational consortium**, which makes a good "don't apply yet: find partners first" verdict. To check: whether the CETP 2026 call is open now and its deadline (Business Finland's page says it "will open").
+
 ## Demo
 
 - **Company:** a fictional sample startup with a Lovable site: Finnish, Espoo, seed stage, 8 people, AI that predicts failures in district heating networks, TRL 6, pilot with two utilities. Footer says it's a sample made for a hackathon. Calls, rules, odds and winners are real.
-- **Calls (revised):** (1) **EIC Accelerator Challenge: Climate-Neutral and Smart Cities** (EU; real winners and odds; also what GrantMatcher covers, so it's our "same quality" proof) and (2) **a Business Finland call (CETP or DUT)**, which nobody else covers. That's the "only we can do this" moment. Pick whichever has published applicant numbers.
+- **Calls (revised):**
+  1. **EIC Accelerator Challenge: Climate-Neutral and Smart Cities** (EU). Real winners and odds (453 → 88 → 35). Verdict: "Apply, but strengthen novelty first". GrantMatcher covers this one too, so it proves we're as good on EU calls.
+  2. **CETPartnership, Heating and cooling module** (funded in Finland by Business Finland). Funnel 378 → 121 → 50. Lookalike: Polar Night Energy. Verdict: "Not yet: you need partners from at least two countries". This is the "only we read this" moment.
 - **Flow:** paste URL → list of calls → open EIC → locked card → buy credits with a CREEM test card → unlock → card. Cached copy for bad wifi.
 
 ## Build plan
