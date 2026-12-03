@@ -1,8 +1,8 @@
 import * as z from "zod/v4";
 import { getDb } from "@/lib/db";
-import { fetchPages, search, timeMachineFetch, type FetchedPage } from "@/lib/keenable";
+import { fetchPages, search, timeMachineFetch, timeMachineSearch, type FetchedPage } from "@/lib/keenable";
 import { extractJson } from "@/lib/llm";
-import { findPublicFinancials, lookupFinnishCompany, type PublicFinancials, type RegistryFacts } from "@/lib/registry";
+import { findCompanyNews, findPublicFinancials, lookupFinnishCompany, type PublicFinancials, type RegistryFacts } from "@/lib/registry";
 import type { ClientQuestion, CompanyFacts, Effort, Lookalikes, Odds, Rule, Verdict, Winner } from "@/lib/types";
 import { effectiveDeadlineFor } from "../deadline";
 import { eurPerHour, recommendationFor } from "../score";
@@ -108,7 +108,8 @@ export interface VerdictOptions {
   /**
    * Backtest: build the verdict as it would have looked at this moment (RFC 3339). Every page is read with
    * Keenable Time Machine as captured then, so nothing published later (like the results) can leak in.
-   * Register lookups, financials, the effective deadline and saving are skipped.
+   * The register is used only if the company was registered before then, financials and news come from Time Machine
+   * copies too, and the effective deadline and saving are skipped.
    */
   asOf?: string;
   /** Replace the call's sources (e.g. the previous round's pages for a backtest). */
@@ -119,7 +120,7 @@ export interface VerdictOptions {
 
 export async function buildVerdictLive(callId: string, companyUrl: string, opts: VerdictOptions = {}): Promise<Verdict> {
   const call = loadCall(callId);
-  const sources = { ...(await sourcesFor(call)), ...opts.sources };
+  const sources = { ...(await sourcesFor(call, opts.asOf)), ...opts.sources };
 
   const urls = unique([companyUrl, ...sources.rulesUrls, ...sources.resultsUrls, ...sources.winnersUrls]);
   const fetched = opts.asOf ? await fetchAsOf(urls.slice(0, 20), opts.asOf) : await fetchPages(urls.slice(0, 20), { maxChars: 32_000 });
@@ -141,8 +142,18 @@ export async function buildVerdictLive(callId: string, companyUrl: string, opts:
   const winnersPages = sources.winnersUrls.map(page).filter(ok);
   if (rulesPages.length === 0) throw new Error(`Could not read the call page ${call.url}`);
 
-  const registry = opts.asOf ? null : await lookupFinnishCompany(companyUrl, company.title).catch(() => null);
-  const financials = registry ? await findPublicFinancials(registry).catch(() => null) : null;
+  // Beyond the website: the official register (Finnish companies), public financials, and for any country what news
+  // and company databases say about headcount, revenue and funding. In a historical check, only what was true then:
+  // the register only if the company was registered before the day (without today's status), and the financials and
+  // news only from Keenable Time Machine copies captured before it.
+  const day = opts.asOf?.slice(0, 10);
+  const found = await lookupFinnishCompany(companyUrl, company.title).catch(() => null);
+  const registry = !found || (day && (!found.registered || found.registered > day)) ? null : day ? { ...found, active: true, situations: [] } : found;
+  const companyName = registry?.name ?? (company.title?.split(/\s[|–—-]\s|[|:]/)[0]?.trim() || new URL(companyUrl).hostname.replace(/^www\./, "").split(".")[0]);
+  const [financials, news] = await Promise.all([
+    registry ? findPublicFinancials(registry, opts.asOf).catch(() => null) : Promise.resolve(null),
+    findCompanyNews(companyName, opts.asOf).catch(() => null),
+  ]);
 
   // Past winners profiled from their own sites (Keenable SELECT, precomputed). Not in a backtest: it's today's data.
   const winnersTable = opts.asOf ? null : loadWinnersTable(callId);
@@ -156,7 +167,9 @@ export async function buildVerdictLive(callId: string, companyUrl: string, opts:
   const companyBlock =
     `COMPANY WEBSITE ${company.finalUrl}\n"""\n${company.content}\n"""\n\n` +
     extra.map((p) => `COMPANY PAGE ${p.finalUrl}\n"""\n${p.content.slice(0, 8_000)}\n"""\n\n`).join("") +
-    registerBlock(registry, financials);
+    registerBlock(registry, financials, day) +
+    "\n" +
+    newsBlock(news);
   const today = (opts.asOf ?? new Date().toISOString()).slice(0, 10);
 
   // Runs alongside the two Claude calls below; never in a backtest. A failure only drops the section.
@@ -187,7 +200,7 @@ List between 4 and 8 of the call's eligibility rules and hard requirements, most
 - money: co-financing, own funding, minimum or maximum budget
 - exclusions (companies in difficulty, previous winners, sectors not funded)
 For each rule, quote the funder's exact words from a CALL PAGE: one sentence or list item, copied character for character. Do not paraphrase, translate, shorten mid-sentence or fix typos. If you cannot quote a rule, leave it out.
-Status: pass if the website, the official register or the public financials show the company meets it; fail if they show it doesn't; unclear if they don't say. In "why", name which of these you used.
+Status: pass if the website, the official register, the public financials or the PUBLIC WEB FACTS show the company meets it; fail if they show it doesn't; unclear if they don't say. In "why", name which of these you used, and for a web fact give its link and date. For company size, a stated headcount and revenue far below the SME limits (under 250 staff, under EUR 50 million turnover) show an SME; ownership by a large group would not, so mention it if a source says so.
 Requirements about the application itself (how and where to submit, page limits, project duration, which module or topic to choose, documents to attach) and the funding's own design (maximum or minimum grant, equity ranges, funding rates, project cost ranges) are not facts about the company: never mark them pass, and leave them out of the list. Mention them under effort if they matter.
 If the call excludes companies that won an earlier round and the company is named among the PREVIOUS ROUND'S WINNERS, that rule is fail.
 A mandatory requirement the company must already have in place to apply (a consortium with partners in other countries, a co-applicant) is fail when the website names no such partners: say what is missing and how to get it. Something only encouraged or recommended is never fail, at most unclear.
@@ -338,7 +351,7 @@ function loadCall(callId: string): CallInfo {
   return { id: row.id, title: row.title, funder: row.funder, url: row.url, amountEur: row.amount_eur };
 }
 
-async function sourcesFor(call: CallInfo): Promise<VerdictSources> {
+async function sourcesFor(call: CallInfo, asOf?: string): Promise<VerdictSources> {
   if (call.known) {
     return {
       rulesUrls: call.known.rulesUrls,
@@ -348,28 +361,39 @@ async function sourcesFor(call: CallInfo): Promise<VerdictSources> {
       roundYear: call.known.roundYear,
     };
   }
-  // Unknown call: look for the previous round's results on the web.
-  const found = await search(`${call.title} ${call.funder} results applications received projects selected for funding`, {
-    maxResults: 6,
-  }).catch(() => []);
+  // Unknown call: look for the previous round's results on the web (in a Time Machine run, the web as it was then).
+  const q = `${call.title} ${call.funder} results applications received projects selected for funding`;
+  const found = await (asOf ? timeMachineSearch(q, asOf, { maxResults: 6 }) : search(q, { maxResults: 6 })).catch(() => []);
   const past = found.filter((r) => r.url !== call.url).slice(0, 2).map((r) => r.url);
   return { rulesUrls: [call.url], resultsUrls: past, winnersUrls: past, roundLabel: null, roundYear: null };
 }
 
-function registerBlock(r: RegistryFacts | null, f: PublicFinancials | null): string {
-  if (!r) return "OFFICIAL REGISTER: not available for this check (company not found in the Finnish Trade Register, or a historical check).";
+function registerBlock(r: RegistryFacts | null, f: PublicFinancials | null, day?: string): string {
+  if (!r) return "OFFICIAL REGISTER: not available for this check (company not found in the Finnish Trade Register, or registered after the check's date).";
   const lines = [
-    `OFFICIAL REGISTER (Finnish Trade Register, ${r.sourceUrl})`,
+    `OFFICIAL REGISTER (Finnish Trade Register, ${r.sourceUrl}${day ? `; facts already true on ${day}` : ""})`,
     `name: ${r.name}; business ID: ${r.businessId}; legal form: ${r.legalForm ?? "?"}; registered: ${r.registered ?? "?"};`,
-    `home town: ${r.city ?? "?"}; industry: ${r.industry ?? "?"}; status: ${r.active ? "active" : "not active"}${r.situations.length ? `; ${r.situations.join(", ")}` : ""}`,
+    `home town: ${r.city ?? "?"}; industry: ${r.industry ?? "?"}; ${
+      day ? "status on that day: not checked (historical check)" : `status: ${r.active ? "active" : "not active"}${r.situations.length ? `; ${r.situations.join(", ")}` : ""}`
+    }`,
   ];
   const snippets = f?.snippets ?? [];
   lines.push(
     snippets.length
-      ? `PUBLIC FINANCIALS\n${snippets.map((s, i) => `${i + 1}. ${s.url}\n   ${s.text}`).join("\n")}`
+      ? `PUBLIC FINANCIALS\n${snippets.map((s, i) => `${i + 1}. ${s.url}${s.date ? ` (${s.date.slice(0, 10)})` : ""}\n   ${s.text}`).join("\n")}`
       : "PUBLIC FINANCIALS: none found.",
   );
   return lines.join("\n");
+}
+
+/** News and company databases about the company's size and money, any country (as captured before the day in a historical check). */
+function newsBlock(n: PublicFinancials | null): string {
+  const s = n?.snippets ?? [];
+  return s.length
+    ? `PUBLIC WEB FACTS (news and company databases found with Keenable; each with its link and date)\n${s
+        .map((x, i) => `${i + 1}. ${x.url}${x.date ? ` (${x.date.slice(0, 10)})` : ""}\n   ${x.text}`)
+        .join("\n")}`
+    : "PUBLIC WEB FACTS: none found.";
 }
 
 /** Register facts plus the financial figures Claude read, keeping only figures written in the cited snippet. */

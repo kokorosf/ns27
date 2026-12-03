@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import { CallsSection, CompanyProfileSection, SCAN_STEPS, ScanSkeleton, scanWebsite } from "@/components/company-calls";
+import { CallsSection, CompanyProfileSection, SCAN_STEPS, ScanSkeleton, scanWebsite, TimeMachineBanner } from "@/components/company-calls";
 import { Progress } from "@/components/progress";
 import type { ScanResponse } from "@/lib/types";
 import { saveScan } from "@/lib/ui/session";
@@ -61,6 +61,7 @@ export function CompanyView({ id }: { id: string }) {
       {state.kind === "missing" && (
         <p className="rounded-xl border border-dashed border-line-strong p-8 text-center text-[17px] text-ink-3">{state.message}</p>
       )}
+      {scan?.asOf && <TimeMachineBanner asOf={scan.asOf} note={scan.asOfNote} />}
       {scan && <CompanyProfileSection scan={scan} />}
       {checking && (
         <>

@@ -1,5 +1,6 @@
 import type { ScanResponse, Verdict } from "@/lib/types";
 import { PublicError } from "@/lib/errors";
+import { asOfInstant, splitAsOf } from "@/lib/as-of";
 import { mockScan, mockVerdict } from "./mock";
 
 export type DataMode = "mock" | "live" | "offline" | "hybrid";
@@ -15,8 +16,24 @@ export function dataMode(): DataMode {
   return mode === "live" || mode === "offline" || mode === "hybrid" ? mode : "mock";
 }
 
+/**
+ * A Time Machine run (the address ends in #as-of=YYYY-MM-DD, see lib/as-of.ts): always live, read only from Keenable's
+ * copies of the web captured before that day. Null when this isn't one; mock mode replays the mock data.
+ */
+async function timeMachineRun<T>(url: string, kind: "scan" | "verdict", run: (site: string, asOf: string) => Promise<T>): Promise<T | null> {
+  const { url: site, asOf } = splitAsOf(url);
+  if (!asOf) return null;
+  const mode = dataMode();
+  if (mode === "mock") return null;
+  if (mode === "offline") throw new SampleOnly("The Time Machine reads Keenable live, so it isn't available offline.");
+  if (mode === "hybrid") takeLiveSlot(kind);
+  return run(site, asOf);
+}
+
 /** Free: the company profile and the list of matching calls. Never returns paid fields. */
 export async function scanCompany(url: string): Promise<ScanResponse> {
+  const past = await timeMachineRun(url, "scan", async (site, asOf) => (await import("./live/scan")).scanCompanyLive(site, { asOf }));
+  if (past) return past;
   switch (dataMode()) {
     case "live":
       return (await import("./live/scan")).scanCompanyLive(url);
@@ -34,6 +51,10 @@ export async function scanCompany(url: string): Promise<ScanResponse> {
 
 /** Paid: the verdict for one call and one company. Throws if the call is unknown or the data cannot be built. */
 export async function buildVerdict(callId: string, companyUrl: string): Promise<Verdict> {
+  const past = await timeMachineRun(companyUrl, "verdict", async (site, asOf) =>
+    (await import("./live/verdict")).buildVerdictLive(callId, site, { asOf: asOfInstant(asOf) }),
+  );
+  if (past) return past;
   switch (dataMode()) {
     case "live":
       return (await import("./live/verdict")).buildVerdictLive(callId, companyUrl);
