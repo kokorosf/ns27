@@ -4,7 +4,8 @@ import { fetchPages, search, type SearchResult } from "@/lib/keenable";
 import { extractJson } from "@/lib/llm";
 import { lookupFinnishCompany } from "@/lib/registry";
 import type { CallSummary, CompanyProfile, ScanResponse } from "@/lib/types";
-import { KNOWN_CALLS } from "./known-calls";
+import { KNOWN_CALLS, type KnownCall } from "./known-calls";
+import { pastEditions } from "./recurring";
 
 // Live scan: read the company's website, search funders' own pages for open calls,
 // and let Claude pick the calls that fit. Free: returns no paid fields.
@@ -35,6 +36,10 @@ const PickSchema = z.object({
 });
 
 export async function scanCompanyLive(url: string): Promise<ScanResponse> {
+  const today0 = new Date().toISOString().slice(0, 10);
+  // Start Time Machine lookups for known calls that aren't open now, so they run alongside the scan.
+  for (const k of KNOWN_CALLS) if (needsPastEditions(k, today0)) void pastEditions(k);
+
   const [site] = await fetchPages([url], { maxChars: 12_000 });
   if (!site.content) throw new Error(`Could not read ${url}: ${site.error ?? "empty page"}`);
 
@@ -141,6 +146,17 @@ Rules:
     calls.push(call);
   }
 
+  // "Not open now, expected …": Time Machine first (a sourced copy of an earlier edition), then the researched openings.
+  await Promise.all(
+    calls.map(async (c) => {
+      const k = KNOWN_CALLS.find((x) => x.id === c.id);
+      if (c.deadline && c.deadline >= today) return;
+      if (k && !needsPastEditions(k, today)) return;
+      const tm = await withCap(pastEditions(c), 15_000);
+      if (tm) c.recurring = tm;
+    }),
+  );
+
   saveCalls(calls);
   const company: CompanyProfile = {
     url,
@@ -179,4 +195,14 @@ function saveCalls(calls: CallSummary[]): void {
       // Another id already holds this URL; keep the first.
     }
   }
+}
+
+/** Calls that aren't open now and aren't first editions or continuous calls. */
+function needsPastEditions(k: KnownCall, today: string): boolean {
+  if (k.deadline && k.deadline >= today) return false;
+  return !/first edition|continuous call/i.test(k.note ?? "");
+}
+
+function withCap<T>(p: Promise<T | null>, ms: number): Promise<T | null> {
+  return Promise.race([p, new Promise<null>((resolve) => setTimeout(() => resolve(null), ms))]);
 }
