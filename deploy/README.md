@@ -12,6 +12,11 @@
 2. Track B tested CREEM's Customer Credits API with curl in test mode, then built the credit wallet, the paywall, checkout and webhook, with tests against a fake CREEM.
 3. On localhost, `creem listen` forwarded real signed webhooks. A test-card purchase credited the account through the webhook, and the return-page fallback didn't double-count.
 4. For the hosted demo: this folder sets up a Verda instance with Caddy (automatic HTTPS on an `sslip.io` hostname), Node 22 and pm2. The CREEM dashboard webhook points at `https://<host>/api/webhooks/creem`.
+5. 13:45: the hosted demo passed a full browser run, including a real CREEM test-card purchase. The signed webhook reached Verda, the return page fired too, and the pack was credited once.
+6. 14:00: the live pitch moved to a laptop running the local Claude Code CLI. The Verda instance stays the **public demo and backup**: anyone can try the sample company, unlock verdicts and pay with a test card, and CREEM's webhook confirms each purchase on Verda. It replays cached data (`DEMO_OFFLINE=1`), so visitors cause no LLM calls.
+7. Afternoon: the webhook handler also takes back a refunded or charged-back pack's credits (`refund.created`, `dispute.created`; subscribe the endpoint to them, step 5), and "Invoices and receipts" opens the buyer's CREEM customer portal. Each deploy is one command (`./deploy/push.sh`).
+
+**What runs on Verda:** the whole app on one on-demand CPU instance: Next.js (pm2), SQLite (credit labels, unlocks, processed webhook ids), the CREEM webhook and the paywalled verdict API, behind Caddy's automatic HTTPS. **Why CPU and not GPU:** we host no model; the verdict's language model is called over an API, so the server only needs to be always on, at a public HTTPS address.
 
 ## Steps
 
