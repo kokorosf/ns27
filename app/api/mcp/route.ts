@@ -1,19 +1,24 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import * as z from "zod/v4";
-import { PACKS, type ScanResponse, type Verdict, type VerdictResponse } from "@/lib/types";
+import { createCheckout } from "@/lib/creem";
+import { balance } from "@/lib/credits/ledger";
+import { unlockVerdict } from "@/lib/credits/unlock";
+import { scanCompany } from "@/lib/data";
+import { DEMO_USER_ID, PACKS, type Verdict } from "@/lib/types";
 
 // Agent access (track B6): an MCP server any AI assistant can connect to.
 //   find_calls   free     the call list for a company website
 //   get_verdict  1 credit the sourced verdict; same paywall and refunds as the web app
 //   buy_credits  free     a CREEM checkout link the agent hands to its human owner
 //   get_balance  free     remaining credits
-// The tools call the app's own API routes, so payment rules live in one place (the verdict route).
+// get_verdict calls unlockVerdict (lib/credits/unlock.ts), the same function as the web route, so the money rules
+// (free re-open, 402, refund when unverified or on error) can't drift. The agent spends the demo user's credits.
 //
 // Connect: claude mcp add --transport http grant-verdict http://localhost:3000/api/mcp --header "x-api-key: $AGENT_API_KEY"
 // AGENT_API_KEY in .env.local protects the endpoint; without it the endpoint is open (local development only).
 
-export const maxDuration = 120;
+export const maxDuration = 150;
 
 function authorized(req: Request): boolean {
   const key = process.env.AGENT_API_KEY;
@@ -22,22 +27,12 @@ function authorized(req: Request): boolean {
   return given === key;
 }
 
-async function api<T>(origin: string, path: string, body?: unknown): Promise<{ status: number; data: T }> {
-  const res = await fetch(`${origin}${path}`, {
-    method: body === undefined ? "GET" : "POST",
-    headers: { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(110_000),
-  });
-  return { status: res.status, data: (await res.json()) as T };
-}
-
 const text = (t: string, structured?: Record<string, unknown>) => ({
   content: [{ type: "text" as const, text: t }],
   ...(structured ? { structuredContent: structured } : {}),
 });
 
-function buildServer(origin: string): McpServer {
+function buildServer(): McpServer {
   const server = new McpServer({ name: "grant-verdict", version: "0.1.0" });
 
   server.registerTool(
@@ -49,9 +44,14 @@ function buildServer(origin: string): McpServer {
       inputSchema: { website: z.string().describe("The company's website, e.g. https://example.com") },
     },
     async ({ website }) => {
-      const url = /^https?:\/\//i.test(website) ? website : `https://${website}`;
-      const { status, data } = await api<ScanResponse & { error?: string }>(origin, "/api/scan", { url });
-      if (status !== 200) return { ...text(`Scan failed: ${data.error ?? status}`), isError: true };
+      const url = normaliseUrl(website);
+      if (!url) return { ...text("That doesn't look like a web address. Include the domain, e.g. example.com."), isError: true };
+      let data;
+      try {
+        data = await scanCompany(url);
+      } catch (err) {
+        return { ...text(`Couldn't read that website: ${err instanceof Error ? err.message : "unknown error"}`), isError: true };
+      }
       const lines = data.calls.map(
         (c) =>
           `- ${c.id}: ${c.title} (${c.funder})${c.deadline ? `, deadline ${c.deadline}` : ""}${
@@ -79,14 +79,15 @@ function buildServer(origin: string): McpServer {
       },
     },
     async ({ call_id, website }) => {
-      const companyUrl = /^https?:\/\//i.test(website) ? website : `https://${website}`;
-      const { data } = await api<VerdictResponse>(origin, `/api/calls/${encodeURIComponent(call_id)}/verdict`, { companyUrl });
+      const companyUrl = normaliseUrl(website);
+      if (!companyUrl) return { ...text("That doesn't look like a web address."), isError: true };
+      const { body: data } = await unlockVerdict(DEMO_USER_ID, call_id, companyUrl);
 
       if (data.status === "unlocked") {
         return text(formatVerdict(data.verdict, data.balance), { verdict: data.verdict, balance: data.balance });
       }
       if (data.status === "insufficient_credits") {
-        const { data: co } = await api<{ checkoutUrl?: string; error?: string }>(origin, "/api/checkout", { pack: "p10" });
+        const co = await createCheckout("p10", DEMO_USER_ID).catch(() => ({ checkoutUrl: undefined }));
         return text(
           `Payment required: no credits left (balance ${data.balance}). Ask your owner to buy credits` +
             (co.checkoutUrl ? ` here: ${co.checkoutUrl} (10 credits for €${PACKS.p10.priceEur}, paid through CREEM)` : " with buy_credits") +
@@ -112,8 +113,12 @@ function buildServer(origin: string): McpServer {
       inputSchema: { pack: z.enum(["p1", "p10", "p50"]).describe("p1: 1 credit €5, p10: 10 credits €40, p50: 50 credits €150") },
     },
     async ({ pack }) => {
-      const { status, data } = await api<{ checkoutUrl?: string; error?: string }>(origin, "/api/checkout", { pack });
-      if (status !== 200 || !data.checkoutUrl) return { ...text(`Checkout failed: ${data.error ?? status}`), isError: true };
+      let data: { checkoutUrl: string };
+      try {
+        data = await createCheckout(pack, DEMO_USER_ID);
+      } catch (err) {
+        return { ...text(`Checkout failed: ${err instanceof Error ? err.message : "CREEM unavailable"}`), isError: true };
+      }
       const p = PACKS[pack];
       return text(`Ask your owner to pay here: ${data.checkoutUrl}\n${p.credits} credit${p.credits > 1 ? "s" : ""} for €${p.priceEur}.`, {
         checkoutUrl: data.checkoutUrl,
@@ -126,15 +131,29 @@ function buildServer(origin: string): McpServer {
     "get_balance",
     { title: "Credit balance", description: "Free. Returns how many verdict credits are left." },
     async () => {
-      const { data } = await api<{ balance: number }>(origin, "/api/credits");
-      return text(`Balance: ${data.balance} credit${data.balance === 1 ? "" : "s"}.`, { balance: data.balance });
+      try {
+        const b = await balance(DEMO_USER_ID);
+        return text(`Balance: ${b} credit${b === 1 ? "" : "s"}.`, { balance: b });
+      } catch (err) {
+        return { ...text(`Couldn't read the balance: ${err instanceof Error ? err.message : "CREEM unavailable"}`), isError: true };
+      }
     },
   );
 
   return server;
 }
 
-function formatVerdict(v: Verdict, balance: number): string {
+function normaliseUrl(website: string): string | null {
+  const raw = website.trim();
+  try {
+    const u = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+    return u.hostname.includes(".") ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+function formatVerdict(v: Verdict, credits: number): string {
   const rec = { apply: "APPLY", apply_with_fixes: "APPLY, WITH FIXES", dont_apply: "DON'T APPLY YET" }[v.recommendation];
   const out = [`${rec}: ${v.headline}`];
   if (v.effectiveDeadline) out.push(`Effective deadline (derived): ${v.effectiveDeadline.date}. ${v.effectiveDeadline.why}`);
@@ -154,14 +173,14 @@ function formatVerdict(v: Verdict, balance: number): string {
   }
   out.push("", `Effort: about ${v.effort.hours} h (estimate). ${v.effort.drivers.join("; ")}.`);
   if (v.eurPerHour != null) out.push(`Expected value: about €${v.eurPerHour} per hour of writing (upper bound).`);
-  out.push("", `Credits left: ${balance}.`);
+  out.push("", `Credits left: ${credits}.`);
   return out.join("\n");
 }
 
 async function handle(req: Request): Promise<Response> {
   if (!authorized(req)) return Response.json({ error: "Missing or wrong x-api-key" }, { status: 401 });
   // Stateless: a fresh server and transport per request.
-  const server = buildServer(new URL(req.url).origin);
+  const server = buildServer();
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   await server.connect(transport);
   return transport.handleRequest(req);
