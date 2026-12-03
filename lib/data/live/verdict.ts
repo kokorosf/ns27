@@ -9,6 +9,7 @@ import { eurPerHour, recommendationFor } from "../score";
 import { normalizeForMatch, numberAppears, quoteAppears } from "../verify";
 import { knownCall, type KnownCall } from "./known-calls";
 import { loadWinnersTable } from "./winners-table";
+import { changesSinceLastRound } from "./changes";
 
 // Live verdict for one company and one call. Claude reads the pages Keenable fetched;
 // then every quote, number and winner name is checked against those pages in code.
@@ -147,6 +148,11 @@ export async function buildVerdictLive(callId: string, companyUrl: string, opts:
     registerBlock(registry, financials);
   const today = (opts.asOf ?? new Date().toISOString()).slice(0, 10);
 
+  // Runs alongside the two Claude calls below; never in a backtest. A failure only drops the section.
+  const changesP = opts.asOf
+    ? Promise.resolve(null)
+    : changesSinceLastRound({ title: call.title, funder: call.funder, url: call.url }, rulesPages).catch(() => null);
+
   const [rulesOut, pastOut] = await Promise.all([
     extractJson(
       `Today is ${today}. You screen one company against one funding call for a grant consultant.
@@ -283,6 +289,7 @@ ${companyBlock}
     companyFacts,
     effectiveDeadline: opts.asOf ? null : effectiveDeadlineFor(callId),
     winnersTable,
+    changes: await changesP,
   };
   if (!opts.asOf) saveVerdict(verdict);
   return verdict;

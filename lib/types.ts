@@ -73,6 +73,12 @@ export interface CompanyFacts {
 /** The deadline that actually binds once preparation steps are counted (e.g. EIC short-proposal GO first). Always derived. */
 export interface EffectiveDeadline { date: string; why: string; source: Source }
 
+/** What changed since the previous edition, read with Keenable Time Machine. Each quote was checked against its page. */
+export interface RoundChanges {
+  previousUrl: string; previousCapturedAt: string | null;
+  items: { kind: "new" | "removed" | "changed"; text: string; quoteNow: string | null; quoteBefore: string | null }[];
+}
+
 /** Paid: never leaves the server unless a credit was debited. */
 export interface Verdict {
   callId: string; companyUrl: string; recommendation: Recommendation; headline: string;
@@ -81,8 +87,9 @@ export interface Verdict {
   companyFacts?: CompanyFacts | null; // optional: absent in mocks and for companies outside the Finnish register
   effectiveDeadline?: EffectiveDeadline | null; // optional: only where we can derive it (EIC)
   winnersTable?: WinnerProfile[] | null; // optional: past winners profiled from their own sites (SELECT), where precomputed
+  changes?: RoundChanges | null; // optional: rule changes since the previous edition (Time Machine)
 }
-export const PAID_KEYS = ["recommendation", "headline", "rules", "odds", "winners", "lookalikes", "effort", "eurPerHour", "companyFacts", "effectiveDeadline", "winnersTable"] as const;
+export const PAID_KEYS = ["recommendation", "headline", "rules", "odds", "winners", "lookalikes", "effort", "eurPerHour", "companyFacts", "effectiveDeadline", "winnersTable", "changes"] as const;
 
 // API responses
 export type VerdictResponse =

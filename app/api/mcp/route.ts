@@ -200,6 +200,10 @@ function formatVerdict(v: Verdict, credits: number): string {
       out.push(`- ${r.ask!.question} [${how}]`);
     }
   }
+  if (v.changes?.items.length) {
+    out.push("", `Changed since the previous edition (Keenable Time Machine copy from ${v.changes.previousCapturedAt?.slice(0, 10) ?? "last year"}):`);
+    for (const c of v.changes.items) out.push(`- [${c.kind}] ${c.text}`);
+  }
   if (v.odds) {
     out.push(
       "",
