@@ -48,11 +48,23 @@ export function ClientQuestionInput({
   const current = !!check?.judged && typeof value === "string" && value.trim() === check.judged.answer;
   return (
     <div className={`mt-3 rounded-lg border-[1.5px] border-dashed p-3.5 ${value != null && value !== "" ? "border-brand bg-brand-soft" : "border-line-strong bg-white"}`}>
-      <label htmlFor={id} className="label-caps block">
-        Ask the client
-      </label>
-      <p className="mt-1 text-base font-semibold">{ask.question}</p>
-      <div className="mt-2.5 flex flex-wrap items-center gap-2">
+      {/* A <label> names the field it points at, so it points only at a real field (number or text box); buttons keep their own
+          words as names and are grouped under the question instead. */}
+      {input.kind === "number" || input.kind === "text" ? (
+        <label htmlFor={id} className="label-caps block">
+          Ask the client
+        </label>
+      ) : (
+        <span className="label-caps block">Ask the client</span>
+      )}
+      <p id={`${id}-q`} className="mt-1 text-base font-semibold">
+        {ask.question}
+      </p>
+      <div
+        role={input.kind === "yesno" || input.kind === "choice" ? "group" : undefined}
+        aria-labelledby={input.kind === "yesno" || input.kind === "choice" ? `${id}-q` : undefined}
+        className="mt-2.5 flex flex-wrap items-center gap-2"
+      >
         {input.kind === "yesno" && (
           <>
             <button id={id} type="button" className={btn(value === true)} onClick={() => onChange(value === true ? null : true)}>
