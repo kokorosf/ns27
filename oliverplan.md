@@ -292,7 +292,7 @@ Details in `research/nordic-national-winners.md`.
 - **Company:** a fictional sample startup with a Lovable site: Finnish, Espoo, seed stage, 8 people, AI that predicts failures in district heating networks, TRL 6, pilot with two utilities. Footer says it's a sample made for a hackathon. Calls, rules, odds and winners are real.
 - **Calls (revised):**
   1. **EIC Accelerator Challenge: Climate-Neutral and Smart Cities** (EU). Real winners and odds (453 → 88 → 35). Verdict: "Apply, but strengthen novelty first". GrantMatcher covers this one too, so it proves we're as good on EU calls.
-  2. **CETPartnership, Heating and cooling module** (funded in Finland by Business Finland). Funnel 378 → 121 → 50. Lookalike: Polar Night Energy. Verdict: "Not open yet: it comes back every June (2025, 2026). Find partners from at least two countries now". This is the "only we read this" moment.
+  2. **CETPartnership, Heating and cooling module** (funded in Finland by Business Finland). Funnel 378 → 121 → 50. Lookalike: Polar Night Energy. Verdict: "Not open yet: it comes back every year (June since 2025). Find at least two partners from two more countries now (3 partners, 3 countries required)". This is the "only we read this" moment.
 - **Flow:** paste URL → list of calls → open EIC → locked card → buy credits with a CREEM test card → unlock → card. Cached copy for bad wifi.
 
 ## Build plan
