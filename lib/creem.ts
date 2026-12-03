@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { getDb } from "@/lib/db";
-import { balance, creemFetch, grant, takeBack } from "@/lib/credits/ledger";
+import { balance, CreemError, creemFetch, grant, takeBack } from "@/lib/credits/ledger";
 import { PACKS, type Pack } from "@/lib/types";
 
 // CREEM checkout + webhook helpers (test mode). Docs: https://docs.creem.io/code/webhooks.md,
@@ -58,7 +58,8 @@ export interface CheckoutInfo {
   status: string;
   metadata?: { userId?: string; pack?: string; next?: string } | null;
   product?: { id?: string } | string | null;
-  order?: { product?: string } | null;
+  order?: { product?: string; customer?: string } | null;
+  customer?: { id?: string } | string | null;
 }
 
 export async function getCheckout(checkoutId: string): Promise<CheckoutInfo> {
@@ -102,7 +103,15 @@ export async function takeBackForRefund(obj: RefundInfo, kind: "refund" | "dispu
   const back = kind === "refund" ? obj.refund_amount : obj.amount;
   const share = paid > 0 && typeof back === "number" ? Math.min(1, back / paid) : 1;
   const take = Math.min(Math.floor(g.credits * share), await balance(g.user_id));
-  if (take > 0) await takeBack(g.user_id, take, `takeback:${obj.id}`, `${kind}:${checkoutId}`);
+  if (take > 0) {
+    try {
+      await takeBack(g.user_id, take, `takeback:${obj.id}`, `${kind}:${checkoutId}`);
+    } catch (err) {
+      // 409 on this key: the take-back for this refund already went through with another amount (a second server on the
+      // same wallet, after the balance moved). It is done, and recording it stops CREEM retrying the event forever.
+      if (!(err instanceof CreemError && err.status === 409)) throw err;
+    }
+  }
   db.prepare("INSERT OR IGNORE INTO takebacks(refund_id, checkout_id, user_id, credits, created_at) VALUES (?, ?, ?, ?, ?)").run(
     obj.id,
     checkoutId,
@@ -111,6 +120,42 @@ export async function takeBackForRefund(obj: RefundInfo, kind: "refund" | "dispu
     new Date().toISOString(),
   );
   return { taken: Math.max(take, 0) };
+}
+
+/** The buyer's CREEM customer id on a completed checkout (customer object, or order.customer). */
+export function buyerOf(c: CheckoutInfo): string | null {
+  const id = typeof c.customer === "string" ? c.customer : c.customer?.id ?? c.order?.customer;
+  return id || null;
+}
+
+/**
+ * The browser that paid: the return page stores the checkout id in this httpOnly cookie. The demo shares one wallet,
+ * so without it any visitor could open the last buyer's portal (their email and invoices).
+ */
+export const BUYER_COOKIE = "gv_buyer";
+
+export function buyerCookieOptions() {
+  return { httpOnly: true, sameSite: "lax" as const, secure: appUrl().startsWith("https:"), path: "/", maxAge: 60 * 60 * 24 * 30 };
+}
+
+/** True when this checkout is a pack we credited to this user. */
+export function boughtBy(userId: string, checkoutId: string | null | undefined): boolean {
+  if (!checkoutId) return false;
+  return Boolean(getDb().prepare("SELECT 1 FROM grants WHERE checkout_id = ? AND user_id = ?").get(checkoutId, userId));
+}
+
+/**
+ * A link to the CREEM customer portal of the person who paid for this checkout (from the BUYER_COOKIE): every payment
+ * with its invoice, where a consultancy can add its company name and address (CREEM is the merchant of record).
+ * Null unless the checkout is a pack credited to this user.
+ * Docs: https://docs.creem.io/api-reference/endpoint/create-customer-billing.md (checked 3 Dec).
+ */
+export async function invoicePortalLink(userId: string, checkoutId: string | null | undefined): Promise<string | null> {
+  if (!checkoutId || !boughtBy(userId, checkoutId)) return null;
+  const customerId = buyerOf(await getCheckout(checkoutId));
+  if (!customerId) return null;
+  const r = await creemFetch<{ customer_portal_link: string }>("/v1/customers/billing", { method: "POST", body: { customer_id: customerId } });
+  return r.customer_portal_link || null;
 }
 
 /** creem-signature = HMAC-SHA256 hex of the raw body with the webhook secret. Constant-time compare. */

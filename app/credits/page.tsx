@@ -129,7 +129,18 @@ export default function CreditsPage() {
               </button>
             </div>
           </div>
-          <p className="mt-1 text-xs text-zinc-500">Read live from CREEM&apos;s credit ledger: every pack, unlock and refund.</p>
+          <p className="mt-1 text-xs text-zinc-500">
+            Read live from CREEM&apos;s credit ledger: every pack, unlock and refund.
+            {data?.invoices && (
+              <>
+                {" "}
+                <a href="/api/credits/invoices" target="_blank" rel="noopener noreferrer" className="underline hover:text-zinc-900">
+                  Invoices and receipts
+                </a>{" "}
+                (CREEM customer portal: add your company name and address to an invoice).
+              </>
+            )}
+          </p>
 
           {loadError && <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">Couldn&apos;t load your credits: {loadError}</p>}
           {data && data.entries.length === 0 && <p className="mt-3 text-sm text-zinc-500">No activity yet.</p>}

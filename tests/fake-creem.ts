@@ -82,6 +82,9 @@ export function fakeCreem() {
       checkouts.set(c.id, c);
       return ok(c);
     }
+    if (method === "POST" && path === "/v1/customers/billing") {
+      return ok({ customer_portal_link: `https://creem.io/test/portal/${body.customer_id}?token=t` });
+    }
     if (method === "GET" && path === "/v1/checkouts") {
       const c = checkouts.get(url.searchParams.get("checkout_id") ?? "");
       return c ? ok(c) : err(404, "not_found");
@@ -99,7 +102,7 @@ export function fakeCreem() {
     },
     complete(checkoutId: string) {
       const c = checkouts.get(checkoutId);
-      if (c) c.status = "completed";
+      if (c) Object.assign(c, { status: "completed", customer: { id: "cust_buyer" }, order: { id: "ord_1", customer: "cust_buyer" } });
     },
   };
 }

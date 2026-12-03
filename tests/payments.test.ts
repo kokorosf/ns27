@@ -2,10 +2,10 @@ import crypto from "node:crypto";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { resetDbForTests } from "@/lib/db";
 import { mockVerdict } from "@/lib/data/mock";
-import { balance, debit, ensureAccount, entries, grant, InsufficientCredits, refund } from "@/lib/credits/ledger";
+import { balance, debit, ensureAccount, entries, grant, InsufficientCredits, refund, takeBack } from "@/lib/credits/ledger";
 import { PAID_KEYS, type Verdict } from "@/lib/types";
 import { fakeCreem } from "./fake-creem";
-import { safeNext } from "@/lib/creem";
+import { BUYER_COOKIE, safeNext } from "@/lib/creem";
 
 // Money paths for Track B: ledger, paywalled verdict, checkout, webhook, return page.
 
@@ -16,6 +16,7 @@ import { GET as verdictGET, POST as verdictPOST } from "@/app/api/calls/[id]/ver
 import { POST as webhookPOST } from "@/app/api/webhooks/creem/route";
 import { POST as checkoutPOST } from "@/app/api/checkout/route";
 import { GET as confirmGET } from "@/app/api/checkout/confirm/route";
+import { GET as invoicesGET } from "@/app/api/credits/invoices/route";
 import { retryPendingRefunds } from "@/lib/credits/unlock";
 import { NextRequest } from "next/server";
 
@@ -242,6 +243,15 @@ test("refund.created takes the pack's credits back once; a half refund takes hal
   expect((await entries("demo")).find((e) => e.kind === "clawback")).toMatchObject({ amount: 5, reference: "refund:ch_1" });
 });
 
+test("a refund another server already took back (same key, other amount → CREEM 409) counts as done, not a retry loop", async () => {
+  await webhookPOST(signed(completed("evt_1", "ch_1")));
+  await takeBack("demo", 3, "takeback:ref_1", "refund:ch_1"); // the other server, when the balance was different
+  expect((await webhookPOST(signed(refunded("evt_r1", "ref_1", "ch_1", 4000)))).status).toBe(200);
+  expect(await balance("demo")).toBe(7);
+  expect((await webhookPOST(signed(refunded("evt_r1", "ref_1", "ch_1", 4000)))).status).toBe(200);
+  expect(await balance("demo")).toBe(7);
+});
+
 test("a refund after spending takes back only what is left; unknown checkout → nothing; a dispute takes back too", async () => {
   await webhookPOST(signed(completed("evt_1", "ch_1")));
   for (const k of ["a", "b", "c"]) await debit("demo", k, "r");
@@ -295,6 +305,24 @@ test("buy and unlock: only a call page is kept as the way back; a paid checkout 
   creem.complete(checkoutId);
   expect((await confirm()).headers.get("location")).toBe(`https://demo.example.com${next}`);
   expect(await balance("demo")).toBe(10);
+});
+
+test("invoices: only the browser that paid opens the buyer's CREEM portal (shared wallet: others get nothing)", async () => {
+  const invoices = (cookie?: string) =>
+    invoicesGET(new NextRequest("http://localhost/api/credits/invoices", cookie ? { headers: { cookie } } : undefined));
+  expect((await invoices()).status).toBe(404); // no purchase, no cookie
+  const start = await checkoutPOST(new Request("http://localhost/api/checkout", { method: "POST", body: JSON.stringify({ pack: "p1" }) }));
+  const { checkoutId } = await start.json();
+  creem.complete(checkoutId);
+  const back = await confirmGET(new NextRequest(`http://localhost/api/checkout/confirm?checkout_id=${checkoutId}`));
+  expect(back.cookies.get(BUYER_COOKIE)).toMatchObject({ value: checkoutId, httpOnly: true });
+  expect((await invoices()).status).toBe(404); // another visitor of the same demo wallet
+  expect((await invoices(`${BUYER_COOKIE}=ch_not_ours`)).status).toBe(404);
+  expect(creem.calls.some((c) => c.path === "/v1/customers/billing")).toBe(false);
+  const mine = await invoices(`${BUYER_COOKIE}=${checkoutId}`);
+  expect(mine.status).toBe(307);
+  expect(mine.headers.get("location")).toBe("https://creem.io/test/portal/cust_buyer?token=t");
+  expect(creem.calls.find((c) => c.path === "/v1/customers/billing")!.body).toEqual({ customer_id: "cust_buyer" });
 });
 
 test("return page redirects to the public APP_URL, not the proxy's localhost origin", async () => {

@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getCheckout, grantForCheckout, purchaseOf, safeNext, type CheckoutInfo } from "@/lib/creem";
+import { BUYER_COOKIE, buyerCookieOptions, getCheckout, grantForCheckout, purchaseOf, safeNext, type CheckoutInfo } from "@/lib/creem";
 
 // CREEM redirects here after payment (success_url) with ?checkout_id=… (Track B, B4).
 // Works without the webhook: look the checkout up at CREEM and grant its credits once.
@@ -24,7 +24,9 @@ export async function GET(req: NextRequest) {
     if (c.status !== "completed" || !p) return back(false);
     await grantForCheckout(c.id || checkoutId, p.userId, p.pack);
     const next = safeNext(c.metadata?.next);
-    return next ? NextResponse.redirect(new URL(next, origin)) : back(true);
+    const res = next ? NextResponse.redirect(new URL(next, origin)) : back(true);
+    res.cookies.set(BUYER_COOKIE, c.id || checkoutId, buyerCookieOptions()); // this browser paid: it may open the invoices
+    return res;
   } catch {
     return back(false);
   }
