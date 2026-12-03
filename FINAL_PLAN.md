@@ -638,14 +638,16 @@ grantForCheckout(checkoutId: string, userId: string, pack: Pack): { applied: boo
 
 **Files:** Create `deploy/Caddyfile`, `deploy/README.md`
 
-- [ ] Create a Verda CPU instance (Ubuntu). Install Node 22, git and Caddy. Clone the repo, `npm ci && npm run build`, and run `npm start` with pm2 on port 3000.
-- [ ] HTTPS for the webhook: `deploy/Caddyfile` = `<public-ip-with-dashes>.sslip.io { reverse_proxy localhost:3000 }`, which gets an automatic certificate. Set `APP_URL` to that https URL.
-- [ ] In the CREEM test dashboard, set the webhook URL to `https://…/api/webhooks/creem`. Buy `p1` with a test card on the hosted app, and check the balance goes up via the webhook (`webhook_events` has the row).
-- [ ] Write `deploy/README.md`: steps, and why Verda (public URL for the CREEM webhook, EU-hosted). This becomes the Verda challenge summary. Commit: `chore(deploy): verda hosting`.
+- [x] Create a Verda CPU instance (Ubuntu). Install Node 22, git and Caddy. Clone the repo, `npm ci && npm run build`, and run `npm start` with pm2 on port 3000.
+- [x] HTTPS for the webhook: `deploy/Caddyfile` = `<public-ip-with-dashes>.sslip.io { reverse_proxy localhost:3000 }`, which gets an automatic certificate. Set `APP_URL` to that https URL.
+- [x] In the CREEM test dashboard, set the webhook URL to `https://…/api/webhooks/creem`. Buy `p1` with a test card on the hosted app, and check the balance goes up via the webhook (`webhook_events` has the row).
+- [x] Write `deploy/README.md`: steps, and why Verda (public URL for the CREEM webhook, EU-hosted). This becomes the Verda challenge summary. Commit: `chore(deploy): verda hosting`.
+- **Done 13:28, updated 13:45:** https://95-216-229-241.sslip.io (Verda CPU, AMD Rome 4 vCPU / 16 GB, Caddy + pm2). Hosted runs `DEMO_OFFLINE=1` (Kaukovahti cache) with `KEENABLE_API_KEY` set, so "Watch this call" works; flip to `DATA_MODE=live` by removing `DEMO_OFFLINE` from the server env. Deploy with `./deploy/push.sh`.
 
 ### Task B6 (stretch, after 14:30): agent access
 
 - [ ] Only if everything above works: `POST /api/v1/verdict` with header `x-api-key: <demo agent key>`, which debits the same CREEM credit account. If CREEM switched on the Agentic Marketplace, list the credit pack there (category `credits`) so agents can buy credits themselves. Otherwise keep it as a pitch line.
+- **Done differently (Alex, Track A):** agents use the MCP server at `/api/mcp` (`find_calls`, `get_verdict`, `buy_credits`, `get_balance`), which debits the same CREEM credit account through `lib/credits/unlock.ts`. The Agentic Marketplace is invitation-only: a pitch line, not built.
 
 ---
 
