@@ -30,6 +30,9 @@ const PickSchema = z.object({
       funder: z.string(),
       deadline: z.string().nullable().describe("YYYY-MM-DD, only if the text states it"),
       amountEur: z.number().nullable().describe("maximum grant per applicant in euros, only if stated"),
+      fit: z
+        .enum(["strong", "possible", "weak"])
+        .describe("strong: clearly in scope and the company looks eligible; possible: in scope, one condition unknown; weak: anything less"),
       fitReason: z.string().describe("one sentence: why this call fits this company"),
     }),
   ),
@@ -94,12 +97,12 @@ ${site.content}
     .join("\n");
 
   const picked = await extractJson(
-    `Today is ${today}. Pick up to 6 funding calls that this company could apply to.
+    `Today is ${today}. Pick the funding calls (at most 6) that this company could realistically apply to. Returning none is a good answer when nothing fits.
 
 COMPANY
 ${JSON.stringify({ ...profile, searchTopics: undefined })}
 
-KNOWN CALLS (researched, preferred when they fit)
+KNOWN CALLS (researched; use them only when they fit, never to fill the list)
 ${known}
 
 SEARCH RESULTS
@@ -109,6 +112,7 @@ Rules:
 - Only pick a search result if it is a funder's own page for one specific call that is open or opening, not a news article, an aggregator or a list.
 - Skip calls whose deadline has passed, unless the call recurs yearly and the note says when it reopens.
 - Copy the deadline and amount only if the known call or the snippet states them; otherwise null. Never guess.
+- Only include a call when the company's own field matches the call's scope (for example clean energy, deep tech, the creative industries) and nothing on the website rules it out (the company's country, its size, a consumer app for a deep-tech call). Mark each call's fit honestly; weak fits are dropped.
 - Order by fit, best first.`,
     PickSchema,
     { effort: "low" },
@@ -116,6 +120,7 @@ Rules:
 
   const calls: CallSummary[] = [];
   for (const p of picked.calls) {
+    if (p.fit === "weak") continue; // a free list padded with poor fits costs the consultant a credit for nothing
     const k = p.knownId ? KNOWN_CALLS.find((c) => c.id === p.knownId) : undefined;
     const r = !k && p.resultNumber ? results[p.resultNumber - 1] : undefined;
     if (!k && !r) continue; // Claude named something we didn't give it
