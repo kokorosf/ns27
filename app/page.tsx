@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { CallBadges } from "@/components/call-meta";
+import { CountUp } from "@/components/motion/count-up";
 import { Progress } from "@/components/progress";
 import { SiteHeader } from "@/components/site-header";
 import type { CallSummary, ScanResponse } from "@/lib/types";
@@ -51,10 +52,11 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-full bg-white text-ink">
+    <div className="relative min-h-full bg-white text-ink">
       <SiteHeader />
-      <main className="mx-auto flex max-w-[1120px] flex-col gap-8 px-5 pt-9 pb-20 sm:px-8">
-        <form onSubmit={runScan} className="rounded-xl border border-line bg-white px-5 py-6 sm:px-7">
+      <div aria-hidden className="grid-backdrop pointer-events-none absolute inset-x-0 top-[78px] h-[440px]" />
+      <main className="relative mx-auto flex max-w-[1120px] flex-col gap-8 px-5 pt-9 pb-20 sm:px-8">
+        <form onSubmit={runScan} className="animate-rise rounded-xl border border-line bg-white px-5 py-6 shadow-[0_24px_48px_-32px_rgb(0_0_0/0.35)] sm:px-7">
           <label htmlFor="company-url" className="mb-3.5 block font-display text-2xl font-semibold tracking-tight">
             Paste a company&apos;s website. The list of calls is free.
           </label>
@@ -78,6 +80,7 @@ export default function Home() {
         </form>
 
         <Progress steps={SCAN_STEPS} active={scanning} />
+        {scanning && <ScanSkeleton />}
         {error && (
           <p role="alert" className="rounded-xl border border-fail/30 bg-fail-soft px-5 py-4 text-base text-ink">
             <b className="text-fail">The scan failed.</b> {error}
@@ -86,7 +89,7 @@ export default function Home() {
 
         {scan && (
           <>
-            <section className="flex flex-wrap items-start gap-8">
+            <section className="animate-rise flex flex-wrap items-start gap-8">
               <div className="min-w-0 flex-[999_1_480px]">
                 <div className="label-caps">Company, read from its website</div>
                 <h2 className="mt-1.5 mb-3 font-display text-[44px] leading-none font-extrabold tracking-[-0.025em]">{scan.company.name}</h2>
@@ -112,14 +115,15 @@ export default function Home() {
               </dl>
             </section>
 
-            <section>
+            <section className="animate-rise stagger" style={{ "--d": "120ms" } as React.CSSProperties}>
               <div className="flex flex-wrap items-baseline gap-x-7 gap-y-1 border-b-[3px] border-ink pb-4">
                 <h3 className="font-display text-[34px] font-bold tracking-tight">
                   <span className="text-cobalt">{scan.calls.length}</span> {scan.calls.length === 1 ? "call fits" : "calls fit"}
                 </h3>
                 {scan.checked != null && (
                   <span className="text-lg text-ink-2">
-                    <b className="font-mono text-ink">{scan.checked}</b> calls checked, <b className="font-mono text-ink">{scan.excluded ?? 0}</b> excluded
+                    <CountUp value={scan.checked} className="font-mono font-bold text-ink" /> calls checked,{" "}
+                    <CountUp value={scan.excluded ?? 0} className="font-mono font-bold text-ink" /> excluded
                     by their rules
                   </span>
                 )}
@@ -129,8 +133,8 @@ export default function Home() {
                   No open or upcoming call fits this company right now.
                 </p>
               )}
-              {scan.calls.map((c) => (
-                <CallRow key={c.id} call={c} href={callHref(c.id, scan.company.url)} />
+              {scan.calls.map((c, i) => (
+                <CallRow key={c.id} call={c} href={callHref(c.id, scan.company.url)} i={i} />
               ))}
             </section>
           </>
@@ -141,11 +145,15 @@ export default function Home() {
 }
 
 /** One call in the free list: what it is and why it fits on the left, deadline and amount on the right. */
-function CallRow({ call, href }: { call: CallSummary; href: string }) {
+function CallRow({ call, href, i }: { call: CallSummary; href: string; i: number }) {
   const d = call.deadline ? daysUntil(call.deadline) : null;
   const notOpen = !call.deadline && call.recurring?.nextExpected;
   return (
-    <Link href={href} className="group grid gap-x-8 gap-y-3 border-b border-line px-1 py-6 text-ink hover:bg-wash sm:grid-cols-[minmax(0,1fr)_220px]">
+    <Link
+      href={href}
+      style={{ "--i": i, "--d": "260ms" } as React.CSSProperties}
+      className="group animate-rise stagger grid gap-x-8 gap-y-3 border-b border-line px-1 py-6 text-ink transition-colors duration-200 hover:bg-wash sm:grid-cols-[minmax(0,1fr)_220px]"
+    >
       <div className="min-w-0">
         <div className="font-display text-2xl leading-tight font-bold tracking-tight group-hover:underline">{call.title}</div>
         <div className="mt-1 text-base text-ink-3">{call.funder}</div>
@@ -172,5 +180,26 @@ function CallRow({ call, href }: { call: CallSummary; href: string }) {
         </span>
       </div>
     </Link>
+  );
+}
+
+/** Placeholder rows while a scan runs, the shape of the list that is coming. */
+function ScanSkeleton() {
+  return (
+    <div aria-hidden className="flex flex-col">
+      {[0, 1, 2].map((i) => (
+        <div key={i} className="grid gap-x-8 gap-y-3 border-b border-line py-6 sm:grid-cols-[minmax(0,1fr)_220px]">
+          <div className="flex flex-col gap-3">
+            <div className="skeleton h-7 w-3/4" />
+            <div className="skeleton h-4 w-1/3" />
+            <div className="skeleton h-4 w-5/6" />
+          </div>
+          <div className="flex flex-col gap-2 sm:items-end">
+            <div className="skeleton h-4 w-20" />
+            <div className="skeleton h-6 w-32" />
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }

@@ -3,6 +3,7 @@
 import { ArrowLeft, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { CountUp } from "@/components/motion/count-up";
 import { SiteHeader } from "@/components/site-header";
 import { PACKS, type CreditEntry, type CreditsResponse, type Pack } from "@/lib/types";
 import { eur, fmtDateTime } from "@/lib/ui/format";
@@ -83,7 +84,7 @@ export default function CreditsPage() {
     <div className="min-h-full bg-white text-ink">
       <SiteHeader />
       <main className="mx-auto flex max-w-[1040px] flex-col gap-9 px-5 pt-6 pb-20 sm:px-8">
-        <div>
+        <div className="animate-rise">
           {lastCall && (
             <Link href={lastCall} className="inline-flex min-h-11 items-center gap-1.5 text-base text-ink-2 hover:text-ink">
               <ArrowLeft aria-hidden className="size-4" />
@@ -94,19 +95,22 @@ export default function CreditsPage() {
           <p className="mt-2 text-[19px] text-ink-2">One credit unlocks one verdict. No subscription.</p>
         </div>
 
-        <div className="flex items-center gap-3.5 rounded-xl bg-ink px-6 py-5 text-white">
-          <RotateCcw aria-hidden className="size-7 shrink-0 text-[#4ade80]" strokeWidth={2.4} />
+        <div className="flex animate-rise items-center gap-3.5 rounded-xl bg-ink px-6 py-5 text-white shadow-[0_24px_48px_-28px_rgb(0_0_0/0.5)] [animation-delay:90ms]">
+          <RotateCcw aria-hidden className="size-7 shrink-0 animate-spin-back text-[#4ade80]" strokeWidth={2.4} />
           <span className="font-display text-2xl font-bold tracking-tight sm:text-[26px]">Can&apos;t verify it? Your credit comes back.</span>
         </div>
 
         <div>
           <section className="grid gap-4 sm:grid-cols-3">
-            {(Object.keys(PACKS) as Pack[]).map((p) => {
+            {(Object.keys(PACKS) as Pack[]).map((p, i) => {
               const featured = p === "p10";
               return (
                 <div
                   key={p}
-                  className={`flex flex-col gap-1 rounded-xl p-6 ${featured ? "border-2 border-cobalt bg-cobalt-soft" : "border border-line-strong bg-white"}`}
+                  style={{ "--i": i, "--d": "180ms" } as React.CSSProperties}
+                  className={`stagger flex animate-rise flex-col gap-1 rounded-xl p-6 transition-[transform,box-shadow] duration-300 ease-[var(--ease-arrive)] hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgb(0_0_0/0.35)] ${
+                    featured ? "border-2 border-cobalt bg-cobalt-soft" : "border border-line-strong bg-white"
+                  }`}
                 >
                   <span className={`label-caps ${featured ? "text-cobalt" : ""}`}>{PACK_COPY[p].name}</span>
                   <span className="figure-num text-[52px] font-extrabold">{eur(PACKS[p].priceEur)}</span>
@@ -140,7 +144,7 @@ export default function CreditsPage() {
             </div>
             <div className="flex items-baseline gap-3.5">
               <span className="label-caps">Balance</span>
-              <span className="figure-num text-[44px] font-extrabold">{data?.balance ?? "…"}</span>
+              <span className="figure-num text-[44px] font-extrabold">{data ? <CountUp value={data.balance} duration={700} /> : "…"}</span>
               <button onClick={load} className="min-h-10 rounded-lg border border-line-strong px-3 text-[15px] font-medium hover:border-ink">
                 Refresh
               </button>
@@ -165,8 +169,12 @@ export default function CreditsPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {data.entries.map((e) => (
-                    <tr key={e.id} className="border-t border-line">
+                  {data.entries.map((e, i) => (
+                    <tr
+                      key={e.id}
+                      style={{ "--i": Math.min(i, 12), "--d": "260ms" } as React.CSSProperties}
+                      className="stagger animate-rise border-t border-line transition-colors hover:bg-wash"
+                    >
                       <td className="py-3.5 pr-3 font-mono whitespace-nowrap text-ink-2">{fmtDateTime(e.createdAt)}</td>
                       <td className={`py-3.5 pr-3 ${KIND[e.kind]?.cls ?? ""}`}>{KIND[e.kind]?.label ?? e.kind}</td>
                       <td className="py-3.5 pr-3 font-mono text-sm break-all text-ink-3">{what(e.reference)}</td>

@@ -9,6 +9,7 @@ import { ActingAs } from "@/components/acting-as";
 export function SiteHeader() {
   const [balance, setBalance] = useState<number | null>(null);
   const [unavailable, setUnavailable] = useState(false);
+  const [bump, setBump] = useState(0); // counts balance changes after the first load, to pulse the pill
 
   useEffect(() => {
     let alive = true;
@@ -21,7 +22,11 @@ export function SiteHeader() {
       })
       .catch(() => alive && setUnavailable(true));
     const onBalance = (e: Event) => {
-      setBalance((e as CustomEvent<number>).detail);
+      const next = (e as CustomEvent<number>).detail;
+      setBalance((prev) => {
+        if (prev !== null && prev !== next) setBump((b) => b + 1);
+        return next;
+      });
       setUnavailable(false);
     };
     window.addEventListener(BALANCE_EVENT, onBalance);
@@ -47,14 +52,18 @@ export function SiteHeader() {
           <ActingAs />
           <Link
             href="/credits"
-            className="inline-flex h-10 shrink-0 items-center gap-2.5 rounded-lg bg-ink px-3.5 text-[15px] font-semibold text-white hover:bg-ink-2"
+            className="relative inline-flex h-10 shrink-0 items-center gap-2.5 rounded-lg bg-ink px-3.5 text-[15px] font-semibold text-white hover:bg-ink-2"
             title="Buy credits and see your usage"
           >
             {unavailable ? (
               <span>Credits unavailable</span>
             ) : (
               <>
-                Credits <span className="font-mono text-[17px] tabular-nums">{balance ?? "…"}</span>
+                Credits{" "}
+                <span key={bump} className={`inline-block font-mono text-[17px] tabular-nums ${bump ? "animate-pop" : ""}`}>
+                  {balance ?? "…"}
+                </span>
+                {bump > 0 && <span key={`ring-${bump}`} aria-hidden className="pointer-events-none absolute inset-0 animate-pulse-ring rounded-lg" />}
               </>
             )}
           </Link>
