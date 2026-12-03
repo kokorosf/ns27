@@ -28,3 +28,5 @@
 `./deploy/reset-demo.sh` gives the hosted app a fresh demo wallet: a new `DEMO_USER_ID`, so a new CREEM credit account with balance 0, an empty usage history and every verdict locked again. `./deploy/reset-demo.sh --local` does the same for the laptop (it edits `.env.local`; `npm run dev` picks it up by itself). Nothing is deleted; passing `demo` as the id switches back to the original wallet.
 
 **Running the demo on a laptop with the local Claude Code CLI** (no API key used): in `.env.local` set `LLM_BACKEND=cli`, `DATA_MODE=hybrid`, `SAMPLE_COMPANY_URL` and `APP_URL=http://localhost:<port>`, run `npm run dev -- -p <port>`, and forward CREEM's webhooks with `creem listen --forward-to http://localhost:<port>/api/webhooks/creem`. The sample company comes from the cache; any other website runs live on the developer's Claude Code login.
+
+**On pitch day:** `./deploy/local-demo.sh --fresh` gives a fresh wallet (balance 0, every verdict locked), checks `.env.local`, builds, stops the dev server on the port and starts the production server (faster, no Next.js dev badge). Keep `creem listen` running in another terminal.
