@@ -61,7 +61,7 @@ For Koko (track C). Each answer is written to be **said in about 15 seconds**, f
 **12. "What's next?"** *(updated 16:15: the old answer said Time Machine wasn't enabled; it is)*
 > "Listing on CREEM's Agentic Marketplace: the connection is built, and CREEM switches listings on by invitation. Then more national funders, since each one is a few pages Keenable reads. And consultants reselling a check to their own client, with CREEM splitting the payment."
 - Marketplace: built and deployed (`6f29b7a`, `a7ab1da`); see question 15. Invitation-only [checked in docs].
-- Keenable Time Machine **is on for Alex's Keenable key** (since about 13:00): it powers the backtests and the "not open now, expected around June 2027" badge. **The pitch laptop and the hosted demo use another key without Time Machine** (16:38: a dated check answers "We couldn't read that website"). So the new date picker on the home page (Carbonaide as of 15 Apr 2026 → the EIC Accelerator it won) **only works live on Alex's laptop**, unless the key is fixed before the rehearsal.
+- Keenable Time Machine **is on for the team's Keenable organization**: Alex since about 13:00, and Oliver's key since about 16:38, so the hosted demo and the pitch laptop have it too (checked 16:39 with our key: Carbonaide's site as of 15 Apr 2026). It powers the backtests, the "not open now, expected around June 2027" badge, and **the new date box on the home page**: Carbonaide as of 15 Apr 2026 → the EIC Accelerator it won (hosted, 16:37: 51 checked, 2 fit, in 13 s).
 - Revenue splits: CREEM feature, needs a verified store and verified recipients [checked in docs], so it's next, not today.
 
 ---
@@ -81,6 +81,10 @@ For Koko (track C). Each answer is written to be **said in about 15 seconds**, f
 > "It's built and running on our server, but not listed yet: CREEM opens the marketplace by invitation. When an agent buys a pack, CREEM asks our server for a key, and the agent gets its own wallet. A refund or chargeback switches the key off. It passes CREEM's review test on our server."
 - `lib/agents.ts`, `deploy/marketplace.md`, `scripts/marketplace-review.ts`. Oliver's QA: 25 of 25 adversarial checks pass, including the same request twice, the same order twice, two requests at once, a refund after spending, and a revoke before the key exists.
 - If CREEM lists us before the pitch, say "listed". Otherwise say "built for, not listed yet".
+
+**16. "Can you show Time Machine?"** *(16:40)*
+> "Yes. Pick a date on the home page and everything is read as Keenable captured it then. Carbonaide in April 2026, before the EIC results: the EIC Accelerator comes up as a fit. In November, Carbonaide won it."
+- Home page date box (Alex, `fdd06de`…`31f1170`). Hosted check 16:37: 51 checked, 2 fit, including `eic-accelerator`, 13 s. Carbonaide is one of the 35 winners announced 16 Nov 2026 (`research/eic-accelerator-winners-2026-nov.md`). The verdict adds 20–45 s. Only demo it if it's been rehearsed on the machine you're using.
 
 ---
 
@@ -117,4 +121,4 @@ Don't say: "it predicts winners"; "we tested losers" without saying they're Seal
 - "Opus decides if you're eligible." It judges one written client answer against one quoted rule; the claim is still the client's.
 - "Time Machine isn't enabled." It is, and it powers the backtests and the "expected June 2027" badge.
 - "Read live" during the stage demo. The sample company is replayed from a Keenable read: say "read with Keenable".
-- Don't type a date into the home page's Time Machine box on the pitch laptop unless the 17:30 rehearsal shows it working there: its Keenable key has no Time Machine (FeatureNotEnabled). If a judge asks to see Time Machine, point to the backtest numbers, or use Alex's laptop.
+- Don't use the Time Machine date on stage unless it was rehearsed on the pitch laptop's current build. The server on port 3123 ran a 16:11 build without the date box (rebuild with `./deploy/local-demo.sh`). A dated check takes about 15 s for the scan, plus 20–45 s for a verdict.
