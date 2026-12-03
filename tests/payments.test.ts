@@ -18,6 +18,7 @@ import { POST as checkoutPOST } from "@/app/api/checkout/route";
 import { GET as confirmGET } from "@/app/api/checkout/confirm/route";
 import { GET as invoicesGET } from "@/app/api/credits/invoices/route";
 import { retryPendingRefunds } from "@/lib/credits/unlock";
+import { withLabels } from "@/lib/credits/labels";
 import { NextRequest } from "next/server";
 
 const SECRET = "whsec_test";
@@ -262,6 +263,14 @@ test("a refund after spending takes back only what is left; unknown checkout →
   expect(await balance("demo")).toBe(10);
   await webhookPOST(signed(refunded("evt_d1", "disp_1", "ch_2", 4000, 4000, "dispute.created")));
   expect(await balance("demo")).toBe(0);
+});
+
+test("usage labels: the pack bought and the call's title, raw reference kept", async () => {
+  await webhookPOST(signed(completed("evt_1", "ch_1")));
+  await unlock("cetp");
+  const rows = await withLabels(await entries("demo"));
+  expect(rows.find((e) => e.kind === "grant")).toMatchObject({ label: "10 checks (€40)", reference: "ch_1" });
+  expect(rows.find((e) => e.kind === "debit")).toMatchObject({ label: "Clean Energy Transition Partnership (CETP) joint call", reference: "unlock:cetp" });
 });
 
 test("other event types → 200, no change", async () => {

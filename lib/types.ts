@@ -115,6 +115,7 @@ export interface CreditEntry {
   id: string; transactionId: string;
   kind: "grant" | "debit" | "refund" | "credit" | "clawback"; // grant = pack bought, debit = verdict unlocked, refund = debit reversed, clawback = a refunded pack's credits taken back
   side: "credit" | "debit"; amount: number; reference: string | null; createdAt: string;
+  label?: string; // for people: the pack ("10 checks (€40)") or the call's title; reference stays the raw id
 }
 /** GET /api/credits */
 export interface CreditsResponse { balance: number; entries: CreditEntry[]; invoices?: boolean; offline?: boolean } // invoices: this browser paid, so /api/credits/invoices opens its CREEM portal; offline: the offline demo ledger is on (CREEM_OFFLINE=1)

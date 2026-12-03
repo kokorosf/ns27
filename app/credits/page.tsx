@@ -166,7 +166,9 @@ export default function CreditsPage() {
                     <tr key={e.id} className="border-t border-zinc-100">
                       <td className="py-2 pr-3 whitespace-nowrap text-zinc-600">{fmtDateTime(e.createdAt)}</td>
                       <td className={`py-2 pr-3 ${KIND[e.kind]?.cls ?? ""}`}>{KIND[e.kind]?.label ?? e.kind}</td>
-                      <td className="py-2 pr-3 font-mono text-xs text-zinc-600">{what(e.reference)}</td>
+                      <td className={e.label ? "py-2 pr-3 text-zinc-700" : "py-2 pr-3 font-mono text-xs text-zinc-600"} title={e.reference ?? undefined}>
+                        {e.label ?? what(e.reference)}
+                      </td>
                       <td className={`py-2 text-right font-medium tabular-nums ${e.side === "credit" ? "text-emerald-800" : "text-zinc-900"}`}>
                         {e.side === "credit" ? "+" : "−"}
                         {e.amount}
