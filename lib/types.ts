@@ -30,13 +30,23 @@ export interface Lookalikes { summary: string; closest: Winner[] }
 export interface Effort { hours: number; drivers: string[] }
 export type Recommendation = "apply" | "apply_with_fixes" | "dont_apply";
 
+/** Official register data and public financials, when the company can be found (Finland only for now). */
+export interface CompanyFacts {
+  name: string; businessId: string; registered: string | null; legalForm: string | null;
+  industry: string | null; city: string | null; active: boolean; flags: string[];
+  revenueEur: number | null; resultEur: number | null; employees: number | null; financialYear: string | null;
+  source: Source; // the register entry
+  financialsSource: Source | null; // where the revenue / result / staff figures were read
+}
+
 /** Paid: never leaves the server unless a credit was debited. */
 export interface Verdict {
   callId: string; companyUrl: string; recommendation: Recommendation; headline: string;
   rules: Rule[]; odds: Odds | null; winners: Winner[]; lookalikes: Lookalikes | null;
   effort: Effort; eurPerHour: number | null; createdAt: string;
+  companyFacts?: CompanyFacts | null; // optional: absent in mocks and for companies outside the Finnish register
 }
-export const PAID_KEYS = ["recommendation", "headline", "rules", "odds", "winners", "lookalikes", "effort", "eurPerHour"] as const;
+export const PAID_KEYS = ["recommendation", "headline", "rules", "odds", "winners", "lookalikes", "effort", "eurPerHour", "companyFacts"] as const;
 
 // API responses
 export type VerdictResponse =
