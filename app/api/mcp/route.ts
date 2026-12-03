@@ -6,6 +6,7 @@ import { balance } from "@/lib/credits/ledger";
 import { unlockVerdict } from "@/lib/credits/unlock";
 import { scanCompany } from "@/lib/data";
 import { DEMO_USER_ID, PACKS, type Verdict } from "@/lib/types";
+import { watchCall } from "@/lib/watch";
 
 // Agent access (track B6): an MCP server any AI assistant can connect to.
 //   find_calls   free     the call list for a company website
@@ -124,6 +125,28 @@ function buildServer(): McpServer {
         checkoutUrl: data.checkoutUrl,
         pack,
       });
+    },
+  );
+
+  server.registerTool(
+    "watch_call",
+    {
+      title: "Watch a call for changes and its next edition",
+      description:
+        "Free. Starts Keenable monitors on a call: its page (deadline moved, rules changed, opening or closing) and the funder's site (the next edition). Returns what is watched and any updates so far.",
+      inputSchema: { call_id: z.string().describe("A call id from find_calls") },
+    },
+    async ({ call_id }) => {
+      try {
+        const w = await watchCall(call_id);
+        const lines = w.monitors.map((m) => `- ${m.what} (${m.status})`);
+        const ups = w.updates.slice(0, 5).map((u) => `- ${u.at?.slice(0, 10) ?? ""} ${u.title}${u.url ? ` (${u.url})` : ""}`);
+        return text(`Watching ${call_id}:\n${lines.join("\n")}\n${ups.length ? `Updates:\n${ups.join("\n")}` : "No updates yet; checked daily."}`, {
+          watch: w,
+        });
+      } catch (err) {
+        return { ...text(`Couldn't start watching: ${err instanceof Error ? err.message : "Keenable unavailable"}`), isError: true };
+      }
     },
   );
 

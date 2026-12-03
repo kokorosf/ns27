@@ -35,6 +35,15 @@ async function post<T>(path: string, body: unknown, timeoutMs = 60_000): Promise
   return (await res.json()) as T;
 }
 
+async function get<T>(path: string, timeoutMs = 30_000): Promise<T> {
+  const res = await fetch(`${BASE}${path}`, { headers: { "X-API-Key": apiKey() }, signal: AbortSignal.timeout(timeoutMs) });
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    throw new Error(`Keenable ${path} failed: HTTP ${res.status} ${text.slice(0, 300)}`);
+  }
+  return (await res.json()) as T;
+}
+
 // ---------- Search ----------
 
 export interface SearchResult { url: string; title: string; snippet: string; publishedAt: string | null }
@@ -203,5 +212,68 @@ export async function timeMachineFetch(urls: string[], asOf: string, maxChars = 
     content: r.status === "ok" ? (r.content ?? null) : null,
     acquiredAt: r.acquired_at ?? null,
     title: r.title ?? null,
+  }));
+}
+
+// ---------- Monitors (free for now; 100 active per organization) ----------
+// Docs: https://docs.keenable.ai/products/monitors.md
+
+export interface KeenableMonitor {
+  id: string;
+  type: "search" | "page";
+  status: string;
+  name?: string | null;
+  search?: { query: string; include_domains?: string[] | null } | null;
+  page?: { url: string; watch_for?: string | null } | null;
+  metadata?: Record<string, string> | null;
+  created_at?: string | null;
+}
+
+export async function listMonitors(): Promise<KeenableMonitor[]> {
+  const all: KeenableMonitor[] = [];
+  let cursor: string | null = null;
+  for (let i = 0; i < 5; i++) {
+    const q: string = cursor ? `?limit=100&cursor=${encodeURIComponent(cursor)}` : "?limit=100";
+    const page: { data?: KeenableMonitor[]; next_cursor?: string | null; has_more?: boolean } = await get(`/v1/monitors${q}`);
+    all.push(...(page.data ?? []));
+    if (!page.has_more || !page.next_cursor) break;
+    cursor = page.next_cursor;
+  }
+  return all;
+}
+
+export async function createMonitor(body: Record<string, unknown>, idempotencyKey: string): Promise<KeenableMonitor> {
+  const res = await fetch(`${BASE}/v1/monitors`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-API-Key": apiKey(), "Idempotency-Key": idempotencyKey },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`Keenable monitor create failed: HTTP ${res.status} ${(await res.text().catch(() => "")).slice(0, 300)}`);
+  return (await res.json()) as KeenableMonitor;
+}
+
+export interface MonitorResult { title: string; url: string; importance: number | null; foundAt: string | null; summary: string | null }
+
+export async function monitorResults(id: string, limit = 5): Promise<MonitorResult[]> {
+  const page = await get<{ data?: Array<Record<string, unknown>> }>(`/v1/monitors/${encodeURIComponent(id)}/results?limit=${limit}`);
+  return (page.data ?? []).map((r) => ({
+    title: String(r.title ?? ""),
+    url: String(r.url ?? ""),
+    importance: typeof r.importance === "number" ? r.importance : null,
+    foundAt: (r.found_at ?? r.created_at ?? null) as string | null,
+    summary: (r.summary ?? null) as string | null,
+  }));
+}
+
+export interface MonitorVersion { version: number; at: string | null; notified: boolean; summary: string | null }
+
+export async function monitorVersions(id: string, limit = 5): Promise<MonitorVersion[]> {
+  const page = await get<{ data?: Array<Record<string, unknown>> }>(`/v1/monitors/${encodeURIComponent(id)}/versions?limit=${limit}`);
+  return (page.data ?? []).map((v) => ({
+    version: Number(v.version ?? 0),
+    at: (v.created_at ?? v.checked_at ?? null) as string | null,
+    notified: Boolean(v.notified),
+    summary: (v.summary ?? null) as string | null,
   }));
 }

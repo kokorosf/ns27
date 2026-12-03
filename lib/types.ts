@@ -102,3 +102,14 @@ export interface CreditsResponse { balance: number; entries: CreditEntry[] }
 
 /** Marks mock values that nobody has verified, so they cannot be mistaken for real data. */
 export const MOCK_SOURCE_URL = "https://example.invalid/mock";
+
+/** "Watch this call": Keenable Monitors on the funder's call page and on the funder's site for the next edition. */
+export interface WatchedMonitor {
+  id: string; kind: "page" | "search"; status: string;
+  what: string; // plain-words description, e.g. "Changes to the call page (deadline, rules, opening)"
+}
+export interface WatchUpdate { kind: "page" | "search"; title: string; url: string | null; at: string | null }
+export interface WatchResponse {
+  callId: string; watching: boolean; monitors: WatchedMonitor[];
+  updates: WatchUpdate[]; // newest first: page changes and new pages found; empty until Keenable's first runs
+}
