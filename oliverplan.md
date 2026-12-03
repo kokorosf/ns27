@@ -226,6 +226,17 @@ Details in `research/nordic-national-winners.md`.
 
 **Updated edge ranking:** (1) neutral, pay-per-check tool for consultants, payable by agents through CREEM; (2) Nordic national calls read live (Business Finland, Vinnova, Innovationsfonden), plus partnership calls (CETP, DUT); (3) effort hours, € per hour and the effective deadline; (4) "how winners like you got in" (consortium lead, funding ladder), not just a list; (5) rules quoted word for word and checked against the page.
 
+### Round 10 (about 11:40): Finnish EIC winners for the EIC card
+
+- **eiceu.com lists every EIC Accelerator winner by country, each with its own report.** Finland: **63 companies, 66 awards, 5% of all winners, rank 9 of 33** (https://eiceu.com/countries/finland). Keenable read the full table (company, project, cut-off, funding type, status, report link).
+- **Finnish winners closest to our sample company** (AI or diagnostics in energy):
+  - **CeLLife Technologies Oy:** battery diagnostics with a new impedance signal-processing system (March 2025, blended finance).
+  - **Geyser Batteries Oy:** aqueous power batteries for the energy system (March 2025).
+  - **SKYFORA Oy:** weather intelligence for decisions (won October 2022 **and** March 2026).
+  - **Carbonaide Oy:** CO2-cured concrete (July 2026). Its own news page confirms the award: https://carbonaide.com/news/carbonaide-selected-for-european-innovation-council-eic-funding
+- **Card line for EIC:** *"63 Finnish companies have won the EIC Accelerator; 4 are in energy diagnostics or grid tech, like you. SKYFORA won twice."* (Our classification of the descriptions; link each one.)
+- **Note:** eiceu.com is an EIC-only winners database, so it's a data source and an EIC-only competitor for "past winners", not for national calls. A stale search snippet said "42 companies", so the live page count (63) matters; read pages live, don't trust snippets.
+
 **What this means for the demo:** the second call should be **CETP (Heating and cooling module)**. It has a full funnel with real numbers, a module that fits our sample company, a Finnish funding route through Business Finland, and a Finnish lookalike winner (Polar Night Energy). It also has a rule our sample company **fails or can't confirm**: CETP needs a **transnational consortium**, which makes a good "don't apply yet: find partners first" verdict. The 2026 call closed on 8 October 2026 (see round 4), so the verdict becomes "opens again around June 2027: find partners now".
 
 ## Demo
