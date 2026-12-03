@@ -7,9 +7,12 @@ import type { CallSummary, CompanyProfile, ScanResponse } from "@/lib/types";
 import { numberAppears } from "@/lib/data/verify";
 import { KNOWN_CALLS, type KnownCall } from "./known-calls";
 import { pastEditions } from "./recurring";
+import { registriesFor } from "./registries";
+import { aboutLinks } from "./verdict";
 
-// Live scan: read the company's website, search funders' own pages for open calls,
-// and let Claude pick the calls that fit. Free: returns no paid fields.
+// Live scan: read the company's website (Keenable), search with Keenable every official grant registry for the
+// company's country, the funders most likely to fund it and the open web, and let Claude pick the calls that fit.
+// Free: returns no paid fields.
 
 const ProfileSchema = z.object({
   name: z.string(),
@@ -18,8 +21,28 @@ const ProfileSchema = z.object({
   sector: z.string().nullable(),
   teamSize: z.number().int().nullable(),
   trl: z.number().int().min(1).max(9).nullable(),
-  summary: z.string(),
+  summary: z
+    .string()
+    .describe(
+      "at most 2 short sentences: what the company makes and for whom, as a grant consultant would note it. No customer stories, client names, metrics or marketing claims. Describe the company, never the page: don't say what the page shows or doesn't say",
+    ),
   searchTopics: z.array(z.string()).describe("2-3 short topic phrases a funder would use for this company's field"),
+  localTopics: z
+    .array(z.string())
+    .describe("the same topic phrases in the official language of the company's country; empty if that language is English or the country is unknown"),
+  funders: z
+    .array(
+      z.object({
+        name: z.string(),
+        domain: z.string().describe("the funder's own website domain, e.g. sbir.gov, ukri.org, businessfinland.fi, eic.ec.europa.eu"),
+      }),
+    )
+    .describe(
+      "4-6 public funders most likely to fund this kind of company where it is based: national innovation or research agencies, regional development bodies, energy or health ministries' programmes, supranational programmes that cover the country (e.g. EU programmes in Europe), large foundations. Real funders only",
+    ),
+  grantTypes: z
+    .array(z.string())
+    .describe("2-3 kinds of public funding this company could use, in plain words: e.g. R&D grant, export or internationalisation grant, green investment subsidy, pilot or demonstration funding, hiring or training subsidy"),
 });
 
 const PickSchema = z.object({
@@ -41,6 +64,9 @@ const PickSchema = z.object({
   ),
 });
 
+// Search results Claude sees when picking (registry results come first in the list).
+const MAX_RESULTS = 60;
+
 export async function scanCompanyLive(url: string): Promise<ScanResponse> {
   const today0 = new Date().toISOString().slice(0, 10);
   // Start Time Machine lookups for known calls that aren't open now, so they run alongside the scan.
@@ -48,16 +74,20 @@ export async function scanCompanyLive(url: string): Promise<ScanResponse> {
 
   const [site] = await fetchPages([url], { maxChars: 12_000 });
   if (!site.content) throw new Error(`Could not read ${url}: ${site.error ?? "empty page"}`);
+  // The About page usually says where the company is based, and the country decides which registries to search.
+  const aboutUrls = aboutLinks(site.content, site.finalUrl).slice(0, 2);
+  const about = aboutUrls.length ? (await fetchPages(aboutUrls, { maxChars: 5_000 }).catch(() => [])).filter((p) => p.content) : [];
 
   const [profile, registry] = await Promise.all([
     extractJson(
-    `Read this company website and describe the company. Use only facts the page states; use null when it doesn't say.
-Stage is one of: idea, pre-seed, seed, series A, growth, established. TRL is the technology readiness level (1-9) if it can be told from the page.
+    `Read this company website and describe the company. Use only facts the pages state; use null when they don't say.
+Stage is one of: idea, pre-seed, seed, series A, growth, established. TRL is the technology readiness level (1-9) if it can be told from the pages.
 
 WEBSITE ${site.finalUrl}
 """
 ${site.content}
-"""`,
+"""
+${about.map((p) => `\nPAGE ${p.finalUrl}\n"""\n${p.content}\n"""`).join("\n")}`,
       ProfileSchema,
       { effort: "low" },
     ),
@@ -69,15 +99,38 @@ ${site.content}
     if (!profile.name || profile.name.length < 2) profile.name = registry.name;
   }
 
-  const country = profile.country ?? "Europe";
+  // Any country, any kind of grant, all found with Keenable search:
+  //   1. the official registries where the country's grants are published (registries.ts), and the supranational ones
+  //      that cover it (the EU portal in Europe), in the registry's own language where it isn't English;
+  //   2. the funders Claude names for this company, for national and regional funders the registry list doesn't have;
+  //   3. a few open queries in words funders use around the world ("call for proposals", "solicitation", "competition").
+  const country = profile.country ?? "";
   const topics = profile.searchTopics.slice(0, 3);
-  const queries: Array<[string, Parameters<typeof search>[1]]> = [
-    ...topics.map((t): [string, Parameters<typeof search>[1]] => [`${t} funding call open SME 2027`, { maxResults: 8 }]),
-    [`${topics[0] ?? profile.sector ?? ""} grant call for companies ${country} 2027`, { maxResults: 8 }],
+  const topic = topics[0] ?? profile.sector ?? "";
+  const localTopic = profile.localTopics[0] ?? topic;
+  const year = new Date().getUTCFullYear();
+  type Q = [string, Parameters<typeof search>[1]];
+  const registries = registriesFor(profile.country);
+  const registryQueries: Q[] = registries.slice(0, 6).flatMap((r): Q[] => {
+    const t = r.local ? localTopic : topic;
+    const qs: Q[] = [[`${t} ${r.local ? "" : "grant call funding open "}${year} ${year + 1}`, { maxResults: 6, site: r.domain }]];
+    // The EU portal holds hundreds of open calls: a second topic finds more of them.
+    if (r.domain === "ec.europa.eu" && topics[1]) qs.push([`${topics[1]} call for proposals ${year} ${year + 1}`, { maxResults: 6, site: r.domain }]);
+    return qs;
+  });
+  const domainOf = (d: string) => d.replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0].trim().toLowerCase();
+  const covered = (d: string) => registries.some((r) => d === r.domain || d.endsWith(`.${r.domain}`));
+  const funderQueries: Q[] = profile.funders
+    .map((f) => domainOf(f.domain))
+    .filter((d, i, all) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d) && all.indexOf(d) === i && !covered(d))
+    .slice(0, 4)
+    .map((d): Q => [`${topic} funding call grant open ${year} ${year + 1}`, { maxResults: 6, site: d }]);
+  const openQueries: Q[] = [
+    ...topics.slice(0, 2).map((t): Q => [`${t} grant call for proposals open ${country} ${year + 1}`.trim(), { maxResults: 8 }]),
+    [`${country} ${topic} funding opportunity solicitation competition for companies ${year + 1}`.trim(), { maxResults: 8 }],
+    ...profile.grantTypes.slice(0, 1).map((g): Q => [`${g} ${country} ${topic} open call`.trim(), { maxResults: 6 }]),
   ];
-  if (/finland|suomi/i.test(country)) {
-    queries.push([`${topics[0] ?? profile.sector ?? ""} funding call`, { maxResults: 8, site: "businessfinland.fi" }]);
-  }
+  const queries: Q[] = [...registryQueries, ...funderQueries, ...openQueries];
   const settled = await Promise.allSettled(queries.map(([q, o]) => search(q, o)));
   const seen = new Set<string>();
   const results: SearchResult[] = [];
@@ -95,12 +148,12 @@ ${site.content}
     (k) => `- id: ${k.id} | ${k.title} | ${k.funder} | deadline: ${k.deadline ?? "see note"} | ${k.summary}${k.note ? ` | NOTE: ${k.note}` : ""}`,
   ).join("\n");
   const found = results
-    .slice(0, 30)
+    .slice(0, MAX_RESULTS)
     .map((r, i) => `${i + 1}. ${r.title}\n   ${r.url}\n   ${r.snippet.replace(/\s+/g, " ")}`)
     .join("\n");
 
   const picked = await extractJson(
-    `Today is ${today}. Pick the funding calls (at most 6) that this company could realistically apply to. Returning none is a good answer when nothing fits.
+    `Today is ${today}. Pick the funding calls (at most 8) that this company could realistically apply to. Returning none is a good answer when nothing fits.
 
 COMPANY
 ${JSON.stringify({ ...profile, searchTopics: undefined })}
@@ -112,10 +165,11 @@ SEARCH RESULTS
 ${found || "(none)"}
 
 Rules:
-- Only pick a search result if it is a funder's own page for one specific call that is open or opening, not a news article, an aggregator or a list.
+- Only pick a search result if it is a funder's or an official registry's page for one specific call or programme that is open or opening, not a news article, a third-party aggregator (official government registries are fine), a list, a past competition or an award.
 - Skip calls whose deadline has passed, unless the call recurs yearly and the note says when it reopens.
 - Copy the deadline and amount only if the known call or the snippet states them; otherwise null. Never guess.
-- Only include a call when the company's own field matches the call's scope (for example clean energy, deep tech, the creative industries) and the company isn't plainly excluded (for example a company outside Europe for a European call, or a consumer app for a deep-tech call). Judge fit on scope: missing partners, a closed round or other conditions to check are for the paid verdict, not reasons to leave a call out. Weak fits are dropped.
+- Any country and any kind of public funding counts: national, regional and supranational programmes, government agencies, foundations; R&D, innovation, export, investment, pilot, hiring or training grants.
+- Only include a call when the company's own field matches the call's scope (for example clean energy, deep tech, the creative industries) and the company isn't plainly excluded (for example a company based outside the funder's country or region, or a consumer app for a deep-tech call). Judge fit on scope: missing partners, a closed round or other conditions to check are for the paid verdict, not reasons to leave a call out. Weak fits are dropped.
 - Order by fit, best first.`,
     PickSchema,
     { effort: "low" },
@@ -186,7 +240,7 @@ Rules:
     trl: profile.trl,
     summary: profile.summary,
   };
-  const checked = KNOWN_CALLS.length + Math.min(results.length, 30);
+  const checked = KNOWN_CALLS.length + Math.min(results.length, MAX_RESULTS);
   return { company, calls, checked, excluded: Math.max(0, checked - calls.length) };
 }
 

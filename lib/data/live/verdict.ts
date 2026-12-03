@@ -454,7 +454,7 @@ function toClientQuestion(raw: z.infer<typeof RulesSchema>["rules"][number]["ask
 }
 
 /** Up to two same-site links that look like About / Team / Company pages, in any of a few languages. */
-function aboutLinks(markdown: string, base: string): string[] {
+export function aboutLinks(markdown: string, base: string): string[] {
   let host: string;
   try {
     host = new URL(base).hostname.replace(/^www\./, "");
