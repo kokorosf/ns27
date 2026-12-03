@@ -6,7 +6,7 @@ import { fetchPages, search, timeMachineFetch, timeMachineSearch, timeMachineVer
 import { extractJson } from "@/lib/llm";
 import { lookupFinnishCompany } from "@/lib/registry";
 import type { CallSummary, CompanyProfile, ScanResponse } from "@/lib/types";
-import { numberAppears } from "@/lib/data/verify";
+import { numberAppears, quoteAppears } from "@/lib/data/verify";
 import { KNOWN_CALLS, type KnownCall } from "./known-calls";
 import { pastEditions } from "./recurring";
 import { registriesFor } from "./registries";
@@ -271,6 +271,17 @@ Rules:
     calls.push(call);
   }
 
+  // Calls found by search, and every call in a Time Machine run, rarely have a deadline in their snippet: read the
+  // call's page (the copy from before the day in a Time Machine run) for it.
+  await withCap(
+    fillDeadlines(
+      calls.filter((c) => !c.deadline && !openAllYear.has(c.id)),
+      at,
+      today,
+    ).then(() => true),
+    25_000,
+  );
+
   // "Not open now, expected …": Time Machine first (a sourced copy of an earlier edition), then the researched openings.
   await Promise.all(
     calls.map(async (c) => {
@@ -348,6 +359,70 @@ async function noCopyMessage(url: string, asOf: string): Promise<string> {
   return first
     ? `Keenable's Time Machine first captured ${hostOf(url)} on ${first.slice(0, 10)}, so it has no copy from before ${asOf}. Pick a later date, or paste the website the company used then.`
     : `Keenable's Time Machine has no copy of ${hostOf(url)} from before ${asOf}. Pick a later date, or paste the website the company used then.`;
+}
+
+const DeadlineSchema = z.object({
+  deadlines: z.array(
+    z.object({
+      call: z.number().int().describe("CALL number"),
+      deadline: z.string().nullable().describe("YYYY-MM-DD: the next deadline or cut-off on or after TODAY that the text states; null if none"),
+      quote: z.string().nullable().describe("the words from the text that state that date, copied character for character"),
+    }),
+  ),
+});
+
+/** The lines of a call page that mention a deadline or cut-off and a year (any of the usual languages). */
+function deadlineLines(text: string): string {
+  // Windows around each deadline word that hold a year: pages often arrive as one long line, so whole lines would
+  // crowd out the one that has the dates.
+  const word = /deadline|cut-?off|clos(?:e|es|ing) (?:date|on)|apply by|due date|määräaika|päättyy|frist|date limite|plazo|scadenza/gi;
+  const spans: [number, number][] = [];
+  for (const m of text.matchAll(word)) {
+    const s = Math.max(0, m.index - 120);
+    const e = Math.min(text.length, m.index + 380);
+    if (!/\b20\d\d\b/.test(text.slice(s, e))) continue;
+    const last = spans[spans.length - 1];
+    if (last && s <= last[1]) last[1] = e;
+    else spans.push([s, e]);
+  }
+  return spans
+    .map(([s, e]) => text.slice(s, e).replace(/\s+/g, " ").trim())
+    .join("\n")
+    .slice(0, 3_000);
+}
+
+/**
+ * Next deadline for calls without one, from their own page (in a Time Machine run, the copy captured before the day).
+ * Kept only when the quoted words are on the page and the date isn't before today (the run's day).
+ */
+export async function fillDeadlines(calls: CallSummary[], at: string | null, today: string): Promise<void> {
+  if (calls.length === 0) return;
+  // The call's page, plus the pages a researched call names for its cut-off dates.
+  const pagesFor = (c: CallSummary) => [c.url, ...(KNOWN_CALLS.find((k) => k.id === c.id || k.url === c.url)?.deadlineUrls ?? [])].slice(0, 5);
+  const texts = await Promise.all(
+    calls.map(async (c) => {
+      const pages = at
+        ? await timeMachineFetch(pagesFor(c), at, 40_000).catch(() => [])
+        : await fetchPages(pagesFor(c), { maxChars: 40_000 }).catch(() => []);
+      return pages.map((p) => p.content ?? "").join("\n");
+    }),
+  );
+  const items = calls.map((c, i) => ({ c, lines: deadlineLines(texts[i] ?? "") })).filter((x) => x.lines);
+  if (items.length === 0) return;
+  const out = await extractJson(
+    `Today is ${today}. For each CALL, give the next application deadline or cut-off date on or after today that its text states, and quote the words that state it. Only a date for applying (not an event, a results date or a project end date). null when the text gives none on or after today. If the text lists dates for several calls and doesn't say which are this call's, give a date only when every list has the same next date on or after today; otherwise null.
+
+${items.map((x, i) => `CALL ${i + 1}: ${x.c.title}\n"""\n${x.lines}\n"""`).join("\n\n")}`,
+    DeadlineSchema,
+    { effort: "low" },
+  );
+  if (process.env.DEBUG_DEADLINES) console.error("[deadlines]", JSON.stringify(items.map((x) => x.lines)), JSON.stringify(out));
+  for (const d of out.deadlines) {
+    const x = items[d.call - 1];
+    if (!x || !d.deadline || !/^\d{4}-\d{2}-\d{2}$/.test(d.deadline) || d.deadline < today) continue;
+    if (!d.quote || !quoteAppears(d.quote, x.lines)) continue;
+    x.c.deadline = d.deadline;
+  }
 }
 
 /** A short title that doesn't name its funder ("Project grants") gets the funder in front, so it stands on its own. */

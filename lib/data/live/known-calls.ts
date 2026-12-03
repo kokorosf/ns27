@@ -22,6 +22,8 @@ export interface KnownCall {
   /** Past openings, for the "not open yet, expected …" badge. nextExpected is our derivation. */
   openings?: { dates: string[]; nextExpected: string | null; sourceUrl: string };
   note?: string; // shown in the verdict when relevant (e.g. "closed, reopens June 2027")
+  /** Pages that list the call's cut-off dates when its own page doesn't (the scan reads them for the next deadline). */
+  deadlineUrls?: string[];
 }
 
 export const KNOWN_CALLS: KnownCall[] = [
@@ -30,6 +32,8 @@ export const KNOWN_CALLS: KnownCall[] = [
     title: "EIC Accelerator",
     funder: "European Innovation Council",
     url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+    // The overview page gives no dates; the EIC's calls page lists the cut-offs (read as of the day in a Time Machine run).
+    deadlineUrls: ["https://eic.ec.europa.eu/eic-funding-opportunities/calls-proposals_en"],
     keyRules: ["who may apply: a single SME (or small mid-cap) established in an EU Member State or Associated Country", "technology maturity (TRL)"],
     deadline: "2027-01-20",
     amountEur: 2_500_000,
