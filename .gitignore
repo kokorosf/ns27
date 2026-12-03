@@ -237,3 +237,9 @@ next-env.d.ts
 .DS_Store
 .claude/settings.local.json
 CLAUDE.local.md
+
+# The Python template above ignores lib/. Our shared code lives in /lib, so re-include it.
+!/lib/
+*.db-wal
+*.db-shm
+/coverage

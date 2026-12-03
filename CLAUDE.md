@@ -32,4 +32,17 @@ Shared instructions for every coding agent working on this repo (Claude Code, Ki
 
 ## Commands
 
-_Fill in once the app is scaffolded (install, dev, test, seed demo data, run with the offline fallback)._
+- Install: `npm install` (Node 22).
+- Env: `cp .env.example .env.local` and fill in the keys you need. With nothing set, the app runs on mock data.
+- Dev server: `npm run dev`, then open http://localhost:3000.
+- Tests: `npm test` (vitest; uses mock data and an in-memory database).
+- Type check: `npx next typegen && npx tsc --noEmit`.
+- Data source: `DATA_MODE=mock` (default), `DATA_MODE=live` (Keenable + Claude), or `DEMO_OFFLINE=1` (reads `data/cache/`).
+
+## Stack notes
+
+- **Next.js 16.5, React 19, Tailwind 4.** This Next.js differs from older versions: read the guide in `node_modules/next/dist/docs/` before writing Next.js code (see `AGENTS.md`).
+- In route handlers and pages, `params` is a Promise: `const { id } = await params`.
+- Cache Components is switched off in `next.config.ts`, so routes run at request time as in older versions.
+- Shared types live in `lib/types.ts`. `lib/` was ignored by the Python `.gitignore` template; `/lib/` is now re-included at the bottom of `.gitignore`.
+- The API routes marked `STUB (Task 0)` return mock responses in the final shapes. Replace them in your track.

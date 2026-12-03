@@ -1,0 +1,57 @@
+// Shared contract for all three tracks. Import these names exactly; change them only with the team.
+
+export type RuleStatus = "pass" | "fail" | "unclear";
+export interface Source { url: string; title?: string; quote?: string }
+
+export interface CompanyProfile {
+  url: string; name: string; country: string | null; stage: string | null;
+  sector: string | null; teamSize: number | null; trl: number | null; summary: string;
+}
+
+/** Free: shown in the call list before any credit is spent. */
+export interface CallSummary {
+  id: string; title: string; funder: string; url: string;
+  deadline: string | null; amountEur: number | null; fitReason: string;
+  recurring: RecurringInfo | null; // filled only if Time Machine works
+}
+export interface RecurringInfo { pastOpenings: string[]; nextExpected: string | null; source: Source }
+export interface ScanResponse { company: CompanyProfile; calls: CallSummary[] }
+
+/** source.quote holds the funder's own words. */
+export interface Rule { text: string; status: RuleStatus; why: string; source: Source }
+export interface OddsStage { label: "Applied" | "Interviewed" | "Funded" | string; count: number }
+export interface Odds { round: string; stages: OddsStage[]; successRate: number; source: Source }
+export interface Winner {
+  company: string; country: string | null; year: number; amountEur: number | null; source: Source;
+  whySimilar?: string;
+}
+/** summary reads like "3 of 35 were Nordic seed-stage cleantech". */
+export interface Lookalikes { summary: string; closest: Winner[] }
+export interface Effort { hours: number; drivers: string[] }
+export type Recommendation = "apply" | "apply_with_fixes" | "dont_apply";
+
+/** Paid: never leaves the server unless a credit was debited. */
+export interface Verdict {
+  callId: string; companyUrl: string; recommendation: Recommendation; headline: string;
+  rules: Rule[]; odds: Odds | null; winners: Winner[]; lookalikes: Lookalikes | null;
+  effort: Effort; eurPerHour: number | null; createdAt: string;
+}
+export const PAID_KEYS = ["recommendation", "headline", "rules", "odds", "winners", "lookalikes", "effort", "eurPerHour"] as const;
+
+// API responses
+export type VerdictResponse =
+  | { status: "unlocked"; verdict: Verdict; balance: number }
+  | { status: "insufficient_credits"; balance: number } // HTTP 402
+  | { status: "refunded"; reason: string; balance: number } // HTTP 200
+  | { status: "error"; reason: string; balance: number }; // HTTP 503
+
+export type Pack = "p1" | "p10" | "p50";
+export const PACKS: Record<Pack, { credits: number; priceEur: number }> = {
+  p1: { credits: 1, priceEur: 5 },
+  p10: { credits: 10, priceEur: 40 },
+  p50: { credits: 50, priceEur: 150 },
+};
+export const DEMO_USER_ID = "demo";
+
+/** Marks mock values that nobody has verified, so they cannot be mistaken for real data. */
+export const MOCK_SOURCE_URL = "https://example.invalid/mock";
