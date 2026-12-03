@@ -2,6 +2,8 @@
 
 **The plan (Oliver, 16:55):** the **video shows the real process in live mode**: every scan and verdict actually runs, with the waits sped up and labelled. The **stage pitch uses precomputed results** (`PITCH.md`): instant, with a preloaded tab for every extra feature. Same laptop, two servers, no code changes.
 
+**Which company where (Oliver, 16:57):** **Kaukovahti** (fictional) shows **how it works**: the full flow, every feature, no real company's data. **Carbonaide** (real, an EIC Accelerator winner announced 16 Nov 2026) shows **that it works**, in the Time Machine moment only, where being real is the point. Same split on stage and in the video.
+
 ## Setup: a second, live server on port 3124 (5 minutes)
 
 The pitch server on **3123** keeps running untouched (track B's `screen` session "pitch"). From the repo root on Oliver's laptop:
@@ -19,13 +21,13 @@ Browser: open `http://localhost:3124`, zoom 125%, hide bookmarks, close other ta
 
 ## Shot list: record one continuous take, don't pause during waits
 
-Live runs take time, which is the point of this video. Expected real times on this laptop: scan about 30 s, verdict 20–45 s, Time Machine scan 15–21 s. A live run can give slightly different counts than the stage run (e.g. 36 checked, not 37), so **read the numbers that are on screen**, not the ones in `PITCH.md`.
+Live runs take time, which is the point of this video. **Measured in a trial on this laptop's 16:48 build (16:53–16:56):** Kaukovahti scan **32 s** (58 checked, 51 excluded, **7 fit**), EIC Smart Cities verdict **77 s** (verified, charged 3 → 2, "Eligible if 4 facts check out"), Carbonaide Time Machine scan **24 s** (EIC Accelerator first, 6 May 2026). **A live run gives different counts than the precomputed stage run (37 / 33 / 4)**, so **read the numbers on screen**, never the ones in `PITCH.md`. If anyone compares: the stage replays a run from earlier today, and the video is a fresh live run.
 
 | Time (edited) | On screen | Voice-over |
 |---|---|---|
 | **0:00–0:10** | Front page, Kaukovahti URL typed in | "Grant consultants screen every startup that calls them, mostly unpaid, and the honest answer is usually 'don't apply'. Grant Verdict gives that answer with sources." |
 | **0:10–0:24** | Click **Check grants**. The **live** progress steps: "Reading the website with Keenable…", "Searching…", "step 1 of 5"… **Speed up 4×**, label **"LIVE · 4× · real time 0:30"** (use the real time). The company page: N calls fit, N checked, N excluded, read with Keenable | "This is live. Keenable reads the company's website and the funders' own pages, and each call's rules rule most of them out. The list is free." |
-| **0:24–0:50** | Open **EIC Smart Cities** → **Unlock for 1 credit** → "You have no credits left." → **Buy 10 credits (€40) and unlock** → CREEM's test checkout (speed up the typing 2×) → back on the call. The **live** verdict steps: "Taking one credit…", "Reading the call's rules on the funder's page…", "Checking every quote against its page…". **4×**, label **"LIVE · 4× · real time 0:38"** | "A verdict costs one credit. With none left, CREEM's checkout opens. Pay, and you're back on the call while the verdict is built: CREEM takes the credit, Claude reads the funder's rules, and our code checks every quote against the page. If it can't, the credit comes back." |
+| **0:24–0:50** | Open **EIC Smart Cities** → **Unlock for 1 credit** → "You have no credits left." → **Buy 10 credits (€40) and unlock** → CREEM's test checkout (speed up the typing 2×) → back on the call. The **live** verdict steps: "Taking one credit…", "Reading the call's rules on the funder's page…", "Checking every quote against its page…". **4×** (77 s becomes about 19 s), label **"LIVE · 4× · real time 1:17"** | "A verdict costs one credit. With none left, CREEM's checkout opens. Pay, and you're back on the call while the verdict is built: CREEM takes the credit, Claude reads the funder's rules, and our code checks every quote against the page. If it can't, the credit comes back." |
 | **0:50–1:08** | The verdict band. A quoted rule with its source link. The sidebar: effective deadline vs stated, € per hour. Scroll to **Odds last round** | "Every rule is quoted word for word, with its source. The real deadline is earlier than the stated one: a short proposal needs a GO first. Last round's published odds, and what an hour of writing is worth." |
 | **1:08–1:18** | Answer the client questions under the rules (e.g. **Yes, measured in the pilots** → **Yes, a letter of intent is in hand** → **No**). The band updates | "What the website can't settle becomes a question for the client's first call. Answer it, and the verdict updates." |
 | **1:18–1:28** | Scroll to **Winners like you** | "Eligibility tells you if you can apply. Past winners tell you if you should." |
